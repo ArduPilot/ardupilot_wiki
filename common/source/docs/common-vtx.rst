@@ -53,7 +53,7 @@ ImmersionRC Tramp
 Video transmitter settings
 --------------------------
 
-- Set :ref:`VTX_BAND <VTX_BAND>` to modify the VTX band.
+- Set :ref:`VTX_BAND <VTX_BAND>` to modify the VTX band. Besides the standard bands, two user-defined bands can be added, or used to change the standard bands (see :ref:`common-vtx-band-table` below).
 - Set :ref:`VTX_CHANNEL <VTX_CHANNEL>` to modify the VTX channel.
 - Set :ref:`VTX_FREQ <VTX_FREQ>` to modify the VTX frequency. Band/channel and frequency are mutually exclusive, if you set band and/or channel then the frequency will be automatically updated. If you set the frequency then the band/channel will be automatically updated. Not all frequencies, channels and bands are supported unless the transmitter is unlocked. Please consult local regulations before doing this. If you select an unsupported frequency then the current frequency will not be changed.
 - Set :ref:`VTX_POWER <VTX_POWER>` to modify the VTX power in mw. Not all transmitters support all power values. In particular in Europe only 25mw is allowed by default. To allow other values the transmitter must be unlocked. If you select a power level that is unsupported by the transmitter then the actual power value will not be changed.
@@ -74,6 +74,53 @@ Video transmitter settings
 ===================================    ==============
 
 .. note:: "unlocking" can be done differently, depending on transmitter brand. Also, using unlocked frequencies/power levels may violate local laws and restrictions. 
+
+.. _common-vtx-band-table:
+
+User-defined bands
+------------------
+
+.. note:: This feature is available in firmware versions 4.8 and later. It is included by default on autopilots with an analog OSD chip. For others, use the `custom firmware build server <https://custom.ardupilot.org>`__ and select "Enable user-definable VTX bands".
+
+:ref:`VTX_BAND <VTX_BAND>` and :ref:`VTX_CHANNEL <VTX_CHANNEL>` select from the standard analog bands (bands 0 to 10: A, B, E, Airwave/Fatshark, RaceBand, Low RaceBand, 1G3 A and B, X, and 3G3 A and B) with 8 channels each. Two user-defined bands can be set up with the ``VTX_BND1_*`` and ``VTX_BND2_*`` parameters, to:
+
+- add a band with your own frequencies
+- disable channels that you may not use in your region
+- change the frequencies of a standard band's channels
+
+Each user band has these parameters:
+
+- ``VTX_BNDn_REPL``: -1 (the default) adds the band after the standard bands, as band 11 or 12 (shown as Y or Z in the VTX status message). 0 to 10 instead changes that standard band, numbered as in :ref:`VTX_BAND <VTX_BAND>`.
+- ``VTX_BNDn_CH1`` to ``VTX_BNDn_CH8``: the frequency of each channel in MHz. 0 leaves a channel unset: it is unused in an added band, and keeps its standard frequency in a changed band. -1 disables the channel, as does any value outside 1000 to 6000 MHz.
+
+A channel that has a frequency set here is always sent to the transmitter as a frequency, never as a band and channel number, so the transmitter must be able to be set by frequency.
+
+Selecting a disabled channel leaves the transmitter on the frequency it is on, and power changes are still sent. With SmartAudio, IRC Tramp and CRSF the message "VTX: rejected frequency 0MHz" is shown. Changes to these parameters do not need a reboot: if the selected channel's frequency is changed, the transmitter is moved to it.
+
+**Adding a band.** An added band can use frequencies that are not in the transmitter's own band plan, as long as the transmitter accepts them. For example, to fly on 5600 MHz:
+
+===================================    ==============
+Parameter                              Value
+===================================    ==============
+``VTX_BND1_REPL``                      -1
+``VTX_BND1_CH1``                       5600
+:ref:`VTX_BAND <VTX_BAND>`             11
+:ref:`VTX_CHANNEL <VTX_CHANNEL>`       0
+===================================    ==============
+
+**Changing a standard band.** Set ``VTX_BNDn_REPL`` to the band to change, and only the channels that should differ. They are then sent as a frequency, like those of an added band. The channels left at 0 keep their standard frequency, and are sent as they are without user bands. If both user bands change the same channel, the one in ``VTX_BND2_*`` is used. For example, to move RaceBand channel 1 to 5680 MHz and disable channel 8:
+
+===================================    ==============
+Parameter                              Value
+===================================    ==============
+``VTX_BND1_REPL``                      4
+``VTX_BND1_CH1``                       5680
+``VTX_BND1_CH8``                       -1
+===================================    ==============
+
+.. note:: MSP-controlled (digital) video transmitters are given a channel that is set in a user band as a raw frequency (band 0), which not all of them support.
+
+.. note:: The user bands do not include power levels. Video transmitter power levels are set separately using the ``VTX_PWRTBL_EN`` and ``VTX_PWRTBL1`` to ``VTX_PWRTBL6`` parameters.
 
 Setting video transmitter settings
 ----------------------------------
