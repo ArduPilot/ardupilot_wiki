@@ -149,6 +149,44 @@ Please follow these instructions:
 [/site]
 
 
+.. _ekf-magnetometer-fusion-mode:
+
+EKF Magnetometer Fusion Mode
+============================
+
+:ref:`EK3_MAG_CAL<EK3_MAG_CAL>` sets when EKF3 uses full 3-axis magnetometer fusion and when it uses simple heading fusion. 3-axis fusion also estimates the earth magnetic field and the vehicle's own (body-fixed) field, so it can correct for small compass offset errors. Use it only where the external magnetic field is stable. Heading fusion does not learn the magnetic field, but it also makes compass calibration and alignment errors harder for the EKF to detect.
+
++-------+------------------------------------+---------------------------------------------------------------------------------------------+
+| Value | Name                               | Behaviour                                                                                   |
++=======+====================================+=============================================================================================+
+| 0     | When flying                        | Heading fusion on the ground, 3-axis fusion in flight (Plane default)                       |
++-------+------------------------------------+---------------------------------------------------------------------------------------------+
+| 1     | When manoeuvring                   | 3-axis fusion only when manoeuvring                                                         |
++-------+------------------------------------+---------------------------------------------------------------------------------------------+
+| 2     | Never                              | Heading fusion at all times. Recommended if the external field varies (Rover default)       |
++-------+------------------------------------+---------------------------------------------------------------------------------------------+
+| 3     | After first climb yaw reset        | Heading fusion on the ground, 3-axis fusion after the final in-air yaw and field reset      |
+|       |                                    | (Copter default)                                                                            |
++-------+------------------------------------+---------------------------------------------------------------------------------------------+
+| 4     | Always                             | 3-axis fusion at all times, including on the ground and during takeoff                      |
++-------+------------------------------------+---------------------------------------------------------------------------------------------+
+| 7     | On ground and after first climb    | 3-axis fusion on the ground, held off during the initial climb, then resumed after the      |
+|       | yaw reset                          | final in-air yaw and field reset (4.8 and later)                                            |
++-------+------------------------------------+---------------------------------------------------------------------------------------------+
+| 8     | After first climb or descent yaw   | Same as 3, but the final in-air yaw and field reset can also happen after descending more   |
+|       | reset                              | than 2.5m below the takeoff height, for vehicles dropped in Throw mode (4.8 and later)      |
++-------+------------------------------------+---------------------------------------------------------------------------------------------+
+
+Value 8 is meant for vehicles dropped in Copter's Throw mode[site wiki="copter"] (:ref:`THROW_TYPE<THROW_TYPE>` = 1)[/site]. Do not use it if ground effect can make the height read low while the vehicle is still on the takeoff surface.
+
+:ref:`EK3_MAG_MASK<EK3_MAG_MASK>` forces heading fusion on the selected EKF cores, whatever the value of :ref:`EK3_MAG_CAL<EK3_MAG_CAL>`.
+
+Values 5 and 6 are deprecated; use :ref:`EK3_SRC1_YAW<EK3_SRC1_YAW>` to select an external yaw source instead.
+
+Value 7 is for vehicles whose compass sits close to the motors or power wiring. On the ground, the EKF learns the field before takeoff, so it can adapt when a battery swap changes the vehicle's magnetic signature. Value 3 cannot do this. Learning continues while armed on the ground. It stops once the EKF detects flight, and resumes after the final in-air yaw and field reset. This avoids the initial climb, when motor current interference is usually strongest and would corrupt the learned offsets; value 4 keeps learning through it. :ref:`EK3_MAG_CAL<EK3_MAG_CAL>` requires a reboot to take effect.
+
+While the EKF sees the vehicle as on the ground and not moving, value 7 also anchors the EKF yaw to the measured compass heading. A stationary vehicle gives 3-axis fusion no way to separate a yaw error from the learned body field, so without this the EKF yaw could slowly drift away from the compass heading and cause an "EKF3 Yaw inconsistent" pre-arm failure. The anchor is released when the EKF detects movement. Any horizontal part of the vehicle's own field at right angles to the horizontal earth field cannot be separated from yaw by a heading measurement, so it shows up as a heading offset rather than being learned. The XKFS log message ``MAG_FUSION`` field shows 3 while the yaw is anchored.
+
 .. _automatic-compass-offset-calibration:
 
 Automatic Offset Calibration
