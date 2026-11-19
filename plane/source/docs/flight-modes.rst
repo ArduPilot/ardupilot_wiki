@@ -48,6 +48,7 @@ of functionality available.
    TAKEOFF,                A,  A,  A,   Y, ,  "Automatic takeoff to specific altitude, and loiter at distance from takeoff until mode is changed"
    THERMAL,                A,  A,  A,   Y, ,  Mode entered to search for thermal lift by SOARING feature or manually if lift is encountered. See :ref:`THERMAL Mode <thermal-mode>`
    AUTOLAND,               A,  A,  A,   Y, ,  Fixed wing Autoland See :ref:`AUTOLAND Mode <mode_autoland>`
+   GLIDE,                  A,  A,  A,    , ,  "Failsafe glide: wings level, STAB_PITCH_DOWN nose down, zero throttle. See :ref:`GLIDE Mode <glide-mode>` (4.8 and later)"
 
 .. list-table::
    :header-rows: 1
@@ -95,6 +96,7 @@ Flight Mode List
     CIRCLE Mode <circle-mode>
     FBWA Mode (FLY BY WIRE_A) <fbwa-mode>
     FBWB Mode (FLY BY WIRE_B) <fbwb-mode>
+    GLIDE Mode <glide-mode>
     GUIDED Mode <guided-mode>
     LOITER Mode <loiter-mode>
     MANUAL Mode <manual-mode>
