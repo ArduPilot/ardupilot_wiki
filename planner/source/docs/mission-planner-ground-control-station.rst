@@ -70,5 +70,48 @@ On the Mission Planner Flight Data map, you can right-click on the map and just 
 
 .. note:: :ref:`Go to this page <copter:ac2_guidedmode>` for a full description of how to use Guided Mode on Copter.
 
+.. _mission-planner-adsb:
 
+ADS-B Traffic
+=============
 
+.. image:: ../../../images/ADSB_MissionPlanner_tooltip.jpg
+    :target: ../_images/ADSB_MissionPlanner_tooltip.jpg
+
+Mission Planner shows nearby aircraft on the Flight Data map. Hovering over an aircraft shows its ICAO address, callsign, squawk, altitude, speed, vertical speed, heading and distance from the vehicle. Aircraft are orange, and turn red when the vehicle's ADS-B avoidance reports a high collision threat for them. Aircraft not heard from for 30 seconds are removed from the map.
+
+Traffic can come from two sources:
+
+- **The vehicle:** if the vehicle has an ADS-B receiver, Mission Planner displays the aircraft it reports with no setup in Mission Planner. See :ref:`copter:common-ads-b-receiver` for setting up the receiver and streaming its data to the ground station.
+- **The ground station:** Mission Planner can read traffic itself from an ADS-B receiver attached to the PC, from a receiver on the network, or from an internet traffic service.
+
+Receiving traffic at the ground station
+---------------------------------------
+
+Enable this with the **ADSB** checkbox on the CONFIG/Planner screen. When it is checked, Mission Planner asks for a server:
+
+- **Internet service:** enter the base URL of a service that provides the ADS-B Exchange v2 API, e.g. ``https://api.adsb.lol`` (the default). Mission Planner requests aircraft around the vehicle, or around the map centre if the vehicle has no position, starting with a 100 nautical mile radius and widening it up to 250 nm while fewer than 10 aircraft are seen. An internet connection is required.
+- **Network receiver:** enter the IP address or hostname of a computer running receiver software such as dump1090, and then its TCP port (default 30003). Mission Planner reads SBS-1 (BaseStation), AVR and Beast format data.
+
+For receiver software running on the same PC, enter ``127.0.0.1`` as the server and the port the software uses:
+
++-----------------------+-------+
+| Software and format   | Port  |
++=======================+=======+
+| dump1090 SBS-1        | 30003 |
++-----------------------+-------+
+| dump1090 AVR          | 30002 |
++-----------------------+-------+
+| RTL1090 SBS-1         | 31004 |
++-----------------------+-------+
+| RTL1090 AVR           | 31001 |
++-----------------------+-------+
+| ADSB#                 | 47806 |
++-----------------------+-------+
+
+Unchecking ADSB stops reception and clears the aircraft from the map.
+
+Sending ground station traffic to the vehicle
+---------------------------------------------
+
+While connected, Mission Planner sends the aircraft it received itself (not those reported by the vehicle) to the vehicle as ``ADSB_VEHICLE`` messages. Only the 10 nearest aircraft within 10 km of the vehicle are sent, one message per second in turn, so each is updated every few seconds. The vehicle uses them if :ref:`ADSB_TYPE <copter:ADSB_TYPE>` is set to 1 (MAVLink), for example for ADS-B avoidance. Because of the delay through the ground station and the slow update rate, this should not be relied upon in place of a receiver on the vehicle.
