@@ -126,6 +126,6 @@ The P1/P2 flight controller has 2 analog inputs.
 Loading Firmware
 ================
 
-The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of xxxxxx.apj firmware files with any ArduPilot compatible ground station.
+The board comes pre-installed with an ArduPilot compatible bootloader, allowing the loading of \*.apj firmware files with any ArduPilot compatible ground station.
 
 Firmware for these boards can be found `here <https://firmware.ardupilot.org/>`_ in sub-folders labeled “SULIGH7-P1-P2”.

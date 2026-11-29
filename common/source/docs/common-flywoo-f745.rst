@@ -175,7 +175,7 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the xxxxxxxxxx.apj firmware files.
+any ArduPilot ground station software. Updates should be done with the \*.apj firmware files.
 
 Firmware
 ========
