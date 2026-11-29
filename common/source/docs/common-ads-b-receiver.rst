@@ -80,11 +80,18 @@ To enable streaming the ADSB data to the GCS you'll want to check your StreamRat
 Once operational aircraft within about 50km should appear on the ground
 station map.
 
-.. image:: ../../../images/ADSB_MissionPlanner.jpg
-    :target: ../_images/ADSB_MissionPlanner.jpg
+.. image:: ../../../images/ADSB_MissionPlanner_tooltip.jpg
+    :target: ../_images/ADSB_MissionPlanner_tooltip.jpg
 
 To test the system you can compare with flights shown on
 `flightradar24.com <https://www.flightradar24.com/>`__.
+
+Mission Planner
+===============
+
+Mission Planner shows each aircraft that the vehicle reports in ``ADSB_VEHICLE`` messages as an aircraft icon on the Flight Data map. Hovering over an icon shows its ICAO address, callsign, squawk, altitude, speed, vertical speed, heading and distance from the vehicle. Icons are orange, and turn red when the vehicle reports a high collision threat for that aircraft (see :ref:`Enabling Manned Vehicle Avoidance <common-ads-b-avoidance>` below). Aircraft not reported for 30 seconds are removed.
+
+Mission Planner can also show traffic received at the ground station, and send nearby aircraft from it to the vehicle. See :ref:`ADS-B Traffic in Mission Planner <planner:mission-planner-ground-control-station>`.
 
 ADSB-out configuration
 ======================================
@@ -109,6 +116,8 @@ In many cases the defaults are OK and you don't need to change any of these exce
 There are additional MAVLink messages for ADSB in uavionix.xml to allow a GCS to set all of these options. Namely, msg UAVIONIX_ADSB_OUT_CFG and UAVIONIX_ADSB_OUT_DYNAMIC where the _cfg is the only place where you can assign a custom callsign.
 
 .. note:: Mission Planner's transponder tab will not send correct messages to Sagetech's XP series transponders. In order to change operating mode, Sagetech's Engineering GUI can be used to set the transponder to ALT mode to ensure transmission is working with the flight controller.
+
+.. _common-ads-b-avoidance:
 
 Enabling Manned Vehicle Avoidance
 =================================
