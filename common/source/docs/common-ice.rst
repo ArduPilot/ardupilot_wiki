@@ -91,8 +91,8 @@ If using PWM outputs,
 .. tabs::
    .. tab:: ArduPilot 4.6 and later
 
-      - the PWM value sent to the ignition power switch when the engine should be running or stopped is set by the  :ref:`SERVOx_MIN<SERVO10_MIN>` and :ref:`SERVOx_MAX<SERVO10_MIN>` value of the output used for the `Ignition` function.
-      - the PWM value sent to the starter switch when it should be cranking is set by the :ref:`SERVOx_MIN<SERVO10_MIN>` and :ref:`SERVOx_MAX<SERVO10_MIN>` value of the output used for the `Starter` function.
+      - the PWM value sent to the ignition power switch when the engine should be running or stopped is set by the  :ref:`SERVOx_MIN<SERVO10_MIN>` and :ref:`SERVOx_MAX<SERVO10_MAX>` value of the output used for the `Ignition` function.
+      - the PWM value sent to the starter switch when it should be cranking is set by the :ref:`SERVOx_MIN<SERVO10_MIN>` and :ref:`SERVOx_MAX<SERVO10_MAX>` value of the output used for the `Starter` function.
 
    .. tab:: ArduPilot prior to 4.6
 
