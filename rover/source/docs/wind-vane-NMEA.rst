@@ -14,7 +14,7 @@ particularly in low wind speeds.
     :width: 50%
     
 The NMEA driver can be selected by setting :ref:`WNDVN_TYPE <WNDVN_TYPE>` to 4 and/or :ref:`WNDVN_SPEED_TYPE <WNDVN_SPEED_TYPE>` to 4. The driver uses a serial port,
-the selected :ref:`seral port's protocol<SERIAL2_PROTOCOL>` should set to type 21 for WindVane.  For use with a wind vane the :ref:`WNDVN_DIR_OFS <WNDVN_DIR_OFS>` parameter
+the selected serial port's protocol (``SERIALx_PROTOCOL``) should be set to type 21 for WindVane.  For use with a wind vane the :ref:`WNDVN_DIR_OFS <WNDVN_DIR_OFS>` parameter
 can be set to account for any offset between the wind vanes' forward direction that of the vehicle. Electrical connection is slightly more complex as NMEA 0183 uses a RS-422 signal.
 Commercial RS-422 to ttl logic level converters designed for use with NMEA will make this connection easy however, they can be costly. It is possible to use a RS-233 converter
 with most NMEA devices, these are much more readily available. This example shows a MAX3232 based transceiver board from SparkFun, for use with a expensive device such as a wind vane it
