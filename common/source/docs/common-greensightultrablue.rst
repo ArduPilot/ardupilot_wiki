@@ -854,12 +854,12 @@ JP21 - I2S1 (I2C Slave/Connection)
 
 J2 - Jetson Payload 1
 ^^^^^^^^^^^^^^^^^^^^^
-.. image: ../../../images/UltraBlue_J2_primary_payload_connector.png
+.. image:: ../../../images/UltraBlue_J2_primary_payload_connector.png
     :target: ../_images/UltraBlue_J2_primary_payload_connector.png
 
 J3 - Jetson Payload 2
 ^^^^^^^^^^^^^^^^^^^^^
-.. image: ../../../images/UltraBlue_J3_secondary_payload_connector.png
+.. image:: ../../../images/UltraBlue_J3_secondary_payload_connector.png
     :target: ../_images/UltraBlue_J3_secondary_payload_connector.png
 
 J1 - Mezzanine Connector
@@ -955,7 +955,7 @@ J1 - Mezzanine Connector
    <td>One Wire Bus to Jetson (3.3v PU)</td>
    </tr>
    </tbody>
-   </table>`
+   </table>
 
 RC Input
 ========
