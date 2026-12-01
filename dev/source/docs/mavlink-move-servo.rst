@@ -80,7 +80,7 @@ The servo's position can be set by sending a `COMMAND_LONG <https://mavlink.io/e
 
 .. note::
 
-   "ServoRelayEvent: Channel x is already in use" will be displayed if you try to move a servo that is configured for use as a control surface or for some other feature.  Check the :ref:`SERVOx_FUNCTION <copter:SERVO1_FUNCTION>` parameter value and ensure it is 0 ("Disabled"), 1 ("RCPassThru"), 22 ("SprayerPump"), 23 ("SprayerSpinner"), or between 51 ("RCIN1") and 66 ("RCIN16")
+   "ServoRelayEvent: Channel x is already in use" will be displayed if you try to move a servo that is configured for use as a control surface or for some other feature.  Check the ``SERVOx_FUNCTION`` parameter value and ensure it is 0 ("Disabled"), 1 ("RCPassThru"), 22 ("SprayerPump"), 23 ("SprayerSpinner"), or between 51 ("RCIN1") and 66 ("RCIN16")
 
 **Example**
 
@@ -99,7 +99,7 @@ The example commands below can be copy-pasted into MAVProxy (aka SITL) to test t
 Cycle the Servo position with MAV_CMD_DO_REPEAT_SERVO
 -----------------------------------------------------
 
-The servo's position can be set to cycle (i.e. toggle) between a PWM value and :ref:`SERVOx_TRIM <copter:SERVO1_TRIM>` by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with fields set as specified for the `MAV_CMD_DO_REPEAT_SERVO <https://mavlink.io/en/messages/common.html#MAV_CMD_DO_REPEAT_SERVO>`__ command.
+The servo's position can be set to cycle (i.e. toggle) between a PWM value and ``SERVOx_TRIM`` by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with fields set as specified for the `MAV_CMD_DO_REPEAT_SERVO <https://mavlink.io/en/messages/common.html#MAV_CMD_DO_REPEAT_SERVO>`__ command.
 
 .. raw:: html
 

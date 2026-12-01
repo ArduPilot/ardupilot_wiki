@@ -72,9 +72,9 @@ More than one Packet Digital MPPT board can be connected in parallel to the same
 
 To allow the autopilot to connect to all the MPPTs:
 
-- Enable one battery monitor per MPPT by setting :ref:`BATTx_MONITOR <BATT_MONITOR>` = 8
+- Enable one battery monitor per MPPT by setting ``BATTx_MONITOR`` = 8
 - Use Mission Planner's SETUP >> Optional Hardware >> UAVCAN(DroneCAN) page's "Menu" button to manually configure the uavcan.node_id of each MPPT
-- set :ref:`BATTx_SERIAL_NUM <BATT_SERIAL_NUM>` to match the uavcan.node_ids set above.
+- set ``BATTx_SERIAL_NUM`` to match the uavcan.node_ids set above.
 - You can sum all the MPPT currents using a "SUM (10)" power monitor type. See :ref:`common-power-module-configuration-in-mission-planner`.
 
 Videos

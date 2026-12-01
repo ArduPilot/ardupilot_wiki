@@ -19,7 +19,7 @@ Connect the MinimOSD to the any of the autopilot's serial ports as shown below. 
 .. image:: ../../../images/MinimOSD_Pixhawk.jpg
     :target: ../_images/MinimOSD_Pixhawk.jpg
 
-Set :ref:`SERIALx_PROTOCOL <SERIAL2_PROTOCOL>` = 1 (MAVLink1) because MinimOSD does not understand MAVLink2
+Set ``SERIALx_PROTOCOL`` = 1 (MAVLink1) because MinimOSD does not understand MAVLink2
 
 Basic wiring Diagram
 ====================

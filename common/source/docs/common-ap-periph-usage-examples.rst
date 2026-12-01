@@ -61,29 +61,29 @@ In this example, a quadplane with outputs 5-8 used for 4 DShot ESCs with telemet
 
 On the main autopilot you need to set:
 
-- [site wiki="copter,plane,rover,sub"]:ref:`CAN_Px_DRIVER <CAN_P1_DRIVER>`\ [/site][site wiki="dev"]:ref:`CAN_Px_DRIVER <copter:CAN_P1_DRIVER>`\ [/site] = 1
-- [site wiki="copter,plane,rover,sub"]:ref:`CAN_Dx_PROTOCOL <CAN_D1_PROTOCOL>`\ [/site][site wiki="dev"]:ref:`CAN_Dx_PROTOCOL <copter:CAN_D1_PROTOCOL>`\ [/site] = 1
-- [site wiki="copter,plane,rover,sub"]:ref:`CAN_Dx_UC_ESC_BM <CAN_D1_UC_ESC_BM>`\ [/site][site wiki="dev"]:ref:`CAN_Dx_UC_ESC_BM <copter:CAN_D1_UC_ESC_BM>`\ [/site] = 240 or the bitmask of motor outputs
-- [site wiki="copter,plane,rover,sub"]:ref:`CAN_Dx_UC_ESC_OF <CAN_D1_UC_ESC_OF>`\ [/site][site wiki="dev"]:ref:`CAN_Dx_UC_ESC_OF <copter:CAN_D1_UC_ESC_OF>`\ [/site] = 4 or the offset number to the first ESC output. This makes the transmission of CAN packets much more efficient
+- ``CAN_Px_DRIVER`` = 1
+- ``CAN_Dx_PROTOCOL`` = 1
+- ``CAN_Dx_UC_ESC_BM`` = 240 or the bitmask of motor outputs
+- ``CAN_Dx_UC_ESC_OF`` = 4 or the offset number to the first ESC output. This makes the transmission of CAN packets much more efficient
 
 On the DroneCAN PWM node you need to set:
 
-- :ref:`OUTx_FUNCTION <dev:OUT1_FUNCTION>` = 33 + ESC number
+- ``OUTx_FUNCTION`` = 33 + ESC number
 - :ref:`OUT_BLH_MASK <dev:OUT_BLH_MASK>` = 15 or a bitmask of which ESCs are active
 
 PWM Output
 ----------
 On the main autopilot you need to set:
 
-- [site wiki="copter,plane,rover,sub"]:ref:`CAN_Dx_UC_SRV_BM <CAN_D1_UC_SRV_BM>`\ [/site][site wiki="dev"]:ref:`CAN_Dx_UC_SRV_BM <copter:CAN_D1_UC_SRV_BM>`\ [/site] to a bitmask of servos you want to send over CAN.
-- [site wiki="copter,plane,rover,sub"]:ref:`CAN_Dx_UC_SRV_RT <CAN_D1_UC_SRV_RT>`\ [/site][site wiki="dev"]:ref:`CAN_Dx_UC_SRV_RT <copter:CAN_D1_UC_SRV_RT>`\ [/site] to the output rate. This is typically 50 Hz for most servos.
+- ``CAN_Dx_UC_SRV_BM`` to a bitmask of servos you want to send over CAN.
+- ``CAN_Dx_UC_SRV_RT`` to the output rate. This is typically 50 Hz for most servos.
 
 On the CAN node you need to set:
 
 - :ref:`OUT_BLH_MASK <dev:OUT_BLH_MASK>` = 0 to disable DShot
 - :ref:`ESC_PWM_TYPE <dev:ESC_PWM_TYPE>` = 0 for normal PWM
-- :ref:`OUTx_FUNCTION <dev:OUT1_FUNCTION>` to a value of 50 plus the servo number for each output you want to be enabled as PWM output
-- :ref:`OUTx_FUNCTION <dev:OUT1_FUNCTION>` = 0 for any outputs you do not have connected. Do not leave them at the default of 33 + ESC number
+- ``OUTx_FUNCTION`` to a value of 50 plus the servo number for each output you want to be enabled as PWM output
+- ``OUTx_FUNCTION`` = 0 for any outputs you do not have connected. Do not leave them at the default of 33 + ESC number
 
 For example, if you had an elevator servo on SERVO2 on the main autopilot and you want this to appear on the first output of the CAN node (on the node's pin marked “1”) then you would set OUT1_FUNCTION = 52 (that is 50 + the servo number on the autopilot). If you wanted a rudder that is on SERVO4 to appear on output 4 then you would set OUT4_FUNCTION=54.
 

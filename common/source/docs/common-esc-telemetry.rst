@@ -24,7 +24,7 @@ Connect all ESC telemetry wires to a single serial port's RX pin on the autopilo
 
 Set the following parameters to enable BLHeli32/AM32 telemetry feedback to the autopilot's serial port:
 
-- :ref:`SERIALx_PROTOCOL <SERIAL5_PROTOCOL>` 16 (= ESC telemetry) where "x" is the autopilot serial port number connected to the ESCs telemetry wire.  The mapping between serial port numbering and UART physical ports for you autopilot should be documented in its description page linked :ref:`here <common-autopilots>`.
+- ``SERIALx_PROTOCOL`` 16 (= ESC telemetry) where "x" is the autopilot serial port number connected to the ESCs telemetry wire.  The mapping between serial port numbering and UART physical ports for you autopilot should be documented in its description page linked :ref:`here <common-autopilots>`.
 
 - :ref:`SERVO_BLH_TRATE <SERVO_BLH_TRATE>` defaults to 10 and normally does not need to be changed. this enables telemetry at a 10Hz update rate from the ESC.  If using the [site wiki="copter,plane"]:ref:`harmonic notch feature <common-imu-notch-filtering>`\ [/site][site wiki="rover,sub"]harmonic notch feature[/site] this can be raised to 100.
 

@@ -23,7 +23,7 @@ Set :ref:`ICE_ENABLE <ICE_ENABLE>` = 1 to enable the ICE feature (you may need t
 
 Throttle Servo
 ^^^^^^^^^^^^^^
-Throttle control for an IC engine is similar to controlling a standard brushless ESC. The throttle servo can be connected to any servo output with a :ref:`SERVOx_FUNCTION<SERVO3_FUNCTION>` set to 70 (Channel 3 is configured this way by default). It is important to set the Min and Max PWM values on this servo output to be within the mechanical limits of your throttle assembly (using :ref:`SERVOx_MIN<SERVO3_MIN>` and :ref:`SERVOx_MAX<SERVO3_MAX>`). While doing this, also verify that the servo moves in the correct direction with respect to manual throttle input.
+Throttle control for an IC engine is similar to controlling a standard brushless ESC. The throttle servo can be connected to any servo output with a ``SERVOx_FUNCTION`` set to 70 (Channel 3 is configured this way by default). It is important to set the Min and Max PWM values on this servo output to be within the mechanical limits of your throttle assembly (using ``SERVOx_MIN`` and ``SERVOx_MAX``). While doing this, also verify that the servo moves in the correct direction with respect to manual throttle input.
 
 Note that, by default, the throttle servo will not move unless the vehicle is
 
@@ -32,7 +32,7 @@ Note that, by default, the throttle servo will not move unless the vehicle is
 
 To test your throttle servo limits safely, you can set :ref:`ICE_OPTIONS<ICE_OPTIONS>` bit 2 (Value +4) to allow throttle control while disarmed in Manual mode, and it does not require the engine to be considered "running". If you do not want this option long-term, be sure to disable it after testing.
 
-For setting :ref:`SERVOx_MIN<SERVO3_MIN>`, you can either set it to the PWM value that corresponds to idle throttle, or set it to the PWM value that corresponds to fully closed throttle, allowing you to cut the engine even if you do not have and ignition switch. If you set it to the fully closed throttle, be sure to set :ref:`ICE_IDLE_PCT<ICE_IDLE_PCT>` to an appropriate value so that the engine does not stall after starting.
+For setting ``SERVOx_MIN``, you can either set it to the PWM value that corresponds to idle throttle, or set it to the PWM value that corresponds to fully closed throttle, allowing you to cut the engine even if you do not have and ignition switch. If you set it to the fully closed throttle, be sure to set :ref:`ICE_IDLE_PCT<ICE_IDLE_PCT>` to an appropriate value so that the engine does not stall after starting.
 
 .. warning:: If you set :ref:`ICE_IDLE_PCT<ICE_IDLE_PCT>` to a value greater than zero, the engine will be allowed to start while disarmed. If you do not want this, set :ref:`ICE_OPTIONS<ICE_OPTIONS>` bit 3 (value +8) to prevent starting while disarmed. See `Controlling the Engine`_ below for more information.
 
@@ -119,7 +119,7 @@ To configure the RC switch,
 .. tabs::
    .. tab:: ArduPilot 4.6 and later
 
-      - Set an RC auxiliary switch (:ref:`RCx_OPTION<RC6_OPTION>` = 179) be used to start the engine. This channel can start the engine or stop the engine via the ``Ignition`` and ``Starter`` motor/servo outputs (see :ref:`common-rcoutput-mapping`). Normally, the "kill" PWM value is anything below 1300us, but this can be changed using the :ref:`ICE_STARTCHN_MIN<ICE_STARTCHN_MIN>` parameter. Setting up this channel and its RC control is required for operation in order to provide a "kill" function on the throttle, even if there is no ignition or starter control.
+      - Set an RC auxiliary switch (``RCx_OPTION`` = 179) be used to start the engine. This channel can start the engine or stop the engine via the ``Ignition`` and ``Starter`` motor/servo outputs (see :ref:`common-rcoutput-mapping`). Normally, the "kill" PWM value is anything below 1300us, but this can be changed using the :ref:`ICE_STARTCHN_MIN<ICE_STARTCHN_MIN>` parameter. Setting up this channel and its RC control is required for operation in order to provide a "kill" function on the throttle, even if there is no ignition or starter control.
        
    .. tab:: ArduPilot prior to 4.6
 
