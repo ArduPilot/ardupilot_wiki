@@ -87,7 +87,7 @@ Pre-arm checks that are failing will also be sent as messages to the GCS while d
     DroneCAN: Failed to access storage!                     Possible hardware issue                             Reboot autopilot
     DroneCAN: Failed to add Node x!                         DroneCAN could not init connection to a device      Check sensor's physical connection and power supply
     DroneCAN: Node x unhealthy!                             A DroneCAN device is not providing data             Check sensor's physical connection and power supply
-    Duplicate Aux Switch Options                            Two auxiliary function switches for same feature    Check :ref:`auxiliary function<common-auxiliary-functions>` setup.  Check for :ref:`RCx_OPTION<RC1_OPTION>` parameters with same values
+    Duplicate Aux Switch Options                            Two auxiliary function switches for same feature    Check :ref:`auxiliary function<common-auxiliary-functions>` setup.  Check for ``RCx_OPTION`` parameters with same values
     EK3 sources require x                                   Selected EKF3 sources is unavailable                Connect or configure the named sensor, or change the relevant :ref:`EK3_SRC parameter set <common-ekf-sources>` to use an available source
     EKF3 Roll/Pitch inconsistent by x degs                  Roll or Pitch lean angle estimates are inconsistent Normally due to EKF3 not getting good enough GPS accuracy, but could be due to other sensors producing errors. Go outdoors, wait or reboot autopilot.
     EKF3x vel error y                                       EKF3 has velocity innovation of "y"                 EKF3 getting high position velocity innovations. Check GPS, wait or reboot.

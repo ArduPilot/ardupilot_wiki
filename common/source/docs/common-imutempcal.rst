@@ -37,8 +37,8 @@ The key factors to a good temperature calibration are:
 Before you start the calibration process you need to setup some key
 parameters:
 
- - make sure the :ref:`INS_ACCn_CALTEMP <INS_ACC1_CALTEMP>` and
-   :ref:`INS_GYRn_CALTEMP <INS_GYR1_CALTEMP>` parameters are already set
+ - make sure the ``INS_ACCn_CALTEMP`` and
+   ``INS_GYRn_CALTEMP`` parameters are already set
    (there is one parameter per IMU, make sure you set all of them). These
    are set automatically when you calibrate the accelerometers and
    gyroscopes. They record the temperature of the IMU at the time the
@@ -47,13 +47,13 @@ parameters:
    an invalid value) then you need to perform a 6-axis accel
    calibration.
 
- - set :ref:`INS_TCALn_ENABLE <INS_TCAL1_ENABLE>` to 2 for each IMU to
+ - set ``INS_TCALn_ENABLE`` to 2 for each IMU to
    enable IMU temperature calibration learning on the each IMU you
    want to calibrate. A value of 2 enables temperature calibration
    learning. The ENABLE parameter value of 2 takes effect on the next
    boot.
 
- - set :ref:`INS_TCALn_TMAX <INS_TCAL1_TMAX>` to the temperature in
+ - set ``INS_TCALn_TMAX`` to the temperature in
    degrees centigrade that you want to stop the calibration. This
    should be the high temperature that you expect to reach in your
    calibration run.
@@ -89,13 +89,13 @@ The parameters are also saved for intermediate temperatures throughout
 the calibration process. So if you run out of time (or patience)
 waiting for the calibration then you can stop it at any time by
 powering off the board. If you do this then you will need to manually
-change the :ref:`INS_TCALn_ENABLE <INS_TCAL1_ENABLE>` parameters from
+change the ``INS_TCALn_ENABLE`` parameters from
 2 to 1 to enable the new calibration data to be used. Otherwise it will
 start the calibration again on each boot. If you do interrupt the
 calibration process then you should power off the vehicle with a
 minimum of movement or you could invalidate the calibration. Stopping
 the calibration process by using a telemetry link to change the
-:ref:`INS_TCALn_ENABLE <INS_TCAL1_ENABLE>` parameters to 1 before
+``INS_TCALn_ENABLE`` parameters to 1 before
 powering off can also be done and is a good idea.
 
 Note that the calibration process requires a minimum of 10 degrees C
@@ -112,7 +112,7 @@ link to the vehicle then you can also monitor the progress via that
 link, graphing the IMU temperatures (which are in the RAW_IMU,
 SCALED_IMU2 and SCALED_IMU3 messages if you have mavlink2 enabled).
 
-On completion the :ref:`INS_TCALn_ENABLE <INS_TCAL1_ENABLE>`
+On completion the ``INS_TCALn_ENABLE``
 parameters will change to 1 for "enable" for each IMU. Once all your
 IMUs have completed calibration you can reboot the vehicle. You should
 also:

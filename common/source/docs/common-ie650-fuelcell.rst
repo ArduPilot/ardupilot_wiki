@@ -34,15 +34,15 @@ Parameter Configuration
 
 Enable the fuel cell driver by setting :ref:`GEN_TYPE <GEN_TYPE>` to 1.
 
-Fuel cell telemetry is transmitted over serial.  The appropriate serial port needs to be configured to receive fuel cell data.  Set the :ref:`SERIALX_PROTOCOL <SERIAL1_PROTOCOL>` parameter to 30 for generator.
+Fuel cell telemetry is transmitted over serial.  The appropriate serial port needs to be configured to receive fuel cell data.  Set the ``SERIALX_PROTOCOL`` parameter to 30 for generator.
 
-The generator library utilises the battery monitor mavlink message to display fuel cell telemetry on the ground station.  Two battery monitor instances are required for one fuel cell.  One for the fuel tank and another for the battery.  Set :ref:`BATTX_MONITOR <BATT_MONITOR>` parameter to 17 for the fuel cells electrical data.  Set another :ref:`BATTX_MONITOR <BATT_MONITOR>` parameter to 18 for the hydrogen tank telemetry.
+The generator library utilises the battery monitor mavlink message to display fuel cell telemetry on the ground station.  Two battery monitor instances are required for one fuel cell.  One for the fuel tank and another for the battery.  Set ``BATTX_MONITOR`` parameter to 17 for the fuel cells electrical data.  Set another ``BATTX_MONITOR`` parameter to 18 for the hydrogen tank telemetry.
 
 This fuel cell unit only reports battery percentage remaining and tank percentage remaining.  As such, the following parameters must be set for both tank and battery:
 
-- :ref:`BATTX_CAPACITY <BATT_CAPACITY>` = 100 must be set to give a sensible readout of a percentage on the GCS.
+- ``BATTX_CAPACITY`` = 100 must be set to give a sensible readout of a percentage on the GCS.
 
-- Capacity related failsafes can be set using :ref:`BATTX_LOW_MAH <BATT_LOW_MAH>`, :ref:`BATTX_CRT_MAH <BATT_CRT_MAH>`, :ref:`BATTX_ARM_MAH <BATT_ARM_MAH>`.
+- Capacity related failsafes can be set using ``BATTX_LOW_MAH``, ``BATTX_CRT_MAH``, ``BATTX_ARM_MAH``.
 
 Reboot the autopilot after setting the parameters for the settings to take effect.
 
@@ -50,7 +50,7 @@ Reboot the autopilot after setting the parameters for the settings to take effec
     In this instance, ignore the units of these parameters.  The capacities are only reported as a percentage.  As such values should be entered in the range from 1 to 100.
 
 .. note::
-    No voltage data is available for these units and a fixed voltage of 1 V is always reported.  To avoid low voltage pre-arm warnings and failsafes :ref:`BATTX_ARM_VOLT <BATT_ARM_VOLT>` = 0, :ref:`BATTX_LOW_VOLT <BATT_LOW_VOLT>` = 0, and :ref:`BATTX_CRT_VOLT <BATT_CRT_VOLT>` = 0 must be set to disable voltage related failsafes on this model.
+    No voltage data is available for these units and a fixed voltage of 1 V is always reported.  To avoid low voltage pre-arm warnings and failsafes ``BATTX_ARM_VOLT`` = 0, ``BATTX_LOW_VOLT`` = 0, and ``BATTX_CRT_VOLT`` = 0 must be set to disable voltage related failsafes on this model.
 
 
 Fuel Cell Status
@@ -70,7 +70,7 @@ A message will be displayed on the GCS and in the flight log whenever the fuel c
 Failsafes and Pre-Arm Checks
 ----------------------------
 
-Failsafes and pre-arm checks are hard-coded and based on the error codes sent by the fuel cell.  Failsafes have been separated into two groups: Low and Critical.  The error code groups are listed below.  If an error code is received from the fuel cell, the resulting failsafe action will be set by the :ref:`BATTX_FS_LOW_ACT <BATT_FS_LOW_ACT>` and :ref:`BATTX_FS_CRT_ACT <BATT_FS_CRT_ACT>` respectively.
+Failsafes and pre-arm checks are hard-coded and based on the error codes sent by the fuel cell.  Failsafes have been separated into two groups: Low and Critical.  The error code groups are listed below.  If an error code is received from the fuel cell, the resulting failsafe action will be set by the ``BATTX_FS_LOW_ACT`` and ``BATTX_FS_CRT_ACT`` respectively.
 
 .. Note::
     Monitoring of the fuel cell's internal error codes for pre-arm checks and failsafes are only done on the battery monitor instance allocated for the electrical telemetry.  The electrical battery monitor instance must therefore be set to trigger failsafes based on error codes.
@@ -273,7 +273,7 @@ A tank level failsafe has been set on battery monitor 2 so that the vehicle will
 
 - :ref:`BATT2_FS_LOW_ACT <BATT2_FS_LOW_ACT>` = 2 (RTL)
 - :ref:`BATT2_CAPACITY <BATT2_CAPACITY>` = 100
-- :ref:`BATTX_LOW_MAH <BATT_LOW_MAH>` = 25
+- ``BATTX_LOW_MAH`` = 25
 
 As previously mentioned, battery capacity failsafes can be used on this model.  Hence, as a final belt-and-braces approach a critical voltage failsafe has been set on the electrical generator monitor instance to initiate an immediate landing if battery remaining gets to 40%:
 
@@ -289,7 +289,7 @@ If you see the `Generator: Not Healthy` message in the GCS then ArduPilot has no
 - Fuel cell is powered on
 - Telemetry is connected to an autopilot serial port.
 - The serial connection is wired correctly (TX->RX, RX->TX).
-- The :ref:`SERIALX_PROTOCOL <SERIAL1_PROTOCOL>` parameter is set to generator for the correct telemetry port.
+- The ``SERIALX_PROTOCOL`` parameter is set to generator for the correct telemetry port.
 
 
 Flight Log Data

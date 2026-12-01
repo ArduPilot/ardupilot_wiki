@@ -66,7 +66,7 @@ If :ref:`Bi-directional DShot <bidir-dshot>` will be used, DShot300 and DShot600
 Configure the Servo Functions
 =============================
 
-As mentioned above, if using an autopilot with an IOMCU (e.g. Pixhawk, CubeOrange,etc.) the ESCs should be connected to the AUX outputs instead of the default MAIN outputs.  This in turn means that the corresponding :ref:`SERVOx_FUNCTION <SERVO9_FUNCTION>` parameters must be updated so the autopilot knows which output is connected to the ESCs/motors.   This can be most easily done using Mission Planner's "Servo Output" page
+As mentioned above, if using an autopilot with an IOMCU (e.g. Pixhawk, CubeOrange,etc.) the ESCs should be connected to the AUX outputs instead of the default MAIN outputs.  This in turn means that the corresponding ``SERVOx_FUNCTION`` parameters must be updated so the autopilot knows which output is connected to the ESCs/motors.   This can be most easily done using Mission Planner's "Servo Output" page
 
 .. image:: ../../../images/dshot-setup-mp-servooutput.png
 

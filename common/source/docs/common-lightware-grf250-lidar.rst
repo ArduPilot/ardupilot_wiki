@@ -66,11 +66,11 @@ Additional GRF-specific Parameters
 
 The GRF-specific parameters below apply to both the serial (TYPE = 45) and I2C (TYPE = 48) backends.
 
-When :ref:`RNGFNDx_TYPE <RNGFND1_TYPE>` is set to a LightWare GRF backend and the autopilot is rebooted, the following additional parameters become available:
+When ``RNGFNDx_TYPE`` is set to a LightWare GRF backend and the autopilot is rebooted, the following additional parameters become available:
 
-- :ref:`RNGFNDx_GRF_RET <RNGFND1_GRF_RET>`: Selects which return type to use (0: FirstRaw, 1: FirstFiltered, 2: LastRaw, 3: LastFiltered).
-- :ref:`RNGFNDx_GRF_ST <RNGFND1_GRF_ST>`: Sets the minimum acceptable return signal strength in dB. Returns weaker than this value are ignored (0 disables filtering).
-- :ref:`RNGFNDx_GRF_RATE <RNGFND1_GRF_RATE>`: Sets the sensor update rate in Hz. GRF250 supports 1–50 readings per second, while GRF500 supports 0.5–10 readings per second.
+- ``RNGFNDx_GRF_RET``: Selects which return type to use (0: FirstRaw, 1: FirstFiltered, 2: LastRaw, 3: LastFiltered).
+- ``RNGFNDx_GRF_ST``: Sets the minimum acceptable return signal strength in dB. Returns weaker than this value are ignored (0 disables filtering).
+- ``RNGFNDx_GRF_RATE``: Sets the sensor update rate in Hz. GRF250 supports 1–50 readings per second, while GRF500 supports 0.5–10 readings per second.
 
 Testing the Sensor
 ------------------

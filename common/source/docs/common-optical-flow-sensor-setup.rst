@@ -54,7 +54,7 @@ Inflight Calibration
 
 If the vehicle has a GPS, the inflight calibration procedures is the easiest way to get a good calibration:
 
-- Set :ref:`RCx_OPTION <RC8_OPTION>` = 158 (Optflow Calibration) to allow starting the calibration from an :ref:`auxiliary switch <common-auxiliary-functions>`
+- Set ``RCx_OPTION`` = 158 (Optflow Calibration) to allow starting the calibration from an :ref:`auxiliary switch <common-auxiliary-functions>`
 - Setup the EKF3 to use GPS (the default)
 
   - :ref:`EK3_SRC1_POSXY <EK3_SRC1_POSXY>` = 3 (GPS)

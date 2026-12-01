@@ -15,7 +15,7 @@ Steps before Mapping
 --------------------
 
 - The vehicle should be :ref:`setup as a boat <boat-configuration>` meaning :ref:`FRAME_CLASS <FRAME_CLASS>` should be set to "2" (Boat)
-- The :ref:`sonar <common-underwater-sonars-landingpage>` should be directly connected to the autopilot with :ref:`RNGFNDx_ORIENT <RNGFND1_ORIENT>`  = "25" (Down)
+- The :ref:`sonar <common-underwater-sonars-landingpage>` should be directly connected to the autopilot with ``RNGFNDx_ORIENT``  = "25" (Down)
 - :ref:`Onboard logs <common-downloading-and-analyzing-data-logs-in-mission-planner>` can be large so ensure the autopilot has a good quality SD card inserted with sufficient space (8GB or larger is a good choice)
 
 Extract DPTH messages from the Onboard Log

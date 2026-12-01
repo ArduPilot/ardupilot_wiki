@@ -39,15 +39,15 @@ Parameter Configuration
 
 Enable the fuel cell driver by setting :ref:`GEN_TYPE <GEN_TYPE>` to 2.
 
-Fuel cell telemetry is transmitted over serial.  The appropriate serial port needs to be configured to receive fuel cell data.  Set the :ref:`SERIALX_PROTOCOL <SERIAL1_PROTOCOL>` parameter to 30 for generator.
+Fuel cell telemetry is transmitted over serial.  The appropriate serial port needs to be configured to receive fuel cell data.  Set the ``SERIALX_PROTOCOL`` parameter to 30 for generator.
 
-The generator library utilises the battery monitor mavlink messages to display fuel cell telemetry on the ground station.  Two battery monitor instances are required for one fuel cell.  One for the fuel tank and another for the battery.  Set :ref:`BATTX_MONITOR <BATT_MONITOR>` parameter to 17 for the fuel cells electrical data.  Set another :ref:`BATTX_MONITOR <BATT_MONITOR>` parameter to 18 for the hydrogen tank telemetry.
+The generator library utilises the battery monitor mavlink messages to display fuel cell telemetry on the ground station.  Two battery monitor instances are required for one fuel cell.  One for the fuel tank and another for the battery.  Set ``BATTX_MONITOR`` parameter to 17 for the fuel cells electrical data.  Set another ``BATTX_MONITOR`` parameter to 18 for the hydrogen tank telemetry.
 
 This fuel cell unit reports tank percentage remaining.  As such, the following parameter must be set for the tank battery monitor:
 
-- :ref:`BATTX_CAPACITY <BATT_CAPACITY>` = 100 must be set to give a sensible readout of a percentage on the GCS.
+- ``BATTX_CAPACITY`` = 100 must be set to give a sensible readout of a percentage on the GCS.
 
-- Tank capacity related failsafes can be set using :ref:`BATTX_LOW_MAH <BATT_LOW_MAH>`, :ref:`BATTX_CRT_MAH <BATT_CRT_MAH>`, :ref:`BATTX_ARM_MAH <BATT_ARM_MAH>`.
+- Tank capacity related failsafes can be set using ``BATTX_LOW_MAH``, ``BATTX_CRT_MAH``, ``BATTX_ARM_MAH``.
 
 Reboot the autopilot after setting the parameters for the settings to take effect.
 
@@ -81,7 +81,7 @@ A message will be displayed on the GCS and in the flight log whenever the fuel c
 Failsafes and Pre-Arm Checks
 ----------------------------
 
-Failsafes and pre-arm checks are hard-coded and based on the error codes sent by the fuel cell.  Failsafes have been separated into two groups: Low and Critical.  The error code groups are listed below.  If an error code is received from the fuel cell, the resulting failsafe action will be set by the :ref:`BATTX_FS_LOW_ACT <BATT_FS_LOW_ACT>` and :ref:`BATTX_FS_CRT_ACT <BATT_FS_CRT_ACT>` respectively.
+Failsafes and pre-arm checks are hard-coded and based on the error codes sent by the fuel cell.  Failsafes have been separated into two groups: Low and Critical.  The error code groups are listed below.  If an error code is received from the fuel cell, the resulting failsafe action will be set by the ``BATTX_FS_LOW_ACT`` and ``BATTX_FS_CRT_ACT`` respectively.
 
 .. Note::
     Monitoring of the fuel cell's internal error codes for pre-arm checks and failsafes are only done on the battery monitor instance allocated for the electrical telemetry.  The electrical battery monitor instance must therefore be set to trigger failsafes based on error codes.
@@ -184,7 +184,7 @@ A tank level failsafe has been set on battery monitor 2 so that the vehicle will
 
 - :ref:`BATT2_FS_LOW_ACT <BATT2_FS_LOW_ACT>` = 2 (RTL)
 - :ref:`BATT2_CAPACITY <BATT2_CAPACITY>` = 100
-- :ref:`BATTX_LOW_MAH <BATT_LOW_MAH>` = 20
+- ``BATTX_LOW_MAH`` = 20
 
 As previously mentioned, normal voltage failsafes can be used on this fuel cell model.  Hence, as a final belt-and-braces approach a critical voltage failsafe has been set on the electrical generator monitor instance to initiate an immediate landing if voltage gets to 3.3 V per cell:
 
@@ -199,7 +199,7 @@ If you see the `Generator: Not Healthy` message in the GCS then ArduPilot has no
 - Fuel cell is powered on
 - Telemetry is connected to an autopilot serial port.
 - The serial connection is wired correctly (TX->RX, RX->TX).
-- The :ref:`SERIALX_PROTOCOL <SERIAL1_PROTOCOL>` parameter is set to generator for the correct telemetry port.
+- The ``SERIALX_PROTOCOL`` parameter is set to generator for the correct telemetry port.
 
 
 Flight Log Data

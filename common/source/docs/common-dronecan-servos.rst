@@ -30,11 +30,11 @@ AP_Periph Setup
 
 To set up servo control on an AP_Periph node, set the following parameters on the node:
 
--  :ref:`OUTx_FUNCTION<dev:OUT1_FUNCTION>` = 51 for actuator id 1, 52 for actuator id 2, etc. This assigns the output channel to respond to ``uavcan.equipment.actuator.Command``.
--  :ref:`OUTx_MIN<dev:OUT1_MIN>` = 1100, the minimum PWM output in microseconds. Set according to servo specifications.
--  :ref:`OUTx_MAX<dev:OUT1_MAX>` = 1900, the maximum PWM output in microseconds. Set according to servo specifications.
--  :ref:`OUTx_TRIM<dev:OUT1_TRIM>` = 1500, the PWM output in microseconds at neutral autopilot command.
--  :ref:`OUTx_REVERSED<dev:OUT1_REVERSED>` = 0 (default), set to 1 to reverse the servo direction.
+-  ``OUTx_FUNCTION`` = 51 for actuator id 1, 52 for actuator id 2, etc. This assigns the output channel to respond to ``uavcan.equipment.actuator.Command``.
+-  ``OUTx_MIN`` = 1100, the minimum PWM output in microseconds. Set according to servo specifications.
+-  ``OUTx_MAX`` = 1900, the maximum PWM output in microseconds. Set according to servo specifications.
+-  ``OUTx_TRIM`` = 1500, the PWM output in microseconds at neutral autopilot command.
+-  ``OUTx_REVERSED`` = 0 (default), set to 1 to reverse the servo direction.
 -  :ref:`OUT_RATE<dev:OUT_RATE>` = 50 (default), output rate in Hz for all servo outputs on the node.
 
 Actuator Telemetry Setup

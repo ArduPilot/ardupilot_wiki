@@ -72,7 +72,7 @@ Depending on vehicle design and pilot experience, it can be desirable to limit h
     - :ref:`JS_GAIN_MIN<JS_GAIN_MIN>`, :ref:`JS_GAIN_MAX<JS_GAIN_MAX>`, and :ref:`JS_GAIN_DEFAULT<JS_GAIN_DEFAULT>` for its limits and starting value
     - :ref:`JS_THR_GAIN<JS_THR_GAIN>` for an additional scaling applied to vertical inputs, to either reduce them further or boost them relative to horizontal/turning inputs
     - :ref:`JS_GAIN_STEPS<JS_GAIN_STEPS>` to determine how much the gain changes with each increment/decrement button press
-- When using radio channels for RC control of the vehicle, it is possible to ignore small RC stick adjustments and timing inconsistencies using :ref:`RCn_DZ<RC1_DZ>` to specify the deadzone for each RC channel
+- When using radio channels for RC control of the vehicle, it is possible to ignore small RC stick adjustments and timing inconsistencies using ``RCn_DZ`` to specify the deadzone for each RC channel
 - Attitude stabilisation limits the vehicle's maximum lean angle (roll/pitch away from level) to :ref:`ATC_ANGLE_MAX<ATC_ANGLE_MAX>`
 - Automatic depth control (in modes like ALT_HOLD, SURFTRAK, POSHOLD, and CIRCLE) can be configured with the parameters
 
@@ -91,7 +91,7 @@ Depending on vehicle design and pilot experience, it can be desirable to limit h
 
     .. note:: Dshot ESCs ignore these values. Range is fixed at 1000µs to 2000µs.
 
-    - If one or more PWM ESC controlled motors are moving while disarmed, it may be necessary to adjust the relevant :ref:`SERVOn_TRIM<SERVO1_TRIM>` parameter(s) to correct the neutral points
+    - If one or more PWM ESC controlled motors are moving while disarmed, it may be necessary to adjust the relevant ``SERVOn_TRIM`` parameter(s) to correct the neutral points
 - Motor output scaling can also be adjusted automatically, :ref:`in response to feedback from the power/battery monitoring system <copter:current-limiting-and-voltage-scaling>`, using
 
   - :ref:`MOT_BAT_CURR_MAX<MOT_BAT_CURR_MAX>` to reduce the power output after excessive current draw occurs for more than :ref:`MOT_BAT_CURR_TC<MOT_BAT_CURR_TC>`, and/or
