@@ -79,7 +79,7 @@ default protocols shown
 RC Input
 ========
 
-RC input is configured on the RX2 (UART2_RX) pin. It supports all RC protocols except PPM. See :ref:`common-rc-systems` for details for a specific RC system. :ref:`SERIAL 2_PROTOCOL<SERIAL2_PROTOCOL>` is set to "23", by default, to enable this.
+RC input is configured on the RX2 (UART2_RX) pin. It supports all RC protocols except PPM. See :ref:`common-rc-systems` for details for a specific RC system. :ref:`SERIAL2_PROTOCOL<SERIAL2_PROTOCOL>` is set to "23", by default, to enable this.
 
 - SBUS/DSM/SRXL connects to the RX2 pin but SBUS requires that the :ref:`SERIAL2_OPTIONS<SERIAL2_OPTIONS>` be set to "3".
 

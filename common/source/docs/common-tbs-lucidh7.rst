@@ -114,7 +114,7 @@ The correct battery setting parameters are:
 Pads for a second analog battery monitor are provided. To use:
 
 
-* Set :ref:`BATT2_MONIOTOR<BATT2_MONITOR>` = 4
+* Set :ref:`BATT2_MONITOR<BATT2_MONITOR>` = 4
 * :ref:`BATT2_VOLT_PIN<BATT2_VOLT_PIN__AP_BattMonitor_Analog>` = 18
 * :ref:`BATT2_CURR_PIN<BATT2_CURR_PIN__AP_BattMonitor_Analog>` = 7
 * :ref:`BATT2_VOLT_MULT<BATT2_VOLT_MULT__AP_BattMonitor_Analog>` = 11.0

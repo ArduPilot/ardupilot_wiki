@@ -100,11 +100,11 @@ An alternative method which avoids the need to land and change EKF3 parameters b
   - :ref:`EK3_SRC1_VELXY <EK3_SRC1_VELXY>` = 3 (GPS)
   - :ref:`EK3_SRC1_VELZ <EK3_SRC1_VELZ>` = 3 (GPS)
   - :ref:`EK3_SRC1_YAW <EK3_SRC1_YAW>` = 1 (Compass)
-  - :ref:`EK3_SRC2_POSXY <EK3_SRC1_POSXY>` = 0 (None)
-  - :ref:`EK3_SRC2_VELXY <EK3_SRC1_VELXY>` = 5 (Optical Flow)
-  - :ref:`EK3_SRC2_POSZ <EK3_SRC1_POSZ>` = 1 (Baro)
-  - :ref:`EK3_SRC2_VELZ <EK3_SRC1_VELZ>` = 0 (None)
-  - :ref:`EK3_SRC2_YAW <EK3_SRC1_YAW>` = 1 (Compass)
+  - :ref:`EK3_SRC2_POSXY <EK3_SRC2_POSXY>` = 0 (None)
+  - :ref:`EK3_SRC2_VELXY <EK3_SRC2_VELXY>` = 5 (Optical Flow)
+  - :ref:`EK3_SRC2_POSZ <EK3_SRC2_POSZ>` = 1 (Baro)
+  - :ref:`EK3_SRC2_VELZ <EK3_SRC2_VELZ>` = 0 (None)
+  - :ref:`EK3_SRC2_YAW <EK3_SRC2_YAW>` = 1 (Compass)
   - :ref:`EK3_SRC_OPTIONS <EK3_SRC_OPTIONS>` = 0 (Disable FuseAllVelocities)
 
 Log based Calibration

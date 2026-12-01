@@ -61,7 +61,7 @@ Setup Steps
 #. Install the firmware
 #. Set :ref:`FRAME_TYPE<FRAME_TYPE>` = 2 for boat.
 #. Connect steering servo to PWM output 1 and ESC to output 3.
-#. Set :ref:`AHRS_ORIENTATIONM<AHRS_ORIENTATION>` orientation (in this build it's 6 for USB connector facing forward)
+#. Set :ref:`AHRS_ORIENTATION<AHRS_ORIENTATION>` orientation (in this build it's 6 for USB connector facing forward)
 #. Do Accelerometer, Compass, and RC calibrations.
 #. Set control modes. In this build, Manual, HOLD, Loiter, Steering, Acro,and Auto were used.
 #. Set up throttle failsafe and low battery failsafe, if desired. Set desired failsafe action.
