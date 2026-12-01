@@ -41,7 +41,7 @@ To use rangefinders, follow the instructions at  [site wiki="copter,plane,rover,
    ``RNGFNDx_MIN`` and ``RNGFNDx_MAX`` need to be set to matching values on *both* the adaptor node and in ArduPilot's own flight code parameters -- they are used for different things on each side, so setting them in only one place is not enough:
 
    - the adaptor node's MIN/MAX are used to set the rangefinder's reported status in the DroneCAN message (range too low, too high, or OK), which ArduPilot's flight code then just reads
-   - ArduPilot's own MIN/MAX are used for other purposes, for example the arming check that requires :ref:`RNGFNDx_MAX<copter:RNGFND1_MAX>` to be at least :ref:`RTL_ALT<copter:RTL_ALT_M>` when :ref:`RTL_ALT_TYPE<copter:RTL_ALT_TYPE>` = 1 (Terrain)
+   - ArduPilot's own MIN/MAX are used for other purposes, for example the arming check that requires ``RNGFNDx_MAX`` to be at least :ref:`RTL_ALT_M<copter:RTL_ALT_M>` when :ref:`RTL_ALT_TYPE<copter:RTL_ALT_TYPE>` = 1 (Terrain)
 
 PWM or DShot Output Node
 ========================

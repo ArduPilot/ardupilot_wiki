@@ -403,10 +403,12 @@ Battery Monitor Settings
 These should already be set by default. However, if lost or changed:
 
 Enable Battery monitor with these parameter settings :
-* :ref:`BATT1_MONITOR<BATT_MONITOR>` 8 (DroneCAN)
-* :ref:`BATT2_MONITOR<BATT_MONITOR>` 4 (Analog)
+
+* :ref:`BATT_MONITOR<BATT_MONITOR>` 8 (DroneCAN)
+* :ref:`BATT2_MONITOR<BATT2_MONITOR>` 4 (Analog)
 
 Then reboot.
+
 * :ref:`BATT2_VOLT_PIN<BATT2_VOLT_PIN__AP_BattMonitor_Analog>` 13
 * :ref:`BATT2_CURR_PIN<BATT2_CURR_PIN__AP_BattMonitor_Analog>` 4
 * :ref:`BATT2_VOLT_MULT<BATT2_VOLT_MULT__AP_BattMonitor_Analog>` 18.0

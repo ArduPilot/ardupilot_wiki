@@ -24,5 +24,5 @@ Copter 3.2.1 (and earlier)
 
 -  :ref:`RC7_MIN <RC7_MIN>`: tail servo's lowest PWM value before binding occurs.
 -  :ref:`RC7_MAX <RC7_MAX>`: tail servo's highest PWM value before binding occurs.
--  :ref:`RC7_MIN <RC7_TRIM>`: tail servo's PWM value close to what is required to keep the tail from spinning.
+-  :ref:`RC7_TRIM <RC7_TRIM>`: tail servo's PWM value close to what is required to keep the tail from spinning.
 -  :ref:`RC7_REVERSED <RC7_REVERSED>`: tail servo's reverse setting.  +1 = servo moves in default direction, -1 to reverse direction of movement.
