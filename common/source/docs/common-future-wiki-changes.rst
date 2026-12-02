@@ -34,6 +34,8 @@ New Board Support
 - CSKY AVEGA6X, see https://github.com/ArduPilot/ardupilot_wiki/pull/8274
 - Simplifly Neo, see https://github.com/ArduPilot/ardupilot_wiki/pull/8199
 - DCD FC, see https://github.com/ArduPilot/ardupilot_wiki/pull/8344
+- Nyxtronics NYX405V1, see https://github.com/ArduPilot/ardupilot_wiki/pull/8365
+- AET U7, see https://github.com/ArduPilot/ardupilot_wiki/pull/8366
 
 New Peripheral Support
 ======================
