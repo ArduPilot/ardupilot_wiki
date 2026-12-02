@@ -18,6 +18,7 @@ AP Camera Gimbal
 
 This software has most (but perhaps not all) of the same features as the manufacturer's original software but also includes:
 
+- Configuration webpage
 - Recorded video files include the vehicle position and gimbal attitude which allows the `Video Review Tool <https://plot.ardupilot.org/video/>`__ to be used to display side-by-side video and map display
 - `Splat Generator <https://plot.ardupilot.org/splat/>`__ allows converting the recorded video into a 3D Gaussian splat
 - Live video streaming to the `Support Proxy <https://github.com/ArduPilot/SupportProxy>`__ server
@@ -34,6 +35,11 @@ For first time installations:
 Subsequent upgrades can be done using AP_CameraGimbal's built-in firmware update web page (not available on the RPi CM4).
 
 The camera gimbal can be reverted to the manufacturer's original software by following the :ref:`Siyi <common-siyi-zr10-gimbal>` or :ref:`XFRobot <common-xfrobot-gimbal>` firmware update instructions.
+
+To confirm the installation succeeded, connect the camera to a computer using Ethernet, open a web browser and enter the camera's IP address (e.g. `http://192.168.144.25 <http://192.168.144.25>`__). Log in with Username: ``admin``, Password: ``ardupilot``.  The camera's configuration webpage should appear.
+
+.. image:: ../../../images/ap-camera-gimbal-webpage.png
+    :target: ../_images/ap-camera-gimbal-webpage.png
 
 Configuration
 -------------
