@@ -63,7 +63,7 @@ The UARTs are marked RXn and TXn in the above pinouts. The RXn pin is the receiv
 -   SERIAL5 -> UART5 
 -   SERIAL6 -> USART6 (ESC Telemetry)
 -   SERIAL7 -> UART7 (DMA-enabled)
--   SEIRAL8 -> UART8
+-   SERIAL8 -> UART8
 
 RC Input
 ========
@@ -76,9 +76,9 @@ RC input is configured on the RX1 (UART1_RX) pin. It supports all serial RC prot
 
 - SBUS/DSM/SRXL connects to the RX1 pin, but SBUS requires that the :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` be set to "3".
 
-- FPort requires connection to TX1 and :ref:`SERIAL7_OPTIONS<SERIAL7_OPTIONS>` be set to "7".
+- FPort requires connection to TX1 and :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` be set to "7".
 
-- CRSF also requires a TX1 connection, in addition to RX1, and automatically provides telemetry. Set :ref:`SERIAL1_OPTIONS<SERIAL7_OPTIONS>` to "0".
+- CRSF also requires a TX1 connection, in addition to RX1, and automatically provides telemetry. Set :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` to "0".
 
 - SRXL2 requires a connection to TX1 and automatically provides telemetry.  Set :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` to "4".
 
@@ -138,7 +138,7 @@ The MambaH743v4 does not have a builtin compass, but you can attach an external 
 Firmware
 ========
 
-Firmware for this board can be found `here <https://firmware.ardupilot.org>`_ in  sub-folders labeled "MambaH743v4"".
+Firmware for this board can be found `here <https://firmware.ardupilot.org>`_ in  sub-folders labeled "MambaH743v4".
 
 Loading Firmware
 ================
