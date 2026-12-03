@@ -8,7 +8,7 @@ Mamba MK4 F405Mini
 The Mamba MK4 F405Mini is an autopilot produced by `Diatone <https://www.diatone.us>`__.
 
 .. image:: ../../../images/Mamba_MK4_F405Mini.jpg
-   :target: ../_images/Mamba_MK4_F405Min.jpg
+   :target: ../_images/Mamba_MK4_F405Mini.jpg
 
 
 Specifications
@@ -79,9 +79,9 @@ RC input is configured on the RX1 (UART1_RX) pin. It supports all serial RC prot
 
 - SBUS/DSM/SRXL connects to the RX1 pin, but SBUS requires that the :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` be set to "3".
 
-- FPort requires connection to TX1 and :ref:`SERIAL7_OPTIONS<SERIAL7_OPTIONS>` be set to "7".
+- FPort requires connection to TX1 and :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` be set to "7".
 
-- CRSF also requires a TX1 connection, in addition to RX1, and automatically provides telemetry. Set :ref:`SERIAL1_OPTIONS<SERIAL7_OPTIONS>` to "0".
+- CRSF also requires a TX1 connection, in addition to RX1, and automatically provides telemetry. Set :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` to "0".
 
 - SRXL2 requires a connection to TX1 and automatically provides telemetry.  Set :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` to "4".
 
