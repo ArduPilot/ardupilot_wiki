@@ -48,7 +48,7 @@ Notes
 =====
 
 - The H series streams distance at up to 1kHz from power-up. The driver averages the valid readings received in each update.
-- The VB series accepts start and stop ranging commands. If no valid reading has been received for 1 second, the driver sends the "Start Ranging" command once a second until readings resume.
+- The VB series accepts start and stop ranging commands. If no frame with a valid checksum has been received for 1 second, the driver sends the "Start Ranging" command once a second until readings resume.
 - Readings greater than :ref:`RNGFND1_MAX <RNGFND1_MAX>` are treated as out of range rather than being averaged in.
 
 Testing the sensor
