@@ -213,10 +213,10 @@ The corresponding connections are shown in the diagram below:
 
 In **Mission Planner**, connect the autopilot and configure the **baud rates** for **TELEM1** and **TELEM2** by adjusting the following parameters:
 
-- :ref:`SERIAL0_BAUD <SERIAL0_BAUD>` = 115 (115200 bps) if using serial port 0.
-- :ref:`SERIAL0_PROTOCOL <SERIAL0_PROTOCOL>` = 2 (MAVLink2) if using MAVLink2 protocol. If MAVLink1 is needed, set parameter to 1.
-- :ref:`SERIAL1_BAUD <SERIAL1_BAUD>` = 115 (115200 bps) if using serial port 0.
-- :ref:`SERIAL1_PROTOCOL <SERIAL1_PROTOCOL>` = 2 (MAVLink2) if using MAVLink2 protocol. If MAVLink1 is needed, set parameter to 1.
+- :ref:`SERIAL1_BAUD<SERIAL1_BAUD>` = 115 (115200 bps) if using TELEM1.
+- :ref:`SERIAL1_PROTOCOL<SERIAL1_PROTOCOL>` = 2 (MAVLink2) if using MAVLink2 protocol. If MAVLink1 is needed, set parameter to 1.
+- :ref:`SERIAL2_BAUD<SERIAL2_BAUD>` = 115 (115200 bps) if using TELEM2.
+- :ref:`SERIAL2_PROTOCOL<SERIAL2_PROTOCOL>` = 2 (MAVLink2) if using MAVLink2 protocol. If MAVLink1 is needed, set parameter to 1.
 
 The **VCS** will receive information from both links and transmit it over **Ethernet** via port **1976**.  
 Connect the **PC**, acting as the ground station, to the VCS and open Mission Planner. Then, connect to **UDP port 1976**.
