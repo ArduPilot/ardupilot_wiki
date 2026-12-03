@@ -4,7 +4,7 @@
 ==========
 SequreH743
 ==========
-The SequreH743 and SequreH743v2 are flight controllers designed and produced by `Sequre <https://sequremall.coms>`_.
+The SequreH743 and SequreH743v2 are flight controllers designed and produced by `Sequre <https://sequremall.com>`_.
 
 Features
 ========
@@ -38,7 +38,7 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 
 RC Input
 ========
-The default RC input is configured on USART1. RC could  be applied instead to a different UART port such as  and set the protocol to receive RC data ``SERIALn_PROTOCOL`` = 23 and change :ref:`SERIAL1_PROTOCOL <SERIAL1_PROTOCOL>` to something other than '23'. For RC protocols other than unidirectional, the USART1_TX pin will need to be used:
+The default RC input is configured on USART1. RC could be applied instead to a different UART port such as UART4 (CRSF/ELRS require a DMA-enabled UART, which UART4 is not) and set the protocol to receive RC data ``SERIALn_PROTOCOL`` = 23 and change :ref:`SERIAL1_PROTOCOL<SERIAL1_PROTOCOL>` to something other than '23'. For RC protocols other than unidirectional, the USART1_TX pin will need to be used:
 
 * FPort would require :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` be set to "15".
 * CRSF would require :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` be set to "0".
@@ -47,7 +47,7 @@ The default RC input is configured on USART1. RC could  be applied instead to a 
 
 OSD Support
 ===========
-The SequreH743 supports OSD using its MAX7456by default, and simultaneously DisplayPort using UART7 on the HD VTX connector if [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE2<OSD_TYPE2>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE2<copter:OSD_TYPE2>`\ [/site] is set to "5".
+The SequreH743 supports OSD using its MAX7456 by default, and simultaneously DisplayPort using UART7 on the HD VTX connector if [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE2<OSD_TYPE2>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE2<copter:OSD_TYPE2>`\ [/site] is set to "5".
 
 VTX Support
 ===========
@@ -80,6 +80,7 @@ Battery Monitoring
 The board has a internal voltage sensor and connections on the ESC connector for an external current sensor input. The voltage sensor can handle up to 6S LiPo batteries.
 
 The default battery parameters are:
+
 * :ref:`BATT_MONITOR<BATT_MONITOR>` = 4
 * :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` = 13
 * :ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` = 12 (CURR pin)
