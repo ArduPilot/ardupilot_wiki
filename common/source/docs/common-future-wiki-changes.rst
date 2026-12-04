@@ -107,6 +107,7 @@ New Features
 - Tradheli: SWSH log blade pitch angles are now calculated from the actual swashplate servo outputs, and SWSH logging requires the new H_CYC_ANG_MAX to be set (default 0 disables it), see https://github.com/ArduPilot/ardupilot_wiki/pull/8155
 - Loiter coordinated turns are now limited to the Loiter lean angle, fixing a speed surge after releasing full pitch and full yaw, see https://github.com/ArduPilot/ardupilot_wiki/pull/8348
 - Dijkstra's path planning now plans fence entry and exit points when the vehicle or its destination is outside the fence, see https://github.com/ArduPilot/ardupilot_wiki/pull/8349
+- FENCE_ACTION = 9 switches to Auto RTL (DO_RETURN_PATH_START or DO_LAND_START), falling back to RTL and then LAND, see https://github.com/ArduPilot/ardupilot_wiki/pull/8377
 [/site]
 [site wiki="rover"]
 - Follow: changing FOLL_SYSID now discards the previous lead vehicle's state, and FOLL_SYSID = 0 no longer adopts the first vehicle seen, see https://github.com/ArduPilot/ardupilot_wiki/pull/8061
