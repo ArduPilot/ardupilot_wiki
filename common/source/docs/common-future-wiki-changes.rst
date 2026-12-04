@@ -118,6 +118,7 @@ New Features
 [site wiki="sub"]
 - Remote (MAVLink) leak detection, see https://github.com/ArduPilot/ardupilot_wiki/pull/7593
 - GUIDED mode accepts an acceleration target alongside position and velocity, see https://github.com/ArduPilot/ardupilot_wiki/pull/8053
+- SURFACE_MAX_THR now limits upwards thrust near the surface on all frame types, not only Vectored 6DOF, see https://github.com/ArduPilot/ardupilot_wiki/pull/8373
 [/site]
 [site wiki="blimp"]
 - Four motor (propeller) blimp frame, AUTO (waypoint) and HOLD modes, LAND now descends while holding position, and Loiter/Velocity parameters moved and renamed under ``LOIT_``, see https://github.com/ArduPilot/ardupilot_wiki/pull/8135
