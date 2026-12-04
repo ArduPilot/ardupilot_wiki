@@ -3,6 +3,11 @@
 ================
 Mission Commands
 ================
+
+.. role:: unsupported
+.. role:: unsupported-strong(strong)
+   :class: unsupported
+
 This article describes the mission commands that are supported by Copter, Plane, Sub and Rover when switched into Auto mode.
 
 .. note:: there are many other MAVLink commands that a GCS or other device can send to the autopilot. See the ArduPilot/navlink repository, or the documentation for your GCS.
@@ -165,7 +170,7 @@ Commands supported by Copter
 ============================
 
 This list of commands was inferred from the command handler in
-`/ArduCopter/mode_auto.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/mode_auto.cpp#L388>`__. 
+`/ArduCopter/mode_auto.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/mode_auto.cpp#L388>`__.
 
 - :ref:`MAV_CMD_NAV_WAYPOINT <mav_cmd_nav_waypoint>`
 - :ref:`MAV_CMD_NAV_RETURN_TO_LAUNCH <mav_cmd_nav_return_to_launch>`
@@ -215,7 +220,7 @@ Commands supported by Sub
 =========================
 
 This list of commands was inferred from the command handler in
-`/ArduSub/commands_logic.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduSub/commands_logic.cpp#L7>`__. 
+`/ArduSub/commands_logic.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduSub/commands_logic.cpp#L7>`__.
 
 - :ref:`MAV_CMD_NAV_WAYPOINT <mav_cmd_nav_waypoint>`
 - :ref:`MAV_CMD_NAV_RETURN_TO_LAUNCH <mav_cmd_nav_return_to_launch>`
@@ -262,7 +267,7 @@ Commands supported by Plane
 ===========================
 
 This list of commands was inferred from the command handler in
-`/ArduPlane/commands_logic.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduPlane/commands_logic.cpp#L33>`__. 
+`/ArduPlane/commands_logic.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduPlane/commands_logic.cpp#L33>`__.
 
 - :ref:`MAV_CMD_NAV_WAYPOINT <mav_cmd_nav_waypoint>`
 - :ref:`MAV_CMD_NAV_RETURN_TO_LAUNCH <mav_cmd_nav_return_to_launch>`
@@ -386,57 +391,17 @@ and then proceed to the next waypoint.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Delay</td>
-   <td>Hold time at mission waypoint in integer seconds - MAX 65535 seconds.
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td>
-   </td>
-   <td>
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td>
-   </td>
-   <td>
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td></td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude. If zero, the Copter will hold at the current latitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Target longitude. If zero, the Copter will hold at the current longitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Target altitude. If zero, the Copter will hold at the current altitude.</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,                   Delay, Hold time at mission waypoint in integer seconds - MAX 65535 seconds.
+   :unsupported-strong:`param2`, ,
+   :unsupported:`param3`,        ,
+   :unsupported:`param4`,        ,
+   **param5**,                   Lat,   "Target latitude. If zero, the Copter will hold at the current latitude."
+   **param6**,                   Lon,   "Target longitude. If zero, the Copter will hold at the current longitude."
+   **param7**,                   Alt,   "Target altitude. If zero, the Copter will hold at the current altitude."
 
 
 **Mission Planner screenshots**
@@ -460,55 +425,17 @@ These parameters are not supported by Copter.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param1</strong></td>
-   <td>
-   </td>
-   <td></td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>Acc radius</td>
-   <td>Acceptance radius in meters (waypoint is complete when the plane is this close to the waypoint location</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>Pass by</td>
-   <td>0 to pass through the WP, if > 0 radius in meters to pass by WP.
-   Positive value for clockwise orbit, negative value for counter-clockwise
-   orbit. Allows trajectory control.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td></td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Target longitude</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Target altitude</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported-strong:`param1`, ,
+   **param2**,                   Acc radius, Acceptance radius in meters (waypoint is complete when the plane is this close to the waypoint location
+   **param3**,                   Pass by,    "0 to pass through the WP, if > 0 radius in meters to pass by WP. Positive value for clockwise orbit, negative value for counter-clockwise orbit. Allows trajectory control."
+   :unsupported:`param4`,        ,
+   **param5**,                   Lat,        Target latitude
+   **param6**,                   Lon,        Target longitude
+   **param7**,                   Alt,        Target altitude
 [/site]
 
 [site wiki="rover" heading="off"]
@@ -516,52 +443,17 @@ These parameters are not supported by Copter.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Delay</td>
-   <td>Hold time at mission waypoint in integer seconds - MAX 65535 seconds.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td></td>
-   <td></td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td></td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td></td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude. If zero, the Copter will hold at the current latitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Target longitude. If zero, the Copter will hold at the current longitude.</td>
-   </tr>
-   <tr>
-   <strong>param7</strong>
-   <td>Alt</td>
-   <td>Target altitude. If zero, the Copter will hold at the current altitude.</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,                   Delay, Hold time at mission waypoint in integer seconds - MAX 65535 seconds.
+   :unsupported-strong:`param2`, ,
+   :unsupported:`param3`,        ,
+   :unsupported:`param4`,        ,
+   **param5**,                   Lat,   "Target latitude. If zero, the Copter will hold at the current latitude."
+   **param6**,                   Lon,   "Target longitude. If zero, the Copter will hold at the current longitude."
+   **param7**,                   Alt,   "Target altitude. If zero, the Copter will hold at the current altitude."
 
 [/site]
 
@@ -587,53 +479,17 @@ and the mission will move on to the next command immediately.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param1</strong></td>
-   <td>Grade %</td>
-   <td>Pitch/climb angle (Plane only).</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td>   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>
-   </td>
-   <td>Yaw angle (ignored if compass not present).</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Latitude</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Longitude</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Altitude</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported-strong:`param1`, Grade %, Pitch/climb angle (Plane only).
+   :unsupported:`param2`,        ,        Empty
+   :unsupported:`param3`,        ,        Empty
+   :unsupported-strong:`param4`, ,        Yaw angle (ignored if compass not present).
+   :unsupported-strong:`param5`, Lat,     Latitude
+   :unsupported-strong:`param6`, Lon,     Longitude
+   **param7**,                   Alt,     Altitude
 
 **Mission planner screenshots**
 
@@ -654,52 +510,17 @@ off its heading by wind. The pitch value is the *minimum* climb angle
 when using an airspeed sensor, and *maximum* angle when **not**
 using an airspeed sensor.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Pitch Angle</td>
-   <td>Pitch/climb angle in degrees</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td></td>
-   <td>Yaw angle (ignored if compass not present).</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Latitude</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Longitude</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Altitude</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,                   Pitch Angle, Pitch/climb angle in degrees
+   :unsupported:`param2`,        ,            Empty
+   :unsupported:`param3`,        ,            Empty
+   :unsupported-strong:`param4`, ,            Yaw angle (ignored if compass not present).
+   :unsupported-strong:`param5`, Lat,         Latitude
+   :unsupported-strong:`param6`, Lon,         Longitude
+   **param7**,                   Alt,         Altitude
 
 .. _mav_cmd_nav_vtol_takeoff:
 
@@ -712,7 +533,7 @@ Supported by:  Plane  (not Copter or Rover). Specifically QuadPlanes.
 Takeoff while in VTOL mode.
 
 The vehicle will climb straight up from it’s current location to the
-specified altitude as a delta above its current altitude. 
+specified altitude as a delta above its current altitude.
 
 However, if :ref:`Q_OPTIONS<Q_OPTIONS>` bit 3 is set (use altitude reference frames for VTOL takeoff), then the altitude value (in the specified reference frame) will be used for the target altitude, instead of a delta above the current altitude. If the command is begun while the vehicle is already flying, the vehicle will climb straight up to the specified altitude, if
 the vehicle is already above the altitude the command will be ignored
@@ -720,54 +541,17 @@ and the mission will move on to the next command immediately.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param1</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>
-   </td>
-   <td></td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Latitude</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Longitude</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Altitude</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported:`param1`,        ,    Empty
+   :unsupported:`param2`,        ,    Empty
+   :unsupported:`param3`,        ,    Empty
+   :unsupported-strong:`param4`, ,
+   :unsupported-strong:`param5`, Lat, Latitude
+   :unsupported-strong:`param6`, Lon, Longitude
+   **param7**,                   Alt, Altitude
 
 
 [/site]
@@ -797,52 +581,17 @@ will restart).
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param1</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td></td>
-   <td>Radius around MISSION, in meters. If positive loiter clockwise, else counter-clockwise</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td></td>
-   <td>Desired yaw angle.</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude. If zero, the vehicle will loiter at the current latitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Target longitude. If zero, the vehicle will loiter at the current longitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Target altitude. If zero, the vehicle will loiter at the current altitude.</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported:`param1`,        ,    Empty
+   :unsupported:`param2`,        ,    Empty
+   :unsupported-strong:`param3`, ,    "Radius around MISSION, in meters. If positive loiter clockwise, else counter-clockwise"
+   :unsupported-strong:`param4`, ,    Desired yaw angle.
+   **param5**,                   Lat, "Target latitude. If zero, the vehicle will loiter at the current latitude."
+   **param6**,                   Lon, "Target longitude. If zero, the vehicle will loiter at the current longitude."
+   **param7**,                   Alt, "Target altitude. If zero, the vehicle will loiter at the current altitude."
 
 **Mission planner screenshots**
 
@@ -870,52 +619,17 @@ will restart).
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param1</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>Dir 1=CW</td>
-   <td>Radius around waypoint, in meters. Specify as a positive value to loiter clockwise, as a negative to move counter-clockwise.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td></td>
-   <td>Desired yaw angle.</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude. If zero, the vehicle will loiter at the current latitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Target longitude. If zero, the vehicle will loiter at the current longitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Target altitude. If zero, the vehicle will loiter at the current altitude.</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported:`param1`,        ,         Empty
+   :unsupported:`param2`,        ,         Empty
+   **param3**,                   Dir 1=CW, "Radius around waypoint, in meters. Specify as a positive value to loiter clockwise, as a negative to move counter-clockwise."
+   :unsupported-strong:`param4`, ,         Desired yaw angle.
+   **param5**,                   Lat,      "Target latitude. If zero, the vehicle will loiter at the current latitude."
+   **param6**,                   Lon,      "Target longitude. If zero, the vehicle will loiter at the current longitude."
+   **param7**,                   Alt,      "Target altitude. If zero, the vehicle will loiter at the current altitude."
 
 [/site]
 
@@ -942,52 +656,17 @@ This is the command equivalent of the :ref:`Circle flight mode <copter:circle-mo
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Turns</td>
-   <td>Number of turns (N x 360°)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>Radius</td>
-   <td>Loiter radius around the waypoint. Units are in meters. Values over 255 will be rounded to units of 10 meters. and values greater than 2550 will be clamped to 2550 m. Negative values indicate counter-clockwise turns. If zero, vehicle will pirouette at location</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude. If zero, the vehicle will loiter at the current latitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Target longitude. If zero, the vehicle will loiter at the current longitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Target altitude. If zero, the vehicle will loiter at the current altitude.</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Turns,  Number of turns (N x 360°)
+   :unsupported:`param2`, ,       Empty
+   **param3**,            Radius, "Loiter radius around the waypoint. Units are in meters. Values over 255 will be rounded to units of 10 meters. and values greater than 2550 will be clamped to 2550 m. Negative values indicate counter-clockwise turns. If zero, vehicle will pirouette at location"
+   :unsupported:`param4`, ,       Empty
+   **param5**,            Lat,    "Target latitude. If zero, the vehicle will loiter at the current latitude."
+   **param6**,            Lon,    "Target longitude. If zero, the vehicle will loiter at the current longitude."
+   **param7**,            Alt,    "Target altitude. If zero, the vehicle will loiter at the current altitude."
 
 **Mission planner screenshots**
 
@@ -1007,52 +686,17 @@ The radius of the circle is set by the command's Radius field. A radius of 0 use
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Turns</td>
-   <td>Number of turns (N x 360°)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>Radius</td>
-   <td>Loiter radius around the location. Units are in meters. Values over 255 will be rounded to units of 10 meters. Negative values indicate counter-clockwise turns. If zero, CIRCLE_RADIUS_M is used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude. If zero (with longitude also zero), the vehicle will circle around its current position.</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Target longitude. If zero (with latitude also zero), the vehicle will circle around its current position.</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Target altitude (depth)</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Turns,  Number of turns (N x 360°)
+   :unsupported:`param2`, ,       Empty
+   **param3**,            Radius, "Loiter radius around the location. Units are in meters. Values over 255 will be rounded to units of 10 meters. Negative values indicate counter-clockwise turns. If zero, CIRCLE_RADIUS_M is used"
+   :unsupported:`param4`, ,       Empty
+   **param5**,            Lat,    "Target latitude. If zero (with longitude also zero), the vehicle will circle around its current position."
+   **param6**,            Lon,    "Target longitude. If zero (with latitude also zero), the vehicle will circle around its current position."
+   **param7**,            Alt,    Target altitude (depth)
 
 [/site]
 
@@ -1069,53 +713,17 @@ the path in a line between the waypoint centers. =1.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Turns</td>
-   <td>Number of turns (N x 360°)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>Radius</td>
-   <td>Loiter radius around the waypoint. Units are in meters. Values over 255 will be rounded to units of 10 meters. and values greater than 2550 will be clamped to 2550 m. Negative values indicate counter-clockwise turns. A value of zero will use WP_LOITER_RAD </td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td>XTrack Tangent</td>
-   <td>Determines which line the aircraft will track after exiting the loiter. If 0, track the line from the center of the circle to the next waypoint. If 1, track the line tangent to the circle to the next waypoint.</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude. If zero, the vehicle will loiter at the current latitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Target longitude. If zero, the vehicle will loiter at the current longitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Target altitude. If zero, the vehicle will loiter at the current altitude.</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Turns,          Number of turns (N x 360°)
+   :unsupported:`param2`, ,               Empty
+   **param3**,            Radius,         Loiter radius around the waypoint. Units are in meters. Values over 255 will be rounded to units of 10 meters. and values greater than 2550 will be clamped to 2550 m. Negative values indicate counter-clockwise turns. A value of zero will use WP_LOITER_RAD
+   **param4**,            XTrack Tangent, "Determines which line the aircraft will track after exiting the loiter. If 0, track the line from the center of the circle to the next waypoint. If 1, track the line tangent to the circle to the next waypoint."
+   **param5**,            Lat,            "Target latitude. If zero, the vehicle will loiter at the current latitude."
+   **param6**,            Lon,            "Target longitude. If zero, the vehicle will loiter at the current longitude."
+   **param7**,            Alt,            "Target altitude. If zero, the vehicle will loiter at the current altitude."
 
 [/site]
 
@@ -1139,52 +747,17 @@ This is the mission equivalent of the :ref:`Loiter flight mode <copter:loiter-mo
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Time s</td>
-   <td>Time to loiter at waypoint (seconds - decimal)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>Dir 1=CW</td>
-   <td>Radius around waypoint, in meters. Specify as a positive value to loiter clockwise, as a negative to move counter-clockwise.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td></td>
-   <td>Desired yaw angle.</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude. If zero, the vehicle will loiter at the current latitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Target longitude. If zero, the vehicle will loiter at the current longitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Target altitude. If zero, the vehicle will loiter at the current altitude.</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,                   Time s,   Time to loiter at waypoint (seconds - decimal)
+   :unsupported:`param2`,        ,         Empty
+   :unsupported-strong:`param3`, Dir 1=CW, "Radius around waypoint, in meters. Specify as a positive value to loiter clockwise, as a negative to move counter-clockwise."
+   :unsupported-strong:`param4`, ,         Desired yaw angle.
+   **param5**,                   Lat,      "Target latitude. If zero, the vehicle will loiter at the current latitude."
+   **param6**,                   Lon,      "Target longitude. If zero, the vehicle will loiter at the current longitude."
+   **param7**,                   Alt,      "Target altitude. If zero, the vehicle will loiter at the current altitude."
 
 **Mission planner screenshots**
 
@@ -1212,52 +785,17 @@ tracks the line between the waypoint centers.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Time (s)</td>
-   <td>Time to loiter at waypoint (seconds - decimal)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>Dir 1=CW</td>
-   <td>Loiter direction. Positive is clockwise and negative is counter-clockwise. The magnitude is ignored; radius is set by WP_LOITER_RAD.</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td>XTrack Tangent</td>
-   <td>Determines which line the aircraft will track after exiting the loiter. If 0, track the line from the center of the circle to the next waypoint. If 1, track the line tangent to the circle to the next waypoint.</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude. If zero, the vehicle will loiter at the current latitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Target longitude. If zero, the vehicle will loiter at the current longitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Target altitude. If zero, the vehicle will loiter at the current altitude.</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Time (s),       Time to loiter at waypoint (seconds - decimal)
+   :unsupported:`param2`, ,               Empty
+   **param3**,            Dir 1=CW,       Loiter direction. Positive is clockwise and negative is counter-clockwise. The magnitude is ignored; radius is set by WP_LOITER_RAD.
+   **param4**,            XTrack Tangent, "Determines which line the aircraft will track after exiting the loiter. If 0, track the line from the center of the circle to the next waypoint. If 1, track the line tangent to the circle to the next waypoint."
+   **param5**,            Lat,            "Target latitude. If zero, the vehicle will loiter at the current latitude."
+   **param6**,            Lon,            "Target longitude. If zero, the vehicle will loiter at the current longitude."
+   **param7**,            Alt,            "Target altitude. If zero, the vehicle will loiter at the current altitude."
 
 [/site]
 
@@ -1298,53 +836,17 @@ This command takes no parameters.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param1</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported:`param1`, , Empty
+   :unsupported:`param2`, , Empty
+   :unsupported:`param3`, , Empty
+   :unsupported:`param4`, , Empty
+   :unsupported:`param5`, , Empty
+   :unsupported:`param6`, , Empty
+   :unsupported:`param7`, , Empty
 
 **Mission planner screenshots**
 
@@ -1375,52 +877,17 @@ command in the mission.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param1</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported:`param1`, , Empty
+   :unsupported:`param2`, , Empty
+   :unsupported:`param3`, , Empty
+   :unsupported:`param4`, , Empty
+   :unsupported:`param5`, , Empty
+   :unsupported:`param6`, , Empty
+   :unsupported:`param7`, , Empty
 
 [/site]
 
@@ -1434,53 +901,17 @@ is set by the :ref:`MIS_DONE_BEHAVE<MIS_DONE_BEHAVE>` parameter.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param1</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported:`param1`, , Empty
+   :unsupported:`param2`, , Empty
+   :unsupported:`param3`, , Empty
+   :unsupported:`param4`, , Empty
+   :unsupported:`param5`, , Empty
+   :unsupported:`param6`, , Empty
+   :unsupported:`param7`, , Empty
 
 [/site]
 
@@ -1505,52 +936,17 @@ the engines.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param1</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td></td>
-   <td>Desired yaw angle.</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude. If zero, the Copter will land at the current latitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Longitude</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Altitude</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported:`param1`,        ,    Empty
+   :unsupported:`param2`,        ,    Empty
+   :unsupported:`param3`,        ,    Empty
+   :unsupported-strong:`param4`, ,    Desired yaw angle.
+   **param5**,                   Lat, "Target latitude. If zero, the Copter will land at the current latitude."
+   **param6**,                   Lon, Longitude
+   :unsupported-strong:`param7`, Alt, Altitude
 
 **Mission planner screenshots**
 
@@ -1569,52 +965,17 @@ control the landing is provided in :ref:`LAND flight mode <land-mode>`.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Abort Alt</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td></td>
-   <td>Desired yaw angle.</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Latitude</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Long</td>
-   <td>Longitude</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Altitude to target for the landing. Unless you are landing at a location different than home, this should be zero</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,                   Abort Alt,
+   :unsupported:`param2`,        ,          Empty
+   :unsupported:`param3`,        ,          Empty
+   :unsupported-strong:`param4`, ,          Desired yaw angle.
+   **param5**,                   Lat,       Latitude
+   **param6**,                   Long,      Longitude
+   **param7**,                   Alt,       "Altitude to target for the landing. Unless you are landing at a location different than home, this should be zero"
 
 .. _mav_cmd_nav_vtol_land:
 
@@ -1636,52 +997,17 @@ The motors will disarm on their own once landed
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td></td>
-   <td>Option:if set to 1,forces FW spiral approach</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td></td>
-   <td>Desired yaw angle.</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude. If zero, the QuadPlane will land at the current latitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Longitude</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>additional altitude above Q_LAND_FINAL_ALT to switch to final landing phase</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,                   ,    "Option:if set to 1,forces FW spiral approach"
+   :unsupported:`param2`,        ,    Empty
+   :unsupported:`param3`,        ,    Empty
+   :unsupported-strong:`param4`, ,    Desired yaw angle.
+   **param5**,                   Lat, "Target latitude. If zero, the QuadPlane will land at the current latitude."
+   **param6**,                   Lon, Longitude
+   **param7**,                   Alt, additional altitude above Q_LAND_FINAL_ALT to switch to final landing phase
 
 
 [/site]
@@ -1706,56 +1032,17 @@ Move to the next command when the desired altitude is reached.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>TBD</td>
-   <td>Climb or Descend (0 = Neutral, command completes when within 5m of this
-   command's altitude, 1 = Climbing, command completes when at or above
-   this command's altitude, 2 = Descending, command completes when at or
-   below this command's altitude.
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td>param7</td>
-   <td>Alt</td>
-   <td>Target altitude</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            TBD, "Climb or Descend (0 = Neutral, command completes when within 5m of this command's altitude, 1 = Climbing, command completes when at or above this command's altitude, 2 = Descending, command completes when at or below this command's altitude."
+   :unsupported:`param2`, ,    Empty
+   :unsupported:`param3`, ,    Empty
+   :unsupported:`param4`, ,    Empty
+   :unsupported:`param5`, ,    Empty
+   :unsupported:`param6`, ,    Empty
+   param7,                Alt, Target altitude
 
 [/site]
 
@@ -1773,58 +1060,23 @@ wait (hover) for a specified time before proceeding to the next command.
 
 The Spline commands take all the same arguments are regular waypoints
 (lat, lon, alt, delay) but when executed the vehicle will fly smooth
-paths (both vertically and horizontally) instead of straight lines. 
+paths (both vertically and horizontally) instead of straight lines.
 Spline waypoints can be mixed with regular straight-line waypoints as
 shown in the screenshot below.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Delay</td>
-   <td>Hold time at target, in decimal seconds.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Latitude/X of goal</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Long</td>
-   <td>Longitude/Y of goal</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Altitude/Z of goal</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,                   Delay, "Hold time at target, in decimal seconds."
+   :unsupported-strong:`param2`, ,      Empty
+   :unsupported:`param3`,        ,      Empty
+   :unsupported:`param4`,        ,      Empty
+   **param5**,                   Lat,   Latitude/X of goal
+   **param6**,                   Long,  Longitude/Y of goal
+   **param7**,                   Alt,   Altitude/Z of goal
 
 .. figure:: ../../../images/MissionList_SplineWaypoint.jpg
    :target: ../_images/MissionList_SplineWaypoint.jpg
@@ -1857,56 +1109,17 @@ the external control.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>on=1/off=0</td>
-   <td>A value of > 0.5 enables GUIDED mode. Any value <= 0.5f turns it off.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            on=1/off=0, A value of > 0.5 enables GUIDED mode. Any value <= 0.5f turns it off.
+   :unsupported:`param2`, ,           Empty
+   :unsupported:`param3`, ,           Empty
+   :unsupported:`param4`, ,           Empty
+   :unsupported:`param5`, ,           Empty
+   :unsupported:`param6`, ,           Empty
+   :unsupported:`param7`, ,           Empty
 [/site]
 
 
@@ -1926,53 +1139,17 @@ how often to wiggle the control surfaces to prevent them from seizing up.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>?</td>
-   <td>Altitude (m)</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>?</td>
-   <td>Descent speed (m/s)</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>?</td>
-   <td>Wiggle Time (s)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            ?, Altitude (m)
+   **param2**,            ?, Descent speed (m/s)
+   **param3**,            ?, Wiggle Time (s)
+   :unsupported:`param4`, ,  Empty
+   :unsupported:`param5`, ,  Empty
+   :unsupported:`param6`, ,  Empty
+   :unsupported:`param7`, ,  Empty
 
 
 .. _mav_cmd_nav_loiter_to_alt:
@@ -1987,59 +1164,24 @@ Loiter while climbing/descending to an altitude.
 Begin loitering at the specified Latitude and Longitude. If Lat=Lon=0, then
 loiter at the current position. Don't consider the navigation command
 complete (don't leave loiter) until the altitude has been reached. Continue to loiter until heading
-points to next nav waypoint. If XTrack Tangent param =1, proceed directly to next waypoint, otherwise, track to 
+points to next nav waypoint. If XTrack Tangent param =1, proceed directly to next waypoint, otherwise, track to
 the path in a line between the waypoint centers.
 
 
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param1</strong></td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>Radius</td>
-   <td>Radius in meters. If positive loiter clockwise, negative counter-clockwise, 0 means no change to standard loiter.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td>param4</td>
-   <td>XTrack Tangent</td>
-   <td>Determines which line the aircraft will track after exiting the loiter. If 0, track the line from the center of the circle to the next waypoint. If 1, track the line tangent to the circle to the next waypoint.</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Latitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Long</td>
-   <td>Longitude</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Altitude</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported-strong:`param1`, ,               Empty
+   **param2**,                   Radius,         "Radius in meters. If positive loiter clockwise, negative counter-clockwise, 0 means no change to standard loiter."
+   :unsupported:`param3`,        ,               Empty
+   param4,                       XTrack Tangent, "Determines which line the aircraft will track after exiting the loiter. If 0, track the line from the center of the circle to the next waypoint. If 1, track the line tangent to the circle to the next waypoint."
+   **param5**,                   Lat,            Latitude.
+   **param6**,                   Long,           Longitude
+   **param7**,                   Alt,            Altitude
 
 [/site]
 
@@ -2059,52 +1201,17 @@ then occurs. For Copters, they will loiter until then, and Rovers hold position.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Time (sec)</td>
-   <td>Delay in seconds (integer)</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>Time in hours(0-23)</td>
-   <td>Delay until this hour</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>Time in minutes(0-59)</td>
-   <td>Delay until this minute</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td>Time in seconds (0-59)</td>
-   <td>Delay until this second</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Time (sec),             Delay in seconds (integer)
+   **param2**,            Time in hours(0-23),    Delay until this hour
+   **param3**,            Time in minutes(0-59),  Delay until this minute
+   **param4**,            Time in seconds (0-59), Delay until this second
+   :unsupported:`param5`, ,                       Empty
+   :unsupported:`param6`, ,                       Empty
+   :unsupported:`param7`, ,                       Empty
 
 [/site]
 [site wiki="plane"]
@@ -2115,52 +1222,17 @@ until the time in seconds has elapsed. This is used in a mission to allow a vehi
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Time (sec)</td>
-   <td>Delay in seconds (decimal).</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Time (sec), Delay in seconds (decimal).
+   :unsupported:`param2`, ,           Empty
+   :unsupported:`param3`, ,           Empty
+   :unsupported:`param4`, ,           Empty
+   :unsupported:`param5`, ,           Empty
+   :unsupported:`param6`, ,           Empty
+   :unsupported:`param7`, ,           Empty
 
 [/site]
 
@@ -2183,52 +1255,17 @@ This allows the gripper to be commanded to be released, packages replaced, etc.
 [wiki site="copter,plane"]
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Maximum Descent</td>
-   <td>meters</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Latitude.</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Long</td>
-   <td>Longitude</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Altitude</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Maximum Descent, meters
+   :unsupported:`param2`, ,                Empty
+   :unsupported:`param3`, ,                Empty
+   :unsupported:`param4`, ,                Empty
+   **param5**,            Lat,             Latitude.
+   **param6**,            Long,            Longitude
+   **param7**,            Alt,             Altitude
 
 [/site]
 
@@ -2256,58 +1293,17 @@ mission, or it can be repeated indefinitely.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>WP#</td>
-   <td>The command index/sequence number of the command to jump to.</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>Repeat#</td>
-   <td>Number of times that the DO_JUMP command will execute before moving to
-   the next sequential command.  However, if MIS_OPTIONS bit 2 is not set, then the repeat count will be used again if the command is encountered again after the last repeat. If the value is zero the next command will
-   execute immediately. A value of -1 will cause the command to repeat
-   indefinitely.
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            WP#,     The command index/sequence number of the command to jump to.
+   **param2**,            Repeat#, "Number of times that the DO_JUMP command will execute before moving to the next sequential command. However, if MIS_OPTIONS bit 2 is not set, then the repeat count will be used again if the command is encountered again after the last repeat. If the value is zero the next command will execute immediately. A value of -1 will cause the command to repeat indefinitely."
+   :unsupported:`param3`, ,        Empty
+   :unsupported:`param4`, ,        Empty
+   :unsupported:`param5`, ,        Empty
+   :unsupported:`param6`, ,        Empty
+   :unsupported:`param7`, ,        Empty
 
 **Mission planner screenshots**
 
@@ -2330,54 +1326,17 @@ This is a location marker in the mission command sequence that can be used as a 
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Tag#</td>
-   <td>The tag number for the DO_JUMP_TAG command.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Tag#, The tag number for the DO_JUMP_TAG command.
+   :unsupported:`param2`, ,     Empty
+   :unsupported:`param3`, ,     Empty
+   :unsupported:`param4`, ,     Empty
+   :unsupported:`param5`, ,     Empty
+   :unsupported:`param6`, ,     Empty
+   :unsupported:`param7`, ,     Empty
 
 .. _mav_cmd_do_jump_tag:
 
@@ -2403,58 +1362,17 @@ mission, or it can be repeated indefinitely.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>WP#</td>
-   <td>The tag number of the JUMP_TAG item to jump to.</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>Repeat#</td>
-   <td>Number of times that the DO_JUMP_TAG command will execute before moving to
-   the next sequential command. If the value is zero the next command will
-   execute immediately. A value of -1 will cause the command to repeat
-   indefinitely.
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            WP#,     The tag number of the JUMP_TAG item to jump to.
+   **param2**,            Repeat#, Number of times that the DO_JUMP_TAG command will execute before moving to the next sequential command. If the value is zero the next command will execute immediately. A value of -1 will cause the command to repeat indefinitely.
+   :unsupported:`param3`, ,        Empty
+   :unsupported:`param4`, ,        Empty
+   :unsupported:`param5`, ,        Empty
+   :unsupported:`param6`, ,        Empty
+   :unsupported:`param7`, ,        Empty
 
 **Mission planner screenshots**
 
@@ -2496,53 +1414,17 @@ After reaching a waypoint, delay the execution of the next conditional
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Time (sec)</td>
-   <td>Delay in seconds (decimal).</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Time (sec), Delay in seconds (decimal).
+   :unsupported:`param2`, ,           Empty
+   :unsupported:`param3`, ,           Empty
+   :unsupported:`param4`, ,           Empty
+   :unsupported:`param5`, ,           Empty
+   :unsupported:`param6`, ,           Empty
+   :unsupported:`param7`, ,           Empty
 
 **Mission planner screenshots**
 
@@ -2572,52 +1454,17 @@ within the specified number of meters of the next waypoint.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Dist (m)</td>
-   <td>Distance from the next waypoint before DO commands are executed (meters).</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Dist (m), Distance from the next waypoint before DO commands are executed (meters).
+   :unsupported:`param2`, ,         Empty
+   :unsupported:`param3`, ,         Empty
+   :unsupported:`param4`, ,         Empty
+   :unsupported:`param5`, ,         Empty
+   :unsupported:`param6`, ,         Empty
+   :unsupported:`param7`, ,         Empty
 
 **Mission planner screenshots**
 
@@ -2651,58 +1498,17 @@ regardless of the ``param3`` value).
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Deg</td>
-   <td>
-   If <code>param4=0</code> (absolute): Target heading in degrees [0-360] (0 is North).
-
-   If <code>param4=1</code> (relative): The change in heading (in degrees).
-   </td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>Speed deg/s</td>
-   <td>Speed during yaw change:[deg per second].</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>Dir 1=CW</td>
-   <td>Used to denote the direction of rotation to achieve the target angle (-1=CCW, 1=CW, 0=the vehicle will always turn in the direction that most quickly gets it to the new target heading, but only if <code>param4=0</code> (absolute), otherwise 0 = CW).
-   </td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td>0=Abs 1=Rel</td>
-   <td>Specify if <code>param1</code> ("Deg" field) is an absolute direction (0) or a relative to the current yaw direction (1).</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Deg,         If ``param4=0`` (absolute): Target heading in degrees [0-360] (0 is North). If ``param4=1`` (relative): The change in heading (in degrees).
+   **param2**,            Speed deg/s, Speed during yaw change:[deg per second].
+   **param3**,            Dir 1=CW,    "Used to denote the direction of rotation to achieve the target angle (-1=CCW, 1=CW, 0=the vehicle will always turn in the direction that most quickly gets it to the new target heading, but only if ``param4=0`` (absolute), otherwise 0 = CW)."
+   **param4**,            0=Abs 1=Rel, "Specify if ``param1`` (""Deg"" field) is an absolute direction (0) or a relative to the current yaw direction (1)."
+   :unsupported:`param5`, ,            Empty
+   :unsupported:`param6`, ,            Empty
+   :unsupported:`param7`, ,            Empty
 
 **Mission planner screenshots**
 
@@ -2748,59 +1554,17 @@ below).
 
 The parameters are all ignored.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-
-   <tr style="color: #c0c0c0">
-   <td><strong>param1</strong></td>
-   <td></td>
-   <td>The first mission item to run.</td>
-   </tr>
-
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td></td>
-   <td>The last mission item to run (after this item is run, the mission ends).</td>
-   </tr>
-
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td></td>
-   </tr>
-
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td></td>
-   </tr>
-
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td></td>
-   </tr>
-
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td></td>
-   </tr>
-
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td></td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported-strong:`param1`, , The first mission item to run.
+   :unsupported-strong:`param2`, , "The last mission item to run (after this item is run, the mission ends)."
+   :unsupported:`param3`,        ,
+   :unsupported:`param4`,        ,
+   :unsupported:`param5`,        ,
+   :unsupported:`param6`,        ,
+   :unsupported:`param7`,        ,
 
 **Mission Planner screenshots**
 
@@ -2829,53 +1593,17 @@ waypoint).
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td></td>
-   <td>1 to arm, 0 to disarm. This only works when the vehicle is on the ground.
-   </td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td></td>
-   <td>A value of 21196 will disarm the vehicle in flight.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td></td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td></td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td></td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td></td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td></td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            , "1 to arm, 0 to disarm. This only works when the vehicle is on the ground."
+   **param2**,            , A value of 21196 will disarm the vehicle in flight.
+   :unsupported:`param3`, ,
+   :unsupported:`param4`, ,
+   :unsupported:`param5`, ,
+   :unsupported:`param6`, ,
+   :unsupported:`param7`, ,
 [/site]
 
 DO commands
@@ -2900,52 +1628,17 @@ speed-type and throttle settings are ignored.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Type</td>
-   <td>Speed type (0,1=Ground Speed,  2=Climb Speed, 3=Descent Speed).</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>speed in m/s</td>
-   <td>Target speed (m/s).</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Type,         "Speed type (0,1=Ground Speed, 2=Climb Speed, 3=Descent Speed)."
+   **param2**,            speed in m/s, Target speed (m/s).
+   :unsupported:`param3`, ,             Empty
+   :unsupported:`param4`, ,             Empty
+   :unsupported:`param5`, ,             Empty
+   :unsupported:`param6`, ,             Empty
+   :unsupported:`param7`, ,             Empty
 
 **Mission planner screenshots**
 
@@ -2965,53 +1658,17 @@ vehicle's throttle. If the airspeed option is selected, this changes the :ref:`A
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Type </td>
-   <td>Speed type (0=Airspeed, 1=Ground Speed).</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>Speed (m/s)</td>
-   <td>Target speed (m/s). If airspeed, a value below or above min/max airspeed limits results in no change. a value of -2 uses AIRSPEED_CRUISE</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>Throttle(%)</td>
-   <td>Throttle as a percentage (0-100%). A value of 0 or negative indicates no change.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Type,        "Speed type (0=Airspeed, 1=Ground Speed)."
+   **param2**,            Speed (m/s), "Target speed (m/s). If airspeed, a value below or above min/max airspeed limits results in no change. a value of -2 uses AIRSPEED_CRUISE"
+   **param3**,            Throttle(%), Throttle as a percentage (0-100%). A value of 0 or negative indicates no change.
+   :unsupported:`param4`, ,            Empty
+   :unsupported:`param5`, ,            Empty
+   :unsupported:`param6`, ,            Empty
+   :unsupported:`param7`, ,            Empty
 
 [/site]
 
@@ -3022,52 +1679,17 @@ Change the target horizontal speed and/or the vehicle's throttle.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param1</strong></td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>Speed (m/s)</td>
-   <td>Target speed (m/s). </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported-strong:`param1`, ,            Empty
+   **param2**,                   Speed (m/s), Target speed (m/s).
+   :unsupported:`param3`,        ,            Empty
+   :unsupported:`param4`,        ,            Empty
+   :unsupported:`param5`,        ,            Empty
+   :unsupported:`param6`,        ,            Empty
+   :unsupported:`param7`,        ,            Empty
 
 [/site]
 
@@ -3084,57 +1706,17 @@ another MAV_CMD_DO_SET_REVERSE command changes it again.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Reverse (0/1)</td>
-   <td>Direction:
-
-   0: Forward direction.
-
-   1: Reverse direction.
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Reverse (0/1), Direction: 0: Forward direction. 1: Reverse direction.
+   :unsupported:`param2`, ,              Empty
+   :unsupported:`param3`, ,              Empty
+   :unsupported:`param4`, ,              Empty
+   :unsupported:`param5`, ,              Empty
+   :unsupported:`param6`, ,              Empty
+   :unsupported:`param7`, ,              Empty
 
 .. _mav_cmd_do_set_home:
 
@@ -3160,57 +1742,17 @@ specified in the command. For SITL work, altitude input here needs to be with re
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Current</td>
-   <td>Set home location:
-
-   1=Set home as current location.
-
-   0=Use location specified in message parameters.
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target home latitude (if <code>param1=0</code>)</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Target home longitude (if <code>param1=0</code>)</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Target home altitude (if <code>param1=0</code>)</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Current, Set home location: 1=Set home as current location. 0=Use location specified in message parameters.
+   :unsupported:`param2`, ,        Empty
+   :unsupported:`param3`, ,        Empty
+   :unsupported:`param4`, ,        Empty
+   **param5**,            Lat,     Target home latitude (if ``param1=0``)
+   **param6**,            Lon,     Target home longitude (if ``param1=0``)
+   **param7**,            Alt,     Target home altitude (if ``param1=0``)
 
 **Mission planner screenshots**
 
@@ -3231,58 +1773,17 @@ Set a `Relay <common-relay>`__ pin's voltage high (on) or low (off).
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Relay No</td>
-   <td>Relay number.</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>off(0)/on(1)</td>
-   <td>Set relay state:
-
-   1: Set relay high/on (3.3V on Pixhawk, 5V on APM).
-
-   0: Set relay low/off (0v)
-   any other value toggles the relay
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Relay No,     Relay number.
+   **param2**,            off(0)/on(1), "Set relay state: 1: Set relay high/on (3.3V on Pixhawk, 5V on APM). 0: Set relay low/off (0v) any other value toggles the relay"
+   :unsupported:`param3`, ,             Empty
+   :unsupported:`param4`, ,             Empty
+   :unsupported:`param5`, ,             Empty
+   :unsupported:`param6`, ,             Empty
+   :unsupported:`param7`, ,             Empty
 
 **Mission planner screenshots**
 
@@ -3304,52 +1805,17 @@ relay on and vice versa
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Relay No</td>
-   <td>Relay number.</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>Repeat #</td>
-   <td>Cycle count - the number of times the relay should be toggled</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>Delay(s)</td>
-   <td>Cycle time (seconds, decimal) - time between each toggle.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Relay No, Relay number.
+   **param2**,            Repeat #, Cycle count - the number of times the relay should be toggled
+   **param3**,            Delay(s), "Cycle time (seconds, decimal) - time between each toggle."
+   :unsupported:`param4`, ,         Empty
+   :unsupported:`param5`, ,         Empty
+   :unsupported:`param6`, ,         Empty
+   :unsupported:`param7`, ,         Empty
 
 **Mission planner screenshots**
 
@@ -3372,52 +1838,17 @@ Set a given [site wiki="plane,copter,rover,sub"]:ref:`servo pin <common-servo>`\
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Ser No</td>
-   <td>Servo number - target servo output pin/channel number.</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>PWM</td>
-   <td>PWM value to output, in microseconds (typically 1000 to 2000).</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Ser No, Servo number - target servo output pin/channel number.
+   **param2**,            PWM,    "PWM value to output, in microseconds (typically 1000 to 2000)."
+   :unsupported:`param3`, ,       Empty
+   :unsupported:`param4`, ,       Empty
+   :unsupported:`param5`, ,       Empty
+   :unsupported:`param6`, ,       Empty
+   :unsupported:`param7`, ,       Empty
 
 **Mission planner screenshots**
 
@@ -3449,52 +1880,17 @@ the channel ([site wiki="copter,plane,rover,sub"]:ref:`RC8_TRIM<RC8_TRIM>`\ [/si
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Ser No</td>
-   <td>Servo number - target servo output pin/channel.</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>PWM</td>
-   <td>PWM value to output, in microseconds (typically 1000 to 2000).</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>Repeat #</td>
-   <td>Cycle count - number of times to move the servo to the specified PWM value</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td>Delay (s)</td>
-   <td>Cycle time (seconds) - the delay in seconds between each servo movement.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Ser No,    Servo number - target servo output pin/channel.
+   **param2**,            PWM,       "PWM value to output, in microseconds (typically 1000 to 2000)."
+   **param3**,            Repeat #,  Cycle count - number of times to move the servo to the specified PWM value
+   **param4**,            Delay (s), Cycle time (seconds) - the delay in seconds between each servo movement.
+   :unsupported:`param5`, ,          Empty
+   :unsupported:`param6`, ,          Empty
+   :unsupported:`param7`, ,          Empty
 
 **Mission planner screenshots**
 
@@ -3524,8 +1920,8 @@ sequence of mission items that represents a landing starts. It may also
 be sent via a ``COMMAND_LONG`` to trigger a landing, in which case the
 nearest (geographically) landing sequence in the mission will be used.
 
-If :ref:`RTL_AUTOLAND<RTL_AUTOLAND>` is set to 2, the plane will jump to the nearest 
-``DO_LAND_START`` in the mission table when RTL is initialized. 
+If :ref:`RTL_AUTOLAND<RTL_AUTOLAND>` is set to 2, the plane will jump to the nearest
+``DO_LAND_START`` in the mission table when RTL is initialized.
 
 .. note::
 
@@ -3534,52 +1930,17 @@ If :ref:`RTL_AUTOLAND<RTL_AUTOLAND>` is set to 2, the plane will jump to the nea
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param1</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Latitude used to help find the closest landing sequence, or zero if not needed.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>Long</td>
-   <td>Longitude used to help find the closest landing sequence, or zero if not needed.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported:`param1`,        ,     Empty
+   :unsupported:`param2`,        ,     Empty
+   :unsupported:`param3`,        ,     Empty
+   :unsupported:`param4`,        ,     Empty
+   :unsupported-strong:`param5`, Lat,  "Latitude used to help find the closest landing sequence, or zero if not needed."
+   :unsupported-strong:`param6`, Long, "Longitude used to help find the closest landing sequence, or zero if not needed."
+   :unsupported:`param7`,        ,     Empty
 
 .. _mav_cmd_do_vtol_transition:
 
@@ -3592,53 +1953,17 @@ Mission command to change to/from VTOL and fixed wing mode of flight. The mode i
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Mode</td>
-   <td>3=VTOL,4=Fixed-Wing</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td>
-   </td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Mode, "3=VTOL,4=Fixed-Wing"
+   :unsupported:`param2`, ,     Empty
+   :unsupported:`param3`, ,     Empty
+   :unsupported:`param4`, ,     Empty
+   :unsupported:`param5`, ,     Empty
+   :unsupported:`param6`, ,     Empty
+   :unsupported:`param7`, ,     Empty
 
 [/site]
 
@@ -3666,53 +1991,17 @@ and Alt).
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param1</strong></td>
-   <td></td>
-   <td>Region of interest mode. (see MAV_ROI enum) // 0 = no roi, 1 = next
-   waypoint, 2 = waypoint number, 3 = fixed location, 4 = given target (not supported)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td></td>
-   <td>MISSION index/ target ID. (see MAV_ROI enum)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td></td>
-   <td>ROI index (allows a vehicle to manage multiple ROI's)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Latitude (x) of the fixed ROI</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Long</td>
-   <td>Longitude (y) of the fixed ROI</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Altitude of the fixed ROI</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported-strong:`param1`, ,     "Region of interest mode. (see MAV_ROI enum) // 0 = no roi, 1 = next waypoint, 2 = waypoint number, 3 = fixed location, 4 = given target (not supported)"
+   :unsupported-strong:`param2`, ,     MISSION index/ target ID. (see MAV_ROI enum)
+   :unsupported-strong:`param3`, ,     ROI index (allows a vehicle to manage multiple ROI's)
+   :unsupported:`param4`,        ,     Empty
+   **param5**,                   Lat,  Latitude (x) of the fixed ROI
+   **param6**,                   Long, Longitude (y) of the fixed ROI
+   **param7**,                   Alt,  Altitude of the fixed ROI
 
 **Mission planner screenshots/video**
 
@@ -3742,54 +2031,17 @@ command with all zeros for ``param5``-``param7`` (Lat, Lon and Alt).
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param1</strong></td>
-   <td></td>
-   <td>Region of interest mode. (see MAV_ROI enum) // 0 = no roi, 1 = next
-   waypoint, 2 = waypoint number, 3 = fixed location, 4 = given target (not supported)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td>
-   </td>
-   <td>MISSION index/ target ID. (see MAV_ROI enum)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td></td>
-   <td>ROI index (allows a vehicle to manage multiple ROI's)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Latitude (x) of the fixed ROI</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Long</td>
-   <td>Longitude (y) of the fixed ROI</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Altitude of the fixed ROI</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported-strong:`param1`, ,     "Region of interest mode. (see MAV_ROI enum) // 0 = no roi, 1 = next waypoint, 2 = waypoint number, 3 = fixed location, 4 = given target (not supported)"
+   :unsupported-strong:`param2`, ,     MISSION index/ target ID. (see MAV_ROI enum)
+   :unsupported-strong:`param3`, ,     ROI index (allows a vehicle to manage multiple ROI's)
+   :unsupported:`param4`,        ,     Empty
+   **param5**,                   Lat,  Latitude (x) of the fixed ROI
+   **param6**,                   Long, Longitude (y) of the fixed ROI
+   **param7**,                   Alt,  Altitude of the fixed ROI
 
 [/site]
 
@@ -3805,54 +2057,17 @@ command with all zeros for ``param5``-``param7`` (Lat, Lon, and Alt).
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param1</strong></td>
-   <td></td>
-   <td>Region of interest mode. (see MAV_ROI enum) // 0 = no roi, 1 = next
-   waypoint, 2 = waypoint number, 3 = fixed location, 4 = given target (not supported)
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td></td>
-   <td>MISSION index/ target ID. (see MAV_ROI enum)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td></td>
-   <td>ROI index (allows a vehicle to manage multiple ROI's)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Latitude (x) of the fixed ROI</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>Long</td>
-   <td>Longitude (y) of the fixed ROI</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Altitude of the fixed ROI</td>
-   </tr>
-   </tbody>
-   </table>
+   :unsupported-strong:`param1`, ,     "Region of interest mode. (see MAV_ROI enum) // 0 = no roi, 1 = next waypoint, 2 = waypoint number, 3 = fixed location, 4 = given target (not supported)"
+   :unsupported-strong:`param2`, ,     MISSION index/ target ID. (see MAV_ROI enum)
+   :unsupported-strong:`param3`, ,     ROI index (allows a vehicle to manage multiple ROI's)
+   :unsupported:`param4`,        ,     Empty
+   **param5**,                   Lat,  Latitude (x) of the fixed ROI
+   **param6**,                   Long, Longitude (y) of the fixed ROI
+   **param7**,                   Alt,  Altitude of the fixed ROI
 
 [/site]
 
@@ -3871,66 +2086,17 @@ if one is present.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Mode</td>
-   <td>Set camera mode:
-   1: ProgramAuto
-
-   2: Aperture Priority
-
-   3: Shutter Priority
-
-   4: Manual
-
-   5: IntelligentAuto
-
-   6: SuperiorAuto
-   </td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>Shutter Speed</td>
-   <td>Shutter speed (seconds divisor). So if the speed is 1/60 seconds, the
-   value entered would be 60. Slowest shutter trigger supported is 1 second.
-   </td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>Aperture</td>
-   <td>Aperture: F stop number</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td>ISO</td>
-   <td>ISO number e.g. 80, 100, 200, etc.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>ExposureMode</td>
-   <td>Exposure type enumerator</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>CommandID</td>
-   <td>Command Identity</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>Engine Cut-Off</td>
-   <td>Main engine cut-off time before camera trigger in seconds/10 (0 means no cut-off).</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,                   Mode,           Set camera mode: 1: ProgramAuto 2: Aperture Priority 3: Shutter Priority 4: Manual 5: IntelligentAuto 6: SuperiorAuto
+   **param2**,                   Shutter Speed,  "Shutter speed (seconds divisor). So if the speed is 1/60 seconds, the value entered would be 60. Slowest shutter trigger supported is 1 second."
+   **param3**,                   Aperture,       Aperture: F stop number
+   **param4**,                   ISO,            "ISO number e.g. 80, 100, 200, etc."
+   :unsupported-strong:`param5`, ExposureMode,   Exposure type enumerator
+   :unsupported-strong:`param6`, CommandID,      Command Identity
+   **param7**,                   Engine Cut-Off, Main engine cut-off time before camera trigger in seconds/10 (0 means no cut-off).
 
 .. _mav_cmd_do_digicam_control:
 
@@ -3945,63 +2111,17 @@ Trigger the [site wiki="plane,copter,rover,sub"]:ref:`camera shutter <common-cam
 
 In general, if a command field is set to 0 it is ignored.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>On/Off</td>
-   <td>Session control (on/off or show/hide lens):
-
-   0: Turn off the camera / hide the lens
-
-   1: Turn on the camera /Show the lens
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td>Zoom Position</td>
-   <td>Zoom's absolute position. 2x, 3x, 10x, etc.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>Zoom Step</td>
-   <td>Zooming step value to offset zoom from the current position</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td>Focus Lock</td>
-   <td>Focus Locking, Unlocking or Re-locking:
-   0: Ignore
-
-   1: Unlock
-
-   2: Lock
-   </td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>Shutter Cmd</td>
-   <td>Shooting Command. Any non-zero value triggers the camera.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>CommandID</td>
-   <td>Command Identity</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,                   On/Off,        Session control (on/off or show/hide lens): 0: Turn off the camera / hide the lens 1: Turn on the camera /Show the lens
+   :unsupported-strong:`param2`, Zoom Position, "Zoom's absolute position. 2x, 3x, 10x, etc."
+   :unsupported-strong:`param3`, Zoom Step,     Zooming step value to offset zoom from the current position
+   **param4**,                   Focus Lock,    "Focus Locking, Unlocking or Re-locking: 0: Ignore 1: Unlock 2: Lock"
+   **param5**,                   Shutter Cmd,   Shooting Command. Any non-zero value triggers the camera.
+   :unsupported-strong:`param6`, CommandID,     Command Identity
+   :unsupported:`param7`,        ,              Empty
 
 **Mission planner screenshots**
 
@@ -4026,52 +2146,17 @@ in the mission.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td></td>
-   <td>Pitch, in degrees.</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td></td>
-   <td>Roll, in degrees.</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td></td>
-   <td>Yaw, in degrees.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>reserved</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>reserved</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>reserved</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td></td>
-   <td><a href="https://mavlink.io/en/messages/common.html#MAV_MOUNT_MODE">MAV_MOUNT_MODE</a> enum value.</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            , "Pitch, in degrees."
+   **param2**,            , "Roll, in degrees."
+   **param3**,            , "Yaw, in degrees."
+   :unsupported:`param4`, , reserved
+   :unsupported:`param5`, , reserved
+   :unsupported:`param6`, , reserved
+   **param7**,            , `MAV_MOUNT_MODE <https://mavlink.io/en/messages/common.html#MAV_MOUNT_MODE>`__ enum value.
 
 **Mission planner screenshots**
 
@@ -4096,52 +2181,17 @@ in the mission. Positive pitch angles are up, Negative are down.  Positive yaw a
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td></td>
-   <td>Pitch, in degrees.</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td></td>
-   <td>Yaw, in degrees.</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td></td>
-   <td>PitchRate, in deg/s.</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td></td>
-   <td>YawRate, in deg/s</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td></td>
-   <td>Flags: 0=boddyframe, 16=earthframe</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>reserved</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td></td>
-   <td> Gimbal instance ID</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            , "Pitch, in degrees."
+   **param2**,            , "Yaw, in degrees."
+   **param3**,            , "PitchRate, in deg/s."
+   **param4**,            , "YawRate, in deg/s"
+   **param5**,            , "Flags: 0=boddyframe, 16=earthframe"
+   :unsupported:`param6`, , reserved
+   **param7**,            , Gimbal instance ID
 
 **Mission planner screenshots**
 
@@ -4158,7 +2208,7 @@ MAV_CMD_DO_SET_CAM_TRIGG_DIST
 Supported by: All vehicles.
 
 Trigger the [site wiki="plane,copter,rover,sub"]:ref:`camera shutter <common-camera-shutter-with-servo>`\ [/site][site wiki="planner,dev"]:ref:`camera shutter <copter:common-camera-shutter-with-servo>`\ [/site] at
-regular distance intervals. This command is useful in [site wiki="plane,copter,rover,sub,planner"]:ref:`camera survey missions <common-camera-control-and-auto-missions-in-mission-planner>`\ [/site][site wiki="dev"]:ref:`camera survey missions <copter:common-camera-control-and-auto-missions-in-mission-planner>`\ [/site]. 
+regular distance intervals. This command is useful in [site wiki="plane,copter,rover,sub,planner"]:ref:`camera survey missions <common-camera-control-and-auto-missions-in-mission-planner>`\ [/site][site wiki="dev"]:ref:`camera survey missions <copter:common-camera-control-and-auto-missions-in-mission-planner>`\ [/site].
 To trigger the camera once, immediately after passing the DO command, set param3 to 1.
 
 .. note::
@@ -4167,52 +2217,17 @@ To trigger the camera once, immediately after passing the DO command, set param3
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Dist (m)</td>
-   <td>Camera trigger distance interval (meters). Zero to turn off distance triggering.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>?</td>
-   <td>Trigger once instantly. One is on, zero is off.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Dist (m), Camera trigger distance interval (meters). Zero to turn off distance triggering.
+   :unsupported:`param2`, ,         Empty
+   **param3**,            ?,        "Trigger once instantly. One is on, zero is off."
+   :unsupported:`param4`, ,         Empty
+   :unsupported:`param5`, ,         Empty
+   :unsupported:`param6`, ,         Empty
+   :unsupported:`param7`, ,         Empty
 
 **Mission planner screenshots**
 
@@ -4237,52 +2252,17 @@ Mission commands to enable the Plane [site wiki="plane,copter,rover,sub"]:ref:`G
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td></td>
-   <td>Set GeoFence enable state (0=disable, 1=enable, 2= disable only floor (Plane only)).</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>bitmask</td>
-   <td>The target fence is specified by the bitmask value of FENCE_TYPE. 0 is ALL configured fences.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            ,        "Set GeoFence enable state (0=disable, 1=enable, 2= disable only floor (Plane only))."
+   **param2**,            bitmask, The target fence is specified by the bitmask value of FENCE_TYPE. 0 is ALL configured fences.
+   :unsupported:`param3`, ,        Empty
+   :unsupported:`param4`, ,        Empty
+   :unsupported:`param5`, ,        Empty
+   :unsupported:`param6`, ,        Empty
+   :unsupported:`param7`, ,        Empty
 
 .. _mav_cmd_do_aux_function:
 
@@ -4296,52 +2276,17 @@ Mission command to control an [site wiki="plane,copter,rover,sub"]:ref:`Auxiliar
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Aux Function</td>
-   <td>Auxiliary Function code,same as RCx_OPTION </td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>Switch Position</td>
-   <td> 0:Low, 1:Mid, 2:High</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Aux Function,    "Auxiliary Function code,same as RCx_OPTION"
+   **param2**,            Switch Position, "0:Low, 1:Mid, 2:High"
+   :unsupported:`param3`, ,                Empty
+   :unsupported:`param4`, ,                Empty
+   :unsupported:`param5`, ,                Empty
+   :unsupported:`param6`, ,                Empty
+   :unsupported:`param7`, ,                Empty
 
 .. _mav_cmd_do_parachute:
 [site wiki="copter" heading="off"]
@@ -4355,52 +2300,17 @@ Mission command to trigger a parachute (if enabled).
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Enable/Release</td>
-   <td>Parachute action (0=disable, 1=enable, 2=release).</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Enable/Release, "Parachute action (0=disable, 1=enable, 2=release)."
+   :unsupported:`param2`, ,               Empty
+   :unsupported:`param3`, ,               Empty
+   :unsupported:`param4`, ,               Empty
+   :unsupported:`param5`, ,               Empty
+   :unsupported:`param6`, ,               Empty
+   :unsupported:`param7`, ,               Empty
 
 [/site]
 
@@ -4418,56 +2328,17 @@ Change between normal and :ref:`inverted flight <inverted-flight>`.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>0=normal, 1=inverted</td>
-   <td>Set flight type:
-
-   0: normal
-   1: inverted
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            "0=normal, 1=inverted", Set flight type: 0: normal 1: inverted
+   :unsupported:`param2`, ,                       Empty
+   :unsupported:`param3`, ,                       Empty
+   :unsupported:`param4`, ,                       Empty
+   :unsupported:`param5`, ,                       Empty
+   :unsupported:`param6`, ,                       Empty
+   :unsupported:`param7`, ,                       Empty
 
 [/site]
 
@@ -4489,55 +2360,17 @@ Mission command to operate EPM gripper.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Gripper No</td>
-   <td>Gripper number (from 1 to maximum number of grippers on the vehicle). </td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>drop(0)/grab(1)</td>
-   <td>Gripper action:
-   0:Release
-   1:Grab
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Gripper No,      Gripper number (from 1 to maximum number of grippers on the vehicle).
+   **param2**,            drop(0)/grab(1), Gripper action: 0:Release 1:Grab
+   :unsupported:`param3`, ,                Empty
+   :unsupported:`param4`, ,                Empty
+   :unsupported:`param5`, ,                Empty
+   :unsupported:`param6`, ,                Empty
+   :unsupported:`param7`, ,                Empty
 
 .. _mav_cmd_do_guided_limits:
 
@@ -4553,64 +2386,17 @@ to zero will remove the associated limit.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>timeout S</td>
-   <td>Maximum time (in seconds) that the external controller is allowed to
-   control vehicle. Use 0 to remove time limits (unlimited time allowed).
-   </td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>min alt</td>
-   <td>Minimum allowed absolute altitude (in meters, AMSL), below which the
-   command will be aborted and the mission will continue. Use 0 to indicate
-   that there is no minimum altitude limit.
-   </td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>max alt</td>
-   <td>Maximum allowed absolute altitude (in meters, AMSL), above which the
-   command will be aborted and the mission will continue. Use 0 to indicate
-   that there is no maximum altitude limit.
-   </td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td>max dist</td>
-   <td>Horizontal move limit (in meters, AMSL). If the vehicle moves more than this
-   distance from its location at the moment the command was executed, the
-   the command will be aborted and the mission will continue. Use 0 to indicate
-   that there is no horizontal limit.
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            timeout S, Maximum time (in seconds) that the external controller is allowed to control vehicle. Use 0 to remove time limits (unlimited time allowed).
+   **param2**,            min alt,   "Minimum allowed absolute altitude (in meters, AMSL), below which the command will be aborted and the mission will continue. Use 0 to indicate that there is no minimum altitude limit."
+   **param3**,            max alt,   "Maximum allowed absolute altitude (in meters, AMSL), above which the command will be aborted and the mission will continue. Use 0 to indicate that there is no maximum altitude limit."
+   **param4**,            max dist,  "Horizontal move limit (in meters, AMSL). If the vehicle moves more than this distance from its location at the moment the command was executed, the the command will be aborted and the mission will continue. Use 0 to indicate that there is no horizontal limit."
+   :unsupported:`param5`, ,          Empty
+   :unsupported:`param6`, ,          Empty
+   :unsupported:`param7`, ,          Empty
 
 [/site]
 
@@ -4627,52 +2413,17 @@ Enable/disable :ref:`AUTOTUNE <autotune-mode>` mode.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>na</td>
-   <td>Enable/disable autotune (1: enable, 0:disable)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            na, "Enable/disable autotune (1: enable, 0:disable)"
+   :unsupported:`param2`, ,   Empty
+   :unsupported:`param3`, ,   Empty
+   :unsupported:`param4`, ,   Empty
+   :unsupported:`param5`, ,   Empty
+   :unsupported:`param6`, ,   Empty
+   :unsupported:`param7`, ,   Empty
 
 .. _mav_cmd_do_engine_control:
 
@@ -4687,52 +2438,17 @@ This command can be used to start or stop the ICE before a NAV_VTOL_LAND or afte
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>?</td>
-   <td>Start/Stop ICE (1: start, 0:stop)</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td></td>
-   <td>Cold Start (1: enables choke, currently not implemented)</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td></td>
-   <td>Altitude in meters. Altitude at which action is taken.</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td></td>
-   <td>Flags: 1 = allow a single start while disarmed even if ICE_OPTIONS bit 3 is set</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            ?, "Start/Stop ICE (1: start, 0:stop)"
+   **param2**,            ,  "Cold Start (1: enables choke, currently not implemented)"
+   **param3**,            ,  Altitude in meters. Altitude at which action is taken.
+   **param4**,            ,  Flags: 1 = allow a single start while disarmed even if ICE_OPTIONS bit 3 is set
+   :unsupported:`param5`, ,  Empty
+   :unsupported:`param6`, ,  Empty
+   :unsupported:`param7`, ,  Empty
 
 [/site]
 
@@ -4747,52 +2463,17 @@ Set the distance that the mission will be rewound when resuming after an interru
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>?</td>
-   <td>Rewind distance in meters</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param2</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            ?, Rewind distance in meters
+   :unsupported:`param2`, ,  Empty
+   :unsupported:`param3`, ,  Empty
+   :unsupported:`param4`, ,  Empty
+   :unsupported:`param5`, ,  Empty
+   :unsupported:`param6`, ,  Empty
+   :unsupported:`param7`, ,  Empty
 
 .. _mav_cmd_storage_format:
 
@@ -4805,52 +2486,17 @@ Format SD Card. Useful for vehicles where SD card is inaccessible. Param1 and Pa
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>?</td>
-   <td>Must be 1</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>?</td>
-   <td>Must be 1</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param3</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param4</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            ?, Must be 1
+   **param2**,            ?, Must be 1
+   :unsupported:`param3`, ,  Empty
+   :unsupported:`param4`, ,  Empty
+   :unsupported:`param5`, ,  Empty
+   :unsupported:`param6`, ,  Empty
+   :unsupported:`param7`, ,  Empty
 
 [site wiki="copter" heading="off"]
 .. _mav_cmd_do_winch:
@@ -4864,52 +2510,17 @@ Control Winch operation.
 
 **Command parameters**
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Mission Planner Field", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>Winch no</td>
-   <td>Not currently used</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>action</td>
-   <td>0 to relax the winch, 1 for Length control, 2 for Rate control</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>length</td>
-   <td>should be filled in with the meters of the line to release.  Positive numbers release the line, negative retract the line.  Note "action" should be "1"</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td>rate</td>
-   <td>should be filled in with the speed (in m/s) to release the line.  Positive numbers release the line, negative retract the line.  Note "action" should be "2".</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param5</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param6</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>param7</td>
-   <td></td>
-   <td>Empty</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,            Winch no, Not currently used
+   **param2**,            action,   "0 to relax the winch, 1 for Length control, 2 for Rate control"
+   **param3**,            length,   "should be filled in with the meters of the line to release. Positive numbers release the line, negative retract the line. Note ""action"" should be ""1"""
+   **param4**,            rate,     "should be filled in with the speed (in m/s) to release the line. Positive numbers release the line, negative retract the line. Note ""action"" should be ""2""."
+   :unsupported:`param5`, ,         Empty
+   :unsupported:`param6`, ,         Empty
+   :unsupported:`param7`, ,         Empty
 [/site]
 
 [copywiki destination="plane,copter,rover,sub,planner,dev"]
