@@ -21,9 +21,9 @@ By default (for most autopilots) the protocols/expected peripheral for each port
 +-----------------+------------------------------------+
 |Serial 0         | USB port, MAVLink2 protocol        |
 +-----------------+------------------------------------+
-|Serial 1         | Telemetry port 1, MAVLink1 protocol|
+|Serial 1         | Telemetry port 1, MAVLink2 protocol|
 +-----------------+------------------------------------+
-|Serial 2         | Telemetry port 2, MAVLink1 protocol|
+|Serial 2         | Telemetry port 2, MAVLink2 protocol|
 +-----------------+------------------------------------+
 |Serial 3         | GPS1 port                          |
 +-----------------+------------------------------------+
@@ -44,479 +44,107 @@ SERIALx_PROTOCOL
 
 The serial ports support many different kinds of interfaces and peripheral. The ``SERIALx_PROTOCOL`` parameter determines what type of device/interface is expected.
 
-.. raw:: html
-
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Value</th>
-   <th>Protocol</th>
-   </tr>
-   <tr>
-   <td>-1</td>
-   <td>Disabled</td>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>
-
-MAVLink1, see :ref:`Telemetry Setup<common-telemetry-port-setup>`
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>
-
-MAVLink2, see :ref:`Telemetry Setup<common-telemetry-port-setup>`
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>
-
-FrSky D, see :ref:`FrSky Telemetry <common-frsky-telemetry>` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>
-
-FrSky SPort, see :ref:`FrSky Telemetry <common-frsky-telemetry>` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>
-
-GPS, see :ref:`GPS <common-gps-how-it-works>` and :ref:`Devices<common-positioning-landing-page>`
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>7</td>
-   <td>
-
-Alexmos Gimbal Serial, see :ref:`Alexmos Gimbal <common-simplebgc-gimbal>` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>8</td>
-   <td>
-
-SToRM32 Gimbal Serial, see :ref:`SToRM32 Gimbal <common-storm32-gimbal>` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>9</td>
-   <td>
-
-Rangefinder, see :ref:`Rangefinders <common-rangefinder-landingpage>` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>10</td>
-   <td>
-
-FrSky SPort Passthrough (OpenTX), see :ref:`FrSky Passthrough Telemetry <common-frsky-passthrough>` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>11</td>
-   <td>
-
-Lidar360, see :ref:`360 Lidars here <common-rangefinder-landingpage>` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>13</td>
-   <td>
-
-Beacon, see :ref:`Non-GPS Navigation <common-non-gps-navigation-landing-page>` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>14</td>
-   <td>
-
-Volz Servo, see :ref:`common-servo-volz` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>15</td>
-   <td>
-
-SBus Servo, see :ref:`common-sbus-output` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>16</td>
-   <td>
-
-ESC Telemetry, see :ref:`blheli32-esc-telemetry` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>17</td>
-   <td>
-
-Devo Telemetry
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>18</td>
-   <td>
-
-OpticalFlow[site wiki="copter,plane,rover"], see :ref:`Optical Flow Sensors <common-optical-flow-sensors-landingpage>` [/site] 
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>19</td>
-   <td>
-
-RobotisServo, see :ref:`common-servo-robotis` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>20</td>
-   <td>
-    NMEA Output, NEMA Output stream from GPS
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>21</td>
-   <td>
-
-WindVane[site wiki="rover"], see :ref:`wind-vane` [/site]
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>22</td>
-   <td>
-
-SLCAN
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>23</td>
-   <td>
-
-RC Input, see :ref:`common-flight-controller-wiring` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-      <tr>
-   <td>24</td>
-   <td>
-
-MegaSquirt EFI, see `MegaSquirt EFI <http://megasquirt.info/>`__
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>25</td>
-   <td>
-
-LTM Telemetry, see :ref:`LTM Telemetry <common-ltm-telemetry>` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>26</td>
-   <td>
-
-Runcam see :ref:`common-camera-runcam` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>27</td>
-   <td>
-
-HOTT Telem see :ref:`common-hott-telemetry`
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>28</td>
-   <td>
-
-Scripting see :ref:`common-lua-scripts` 
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>29</td>
-   <td>
-
-Crossfire Receiver :ref:`common-tbs-rc`
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>30</td>
-   <td>
-
-Generator see :ref:`common-richenpower-generator`
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>31</td>
-   <td>
-
-Winch
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>32</td>
-   <td>
-
-MSP Telemetry see :ref:`common-msp-overview-4.2`
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>33</td>
-   <td>
-
-DJI FPV telemetry see :ref:`common-msp-osd-overview-4.2`
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>34</td>
-   <td>
-
-Serial Airspeed sensor
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>35</td>
-   <td>
-
-Serial ADSB receiver
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>36</td>
-   <td>
-
-External AHRS, see :ref:`common-external-ahrs`
-
-.. raw:: html
-
-   </td>
-   </tr>
-    <tr>
-   <td>37</td>
-   <td>
-
-Smart Audio, see :ref:`common-vtx`
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>38</td>
-   <td>
-
-FETtecOneWire, see :ref:`common-fettec-onewire`
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>39</td>
-   <td>
-
-Torqeedo[site wiki="rover"], see :ref:`common-torqeedo` [/site]
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>40</td>
-   <td>
-
-AIS, see :ref:`common-ais`
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>41</td>
-   <td>
-
-CoDevESC
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>42</td>
-   <td>
-
-DisplayPort, see :ref:`common-displayport`
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>43</td>
-   <td>
-
-MAVLink High Latency, see :ref:`common-MAVLink-high-latency`
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>44</td>
-   <td>
-
-IRC Tramp, see :ref:`common-vtx`
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td> 45</td>
-   <td>
-
-DDS XRCE
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td> 46</td>
-   <td>
-
-IMU Data
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td> 48</td>
-   <td>
-
-PPP
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td> 49</td>
-   <td>
-
-i-BUS Telemetry
-
-.. raw:: html
-
-   </td>
-   </tr>
-   </tbody>
-   </table>
+.. list-table::
+   :header-rows: 1
+
+   * - Value
+     - Protocol
+   * - -1
+     - Disabled
+   * - 1
+     - MAVLink1, see :ref:`Telemetry Setup<common-telemetry-port-setup>`
+   * - 2
+     - MAVLink2, see :ref:`Telemetry Setup<common-telemetry-port-setup>`
+   * - 3
+     - FrSky D, see :ref:`FrSky Telemetry <common-frsky-telemetry>`
+   * - 4
+     - FrSky SPort, see :ref:`FrSky Telemetry <common-frsky-telemetry>`
+   * - 5
+     - GPS, see :ref:`GPS <common-gps-how-it-works>` and :ref:`Devices<common-positioning-landing-page>`
+   * - 7
+     - Alexmos Gimbal Serial, see :ref:`Alexmos Gimbal <common-simplebgc-gimbal>`
+   * - 8
+     - SToRM32 Gimbal Serial, see :ref:`SToRM32 Gimbal <common-storm32-gimbal>`
+   * - 9
+     - Rangefinder, see :ref:`Rangefinders <common-rangefinder-landingpage>`
+   * - 10
+     - FrSky SPort Passthrough (OpenTX), see :ref:`FrSky Passthrough Telemetry <common-frsky-passthrough>`
+   * - 11
+     - Lidar360, see :ref:`360 Lidars here <common-rangefinder-landingpage>`
+   * - 13
+     - Beacon, see :ref:`Non-GPS Navigation <common-non-gps-navigation-landing-page>`
+   * - 14
+     - Volz Servo, see :ref:`common-servo-volz`
+   * - 15
+     - SBus Servo, see :ref:`common-sbus-output`
+   * - 16
+     - ESC Telemetry, see :ref:`blheli32-esc-telemetry`
+   * - 17
+     - Devo Telemetry
+   * - 18
+     - OpticalFlow[site wiki="copter,plane,rover"], see :ref:`Optical Flow Sensors <common-optical-flow-sensors-landingpage>` [/site]
+   * - 19
+     - RobotisServo, see :ref:`common-servo-robotis`
+   * - 20
+     - NMEA Output, NMEA Output stream from GPS
+   * - 21
+     - WindVane[site wiki="rover"], see :ref:`wind-vane` [/site]
+   * - 22
+     - SLCAN
+   * - 23
+     - RC Input, see :ref:`common-flight-controller-wiring`
+   * - 24
+     - MegaSquirt EFI, see `MegaSquirt EFI <http://megasquirt.info/>`__
+   * - 25
+     - LTM Telemetry, see :ref:`LTM Telemetry <common-ltm-telemetry>`
+   * - 26
+     - Runcam see :ref:`common-camera-runcam`
+   * - 27
+     - HOTT Telem see :ref:`common-hott-telemetry`
+   * - 28
+     - Scripting see :ref:`common-lua-scripts`
+   * - 29
+     - Crossfire Receiver :ref:`common-tbs-rc`
+   * - 30
+     - Generator see :ref:`common-richenpower-generator`
+   * - 31
+     - Winch
+   * - 32
+     - MSP Telemetry see :ref:`common-msp-overview-4.2`
+   * - 33
+     - DJI FPV telemetry see :ref:`common-msp-osd-overview-4.2`
+   * - 34
+     - Serial Airspeed sensor
+   * - 35
+     - Serial ADSB receiver
+   * - 36
+     - External AHRS, see :ref:`common-external-ahrs`
+   * - 37
+     - Smart Audio, see :ref:`common-vtx`
+   * - 38
+     - FETtecOneWire, see :ref:`common-fettec-onewire`
+   * - 39
+     - Torqeedo[site wiki="rover"], see :ref:`common-torqeedo` [/site]
+   * - 40
+     - AIS, see :ref:`common-ais`
+   * - 41
+     - CoDevESC
+   * - 42
+     - DisplayPort, see :ref:`common-displayport`
+   * - 43
+     - MAVLink High Latency, see :ref:`common-MAVLink-high-latency`
+   * - 44
+     - IRC Tramp, see :ref:`common-vtx`
+   * - 45
+     - DDS XRCE
+   * - 46
+     - IMU Data
+   * - 48
+     - PPP
+   * - 49
+     - i-BUS Telemetry
+   * - 50
+     - IOMCU
 
 
 SERIALx_OPTIONS Parameter
@@ -541,7 +169,7 @@ Bitmask Options
 - if bit 9 is set, then the TX has no DMA activated (assuming DMA is available on this UART)
 - if bit 10 is set, then MAVLink forwarding will not be active on this UART port. (moved to MAVx_OPTIONS in 4.7 and later)
 - if bit 11 is set, then the hardware FIFO in H7 autopilots is disabled
-- if bit 12 is set, the GCS are prevented from changing the MAVLink message stream rates set by the ``SRx_...`` parameters.(moved to MAVx_OPTIONS in 4.7 and later)
+- if bit 12 is set, the GCS are prevented from changing the MAVLink message stream rates set by the ``SRx_*`` parameters (``MAVx_*`` in 4.7 and later, where this option moved to MAVx_OPTIONS bit 2).
 
 .. note:: HalfDuplex is supported on all ChiBiOS based autopilots, but inversion and swap are only supported on boards with F7 or H7 microprocessors.
 
@@ -558,7 +186,7 @@ Setting bit 0 of this parameter, will make the autopilot only accept MAVLink fro
 
 Individual MAVLink Channel Options
 ----------------------------------
-Each MAVLink channel can have its behavior modified by settings its channel option parameter bitmask. Channel 1 options are shown below:
+Each MAVLink channel can have its behavior modified by setting its channel option parameter bitmask. Channel 1 options are shown below:
 
 :ref:`MAV1_OPTIONS <MAV1_OPTIONS>`:
 
