@@ -81,6 +81,7 @@ New Features
 - Boards with an active-low safety switch input can set ``define HAL_SAFETY_IN_ACTIVE_LOW 1`` in their hwdef.dat, see https://github.com/ArduPilot/ardupilot_wiki/pull/8312
 - SITL DDS topics are timestamped from the ROS 2 simulation ``/clock`` topic when SITL is started with ``--use_sim_time true`` (the default in the ardupilot_sitl ROS 2 launch files), see https://github.com/ArduPilot/ardupilot_wiki/pull/8319
 - u-blox modules configured with key-value messages (e.g. X20P) now report GLONASS, warn when a GPSn_GNSS_MODE constellation selection is rejected instead of retrying forever, and apply GPSn_GNSS_MODE changes without a reboot, see https://github.com/ArduPilot/ardupilot_wiki/pull/8347
+- A return via DO_RETURN_PATH_START now flies to the closest point on the return path and follows the leg from there, instead of flying to the waypoint at the end of the closest leg, see https://github.com/ArduPilot/ardupilot_wiki/pull/8375
 
 [site wiki="plane"]
 - Rangefinder engagement distance, see https://github.com/ArduPilot/ardupilot_wiki/pull/7559
