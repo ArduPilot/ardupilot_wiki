@@ -107,6 +107,7 @@ more scenic photos. ArduPilot will stabilize the gimbal to whatever position you
 
     ADTi Cameras and Gimbals <common-adti-cameras-and-gimbals>
     AP Camera Gimbal <common-ap-camera-gimbal>
+    AP Camera Gimbal Cloud Upload <common-ap-camera-gimbal-cloud-upload>
     AVT Gimbals <common-avt-gimbal>
     Brushless PWM <common-brushless-pwm-gimbal>
     CADDXFPV GM1, GM2, GM3 gimbals <common-caddx-gimbal>

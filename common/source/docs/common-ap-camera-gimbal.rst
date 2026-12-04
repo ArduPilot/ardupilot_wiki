@@ -90,6 +90,11 @@ If using QGC, the live video can be configured from the "Application Settings", 
 
 If using Mission Planner, the live video can be displayed on the Data screen by following :ref:`these instructions <planner:live-video>`.
 
+Cloud Upload
+------------
+
+Photos and videos can be copied automatically to the user's Google Drive or Dropbox account.  See :ref:`AP Camera Gimbal Cloud Upload <common-ap-camera-gimbal-cloud-upload>` for setup instructions.
+
 Control and Testing
 -------------------
 
