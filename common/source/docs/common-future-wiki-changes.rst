@@ -109,6 +109,7 @@ New Features
 - Loiter coordinated turns are now limited to the Loiter lean angle, fixing a speed surge after releasing full pitch and full yaw, see https://github.com/ArduPilot/ardupilot_wiki/pull/8348
 - Dijkstra's path planning now plans fence entry and exit points when the vehicle or its destination is outside the fence, see https://github.com/ArduPilot/ardupilot_wiki/pull/8349
 - FENCE_ACTION = 9 switches to Auto RTL (DO_RETURN_PATH_START or DO_LAND_START), falling back to RTL and then LAND, see https://github.com/ArduPilot/ardupilot_wiki/pull/8377
+- FENCE_OPTIONS bit 0 (disable mode change until the fence breach is cleared) is no longer used by Copter, so failsafe and pilot mode changes are no longer blocked during fence recovery, see https://github.com/ArduPilot/ardupilot_wiki/pull/8380
 [/site]
 [site wiki="rover"]
 - Follow: changing FOLL_SYSID now discards the previous lead vehicle's state, and FOLL_SYSID = 0 no longer adopts the first vehicle seen, see https://github.com/ArduPilot/ardupilot_wiki/pull/8061
