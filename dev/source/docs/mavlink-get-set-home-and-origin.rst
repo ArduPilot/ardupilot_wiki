@@ -4,6 +4,10 @@
 Setting Home and/or EKF origin
 ==============================
 
+.. role:: unsupported
+.. role:: unsupported-strong(strong)
+   :class: unsupported
+
 This page explains how MAVLink can be used by a ground station or companion computer to get or set the home or EKF origin.
 
 Home vs EKF Origin
@@ -24,82 +28,23 @@ MAV_CMD_DO_SET_HOME within COMMAND_INT
 
 Set the home location by sending a `COMMAND_INT <https://mavlink.io/en/messages/common.html#COMMAND_INT>`__ with the command and parameter fields set as specified for the `MAV_CMD_DO_SET_HOME <https://mavlink.io/en/messages/common.html#MAV_CMD_DO_SET_HOME>`__ command.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>frame</strong></td>
-   <td>uint8_t</td>
-   <td>MAV_FRAME_GLOBAL=0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_DO_SET_HOME=179</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>current</strong></td>
-   <td>uint8_t</td>
-   <td>0 (not used)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>autocontinue</strong></td>
-   <td>uint8_t</td>
-   <td>0 (not used)</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>1=use current location, 0=use specified location</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>int32_t</td>
-   <td>Latitude in degrees * 10^7</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>int32_t</td>
-   <td>Longitude in degrees * 10^7</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>Altitude in meters</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **frame**,                          uint8_t,  MAV_FRAME_GLOBAL=0
+   **command**,                        uint16_t, MAV_CMD_DO_SET_HOME=179
+   :unsupported-strong:`current`,      uint8_t,  0 (not used)
+   :unsupported-strong:`autocontinue`, uint8_t,  0 (not used)
+   **param1**,                         float,    "1=use current location, 0=use specified location"
+   :unsupported-strong:`param2`,       float,    not used
+   :unsupported-strong:`param3`,       float,    not used
+   :unsupported-strong:`param4`,       float,    not used
+   **param5**,                         int32_t,  Latitude in degrees * 10^7
+   **param6**,                         int32_t,  Longitude in degrees * 10^7
+   **param7**,                         float,    Altitude in meters
 
 **Examples**
 
@@ -118,72 +63,21 @@ MAV_CMD_DO_SET_HOME within COMMAND_LONG
 
 Set the home location by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the command and parameter fields set as specified for the `MAV_CMD_DO_SET_HOME <https://mavlink.io/en/messages/common.html#MAV_CMD_DO_SET_HOME>`__ command.  Note that this method sets the home position with less accuracy than the COMMAND_INT method from above.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_DO_SET_HOME=179</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>1=use current location, 0=use specified location</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>Latitude in degrees</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>Longitude in degrees</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>Altitude in meters</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_DO_SET_HOME=179
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    "1=use current location, 0=use specified location"
+   :unsupported-strong:`param2`,       float,    not used
+   :unsupported-strong:`param3`,       float,    not used
+   :unsupported-strong:`param4`,       float,    not used
+   **param5**,                         float,    Latitude in degrees
+   **param6**,                         float,    Longitude in degrees
+   **param7**,                         float,    Altitude in meters
 
 **Examples**
 
@@ -206,42 +100,15 @@ Sets the location used by the EKF/AHRS for internal calculations.  This location
 
 The message definition can be found `here <https://mavlink.io/en/messages/common.html#SET_GPS_GLOBAL_ORIGIN>`__
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID</td>
-   </tr>
-   <tr>
-   <td><strong>latitude</strong></td>
-   <td>int32_t</td>
-   <td>Latitude * 1e7</td>
-   </tr>
-   <tr>
-   <td><strong>longitude</strong></td>
-   <td>int32_t</td>
-   <td>Longitude * 1e7</td>
-   </tr>
-   <tr>
-   <td><strong>altitude</strong></td>
-   <td>int32_t</td>
-   <td>Altitude above sea level in millimeters (i.e. meters * 1000)</td>
-   </tr>
-   <tr>
-   <td><strong>time_usec</strong></td>
-   <td>uint64_t</td>
-   <td>Timestamp (UNIX Epoch time or time since system boot) in microseconds (us)</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**, uint8_t,  System ID
+   **latitude**,      int32_t,  Latitude * 1e7
+   **longitude**,     int32_t,  Longitude * 1e7
+   **altitude**,      int32_t,  Altitude above sea level in millimeters (i.e. meters * 1000)
+   **time_usec**,     uint64_t, Timestamp (UNIX Epoch time or time since system boot) in microseconds (us)
 
 **Example**
 

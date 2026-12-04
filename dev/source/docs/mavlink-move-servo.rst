@@ -4,6 +4,10 @@
 Move a Servo
 ============
 
+.. role:: unsupported
+.. role:: unsupported-strong(strong)
+   :class: unsupported
+
 This page explains how MAVLink can be used by a ground station or companion computer to move a servo.  The :ref:`user wiki pages for servos is here <copter:common-servo-landingpage>`.
 
 Set the Servo position with MAV_CMD_DO_SET_SERVO
@@ -11,72 +15,21 @@ Set the Servo position with MAV_CMD_DO_SET_SERVO
 
 The servo's position can be set by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the command, param1 and param2 fields set as specified for the `MAV_CMD_DO_SET_SERVO <https://mavlink.io/en/messages/common.html#MAV_CMD_DO_SET_SERVO>`__ command.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_DO_SET_SERVO=183</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Servo instance number</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>PWM (normally between 1000 and 2000)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_DO_SET_SERVO=183
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    Servo instance number
+   **param2**,                         float,    PWM (normally between 1000 and 2000)
+   :unsupported-strong:`param3`,       float,    not used
+   :unsupported-strong:`param4`,       float,    not used
+   :unsupported-strong:`param5`,       float,    not used
+   :unsupported-strong:`param6`,       float,    not used
+   :unsupported-strong:`param7`,       float,    not used
 
 .. note::
 
@@ -101,72 +54,21 @@ Cycle the Servo position with MAV_CMD_DO_REPEAT_SERVO
 
 The servo's position can be set to cycle (i.e. toggle) between a PWM value and ``SERVOx_TRIM`` by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with fields set as specified for the `MAV_CMD_DO_REPEAT_SERVO <https://mavlink.io/en/messages/common.html#MAV_CMD_DO_REPEAT_SERVO>`__ command.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_DO_REPEAT_SERVO=184</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Servo instance number</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>PWM (normally between 1000 and 2000)</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>Cycle count</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>Cycle time (in milliseconds)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_DO_REPEAT_SERVO=184
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    Servo instance number
+   **param2**,                         float,    PWM (normally between 1000 and 2000)
+   **param3**,                         float,    Cycle count
+   **param4**,                         float,    Cycle time (in milliseconds)
+   :unsupported-strong:`param5`,       float,    not used
+   :unsupported-strong:`param6`,       float,    not used
+   :unsupported-strong:`param7`,       float,    not used
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) to test this command.  Before running these commands enter:
 

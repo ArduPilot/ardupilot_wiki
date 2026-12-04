@@ -4,6 +4,10 @@
 Sensor Calibration
 ==================
 
+.. role:: unsupported
+.. role:: unsupported-strong(strong)
+   :class: unsupported
+
 This page explains how MAVLink can be used by a ground station or companion computer to trigger sensor calibrations. The user wiki pages for these procedures are here: :ref:`accelerometer <copter:common-accelerometer-calibration>`, :ref:`compass <copter:common-compass-calibration-in-mission-planner>`, :ref:`radio <copter:common-radio-control-calibration>`.
 
 .. note::
@@ -20,61 +24,17 @@ Simple calibrations
 
 Gyro, barometer, board-level (trim) and simple accelerometer calibrations are each triggered with a single `MAV_CMD_PREFLIGHT_CALIBRATION <https://mavlink.io/en/messages/common.html#MAV_CMD_PREFLIGHT_CALIBRATION>`__ sent within a `COMMAND_INT <https://mavlink.io/en/messages/common.html#COMMAND_INT>`__ (or ``COMMAND_LONG``). Only one of the fields below should be non-zero in a given message.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>1: gyro calibration</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>magnetometer calibration — see below</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>1: barometer (and airspeed, if fitted) calibration</td>
-   </tr>
-   <tr>
-   <td>param4</td>
-   <td>float</td>
-   <td>positive value: sets an internal "RC calibrating" flag that blocks arming (arming check fails with "RC calibrating") while true; zero/negative clears it — but only when param1 and param3 are both 0. ArduPilot does not itself run an RC endpoint calibration routine in response to this field. See note below</td>
-   </tr>
-   <tr>
-   <td><strong>x</strong> (param5)</td>
-   <td>int32_t</td>
-   <td>Accelerometer calibration action:
-
-   1: full 6-position calibration (see below)
-
-   2: board-level/trim calibration
-
-   4: simple (single position) accelerometer calibration
-
-   76: force-accept the existing accelerometer calibration as valid, without re-running it
-   </td>
-   </tr>
-   <tr>
-   <td>y (param6)</td>
-   <td>int32_t</td>
-   <td>Vehicle-specific: Copter — 1: CompassMot calibration. Rover — 1: windvane direction calibration, 2: windvane speed calibration. Sub — 1: rejected (MAV_RESULT_UNSUPPORTED), CompassMot is not supported. Plane, AntennaTracker and Blimp: not used.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>z (param7)</td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   </tbody>
-   </table>
+   **param1**,                float,   1: gyro calibration
+   **param2**,                float,   magnetometer calibration — see below
+   **param3**,                float,   "1: barometer (and airspeed, if fitted) calibration"
+   param4,                    float,   "positive value: sets an internal ""RC calibrating"" flag that blocks arming (arming check fails with ""RC calibrating"") while true; zero/negative clears it — but only when param1 and param3 are both 0. ArduPilot does not itself run an RC endpoint calibration routine in response to this field. See note below"
+   **x** (param5),            int32_t, "Accelerometer calibration action: 1: full 6-position calibration (see below) 2: board-level/trim calibration 4: simple (single position) accelerometer calibration 76: force-accept the existing accelerometer calibration as valid, without re-running it"
+   y (param6),                int32_t, "Vehicle-specific: Copter — 1: CompassMot calibration. Rover — 1: windvane direction calibration, 2: windvane speed calibration. Sub — 1: rejected (MAV_RESULT_UNSUPPORTED), CompassMot is not supported. Plane, AntennaTracker and Blimp: not used."
+   :unsupported:`z (param7)`, float,   not used
 
 .. note::
 

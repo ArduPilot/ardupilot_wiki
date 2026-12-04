@@ -14,126 +14,86 @@ Sensors
 
 ArduPilot exposes "sensor" type data over DDS, that usually corresponds to a physical component, or some filtered version of it.
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Topic Name</th>
-   <th>Topic Type</th>
-   <th>Description</th>
-   <th>Default Frequency</th>
-   </tr>
-   <tr>
-   <td>ap/navsat/navsat0</td>
-   <td>sensor_msgs/msg/NavSatFix</td> 
-   <td>This is the reported GPS sensor position from the GPS subsystem.
-   TODO It will include a frame ID as instance number</td>
-   <td>GPS-driven</td>
-   </tr>
-   <tr>
-   <td>ap/battery</td>
-   <td>sensor_msgs/msg/BatteryState</td> 
-   <td>This sends the battery state for each enabled battery.
-   The battery instance is available in the frame ID.
-   Each enabled battery will be have data published.</td>
-   <td>1 Hz</td>
-   </tr>
-   <tr>
-   <td>ap/imu/experimental/data</td>
-   <td>sensor_msgs/msg/IMU</td>
-   <td>This is the high rate IMU data from the IMU that is currently used in the EKF.</td>
-   <td>200 Hz</td>
-   </tr>
-   <tr>
-   <td>ap/airspeed</td>
-   <td>geometry_msgs/msg/Vector3Stamped</td>
-   <td>This is the 3D airspeed estimate of the vehicle in body frame.</td>
-   <td>30 Hz</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Topic Name
+     - Topic Type
+     - Description
+     - Default Frequency
+   * - ap/navsat/navsat0
+     - sensor_msgs/msg/NavSatFix
+     - This is the reported GPS sensor position from the GPS subsystem. TODO It will include a frame ID as instance number
+     - GPS-driven
+   * - ap/battery
+     - sensor_msgs/msg/BatteryState
+     - This sends the battery state for each enabled battery. The battery instance is available in the frame ID. Each enabled battery will be have data published.
+     - 1 Hz
+   * - ap/imu/experimental/data
+     - sensor_msgs/msg/IMU
+     - This is the high rate IMU data from the IMU that is currently used in the EKF.
+     - 200 Hz
+   * - ap/airspeed
+     - geometry_msgs/msg/Vector3Stamped
+     - This is the 3D airspeed estimate of the vehicle in body frame.
+     - 30 Hz
 
 Pose, Rates, and Coordinates
 ============================
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Topic Name</th>
-   <th>Topic Type</th>
-   <th>Description</th>
-   <th>Frequency</th>
-   </tr>
-   <tr>
-   <td>ap/gps_global_origin/filtered</td>
-   <td>geographic_msgs/msg/GeoPointStamped</td> 
-   <td>This is the filtered AHRS's inertial navigation origin. This is NOT the same ask the HOME location.</td>
-   <td>1 Hz</td>
-   </tr>
-   <tr>
-   <td>ap/twist/filtered</td>
-   <td>geometry_msgs/msg/TwistStamped</td> 
-   <td>This is the filtered AHRS's velocity in the local ENU frame relative to home.</td>
-   <td>30 Hz</td>
-   </tr>
-   <tr>
-   <td>ap/pose/filtered</td>
-   <td>geometry_msgs/msg/PoseStamped</td> 
-   <td>This is the filtered AHRS's pose in the local ENU frame relative to home.</td>
-   <td>30 Hz</td>
-   </tr>
-   <tr>
-   <td>ap/geopose/filtered</td>
-   <td>geographic_msgs/msg/GeoPoseStamped</td> 
-   <td>This is the filtered AHRS's pose (position+orientation) in global coordinates</td>
-   <td>30 Hz</td>
-   </tr>
-   <tr>
-   <td>ap/tf_static</td>
-   <td>tf2_msgs/msg/TFMessage</td> 
-   <td>AP broadcasts its known static transforms on this topic.
-   The transforms include the GPS sensor offsets relative to the vehicle origin.</td>
-   <td>N/A</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Topic Name
+     - Topic Type
+     - Description
+     - Frequency
+   * - ap/gps_global_origin/filtered
+     - geographic_msgs/msg/GeoPointStamped
+     - This is the filtered AHRS's inertial navigation origin. This is NOT the same ask the HOME location.
+     - 1 Hz
+   * - ap/twist/filtered
+     - geometry_msgs/msg/TwistStamped
+     - This is the filtered AHRS's velocity in the local ENU frame relative to home.
+     - 30 Hz
+   * - ap/pose/filtered
+     - geometry_msgs/msg/PoseStamped
+     - This is the filtered AHRS's pose in the local ENU frame relative to home.
+     - 30 Hz
+   * - ap/geopose/filtered
+     - geographic_msgs/msg/GeoPoseStamped
+     - This is the filtered AHRS's pose (position+orientation) in global coordinates
+     - 30 Hz
+   * - ap/tf_static
+     - tf2_msgs/msg/TFMessage
+     - AP broadcasts its known static transforms on this topic. The transforms include the GPS sensor offsets relative to the vehicle origin.
+     - N/A
 
 Time
 ====
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Topic Name</th>
-   <th>Topic Type</th>
-   <th>Description</th>
-   <th>Frequency</th>
-   </tr>
-   <tr>
-   <td>ap/time</td>
-   <td>builtin_interface/msg/Time</td> 
-   <td>This sends time from AP's real time clock, or the simulation time if SITL is receiving <code>/clock</code>.</td>
-   <td>100 Hz</td>
-   </tr>
-   <tr>
-   <td>ap/clock</td>
-   <td>rosgraph_msgs/msg/Clock</td> 
-   <td>This sends time from AP's real time clock in a format suitable for aligning ROS time of a companion computer, or the simulation time if SITL is receiving <code>/clock</code>.</td>
-   <td>100 Hz</td>
-   </tr>
-   <tr>
-   <td>/clock (subscribed, SITL only)</td>
-   <td>rosgraph_msgs/msg/Clock</td>
-   <td>Simulation clock from the ROS 2 simulation environment. Only subscribed when SITL is started with <code>--use_sim_time true</code>. If received, it is used to timestamp all outgoing DDS topics.</td>
-   <td>-</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Topic Name
+     - Topic Type
+     - Description
+     - Frequency
+   * - ap/time
+     - builtin_interface/msg/Time
+     - This sends time from AP's real time clock, or the simulation time if SITL is receiving ``/clock``.
+     - 100 Hz
+   * - ap/clock
+     - rosgraph_msgs/msg/Clock
+     - This sends time from AP's real time clock in a format suitable for aligning ROS time of a companion computer, or the simulation time if SITL is receiving ``/clock``.
+     - 100 Hz
+   * - /clock (subscribed, SITL only)
+     - rosgraph_msgs/msg/Clock
+     - Simulation clock from the ROS 2 simulation environment. Only subscribed when SITL is started with ``--use_sim_time true``. If received, it is used to timestamp all outgoing DDS topics.
+     - \-
 
 Simulation clock synchronisation
 --------------------------------
@@ -153,37 +113,22 @@ The control interfaces are how a companion computer can command the autopilot to
 either it's control surfaces, motors, or tell the autopilot to control to a setpoint position, velocity, acceleration.
 Control includes the high level navigation objectives.
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-    <th>Topic Name</th>
-    <th>Topic Type</th>
-    <th>Description</th>
-   </tr>
-   <tr>
-   <td>ap/joy</td>
-   <td>sensor_msgs/msg/Joy</td> 
-   <td>Receive joystick commands that override the RC input.</td>
-   </tr>
-   <tr>
-   <td>ap/cmd_vel</td>
-   <td>geometry_msgs/msg/TwistStamped</td> 
-   <td>Receive REP-147 velocity commands.
-    Some vehicles support body frame while others support earth frame. 
-   </td>
-   </tr>
-   <tr>
-   <td>ap/cmd_gps_pose</td>
-   <td>ardupilot_msgs/msg/GlobalPosition</td> 
-   <td>Receive REP-147 "High level goal".
-    This message is called "GlobalPosition" in REP-147.
-    Consult the source code to determine which fields are supported on which vehicles.
-    </td>
-   </tr>
-   </tbody>
-   </table>
+   * - Topic Name
+     - Topic Type
+     - Description
+   * - ap/joy
+     - sensor_msgs/msg/Joy
+     - Receive joystick commands that override the RC input.
+   * - ap/cmd_vel
+     - geometry_msgs/msg/TwistStamped
+     - Receive REP-147 velocity commands. Some vehicles support body frame while others support earth frame.
+   * - ap/cmd_gps_pose
+     - ardupilot_msgs/msg/GlobalPosition
+     - Receive REP-147 "High level goal". This message is called "GlobalPosition" in REP-147. Consult the source code to determine which fields are supported on which vehicles.
 
 For more information on the high level goal interface,
 see the :ref:`Waypoint Goal Interface<ros2-waypoint-goal-interface>` 
@@ -193,47 +138,31 @@ Commands
 
 ArduPilot exposes service servers for the following purposes:
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Service Name</th>
-   <th>Service Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td>/ap/arm_motors</td>
-   <td>ardupilot_msgs/srv/ArmMotors</td> 
-   <td>Arm or disarm the vehicle</td>
-   </tr>
-   <tr>
-   <td>/ap/experimental/takeoff</td>
-   <td>ardupilot_msgs/srv/Takeoff</td> 
-   <td>Command a copter to take off</td>
-   </tr>
-   <tr>
-   <td>/ap/get_parameters</td>
-   <td>rcl_interfaces/srv/GetParameters</td>
-   <td>Get a parameter; works with "ros2 param get ..."</td>
-   </tr>
-   <tr>
-   <td>/ap/mode_switch</td>
-   <td>ardupilot_msgs/srv/ModeSwitch</td>
-   <td>Change the drive/flight mode</td>
-   </tr>
-   <tr>
-   <td>/ap/prearm_check</td>
-   <td>std_srvs/srv/Trigger</td>
-   <td>Check if the vehicle can be armed</td>
-   </tr>
-   <tr>
-   <td>/ap/set_parameters</td>
-   <td>rcl_interfaces/srv/SetParameters</td>
-   <td>Set a parameter; works with "ros2 param set ..."</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Service Name
+     - Service Type
+     - Description
+   * - /ap/arm_motors
+     - ardupilot_msgs/srv/ArmMotors
+     - Arm or disarm the vehicle
+   * - /ap/experimental/takeoff
+     - ardupilot_msgs/srv/Takeoff
+     - Command a copter to take off
+   * - /ap/get_parameters
+     - rcl_interfaces/srv/GetParameters
+     - Get a parameter; works with "ros2 param get ..."
+   * - /ap/mode_switch
+     - ardupilot_msgs/srv/ModeSwitch
+     - Change the drive/flight mode
+   * - /ap/prearm_check
+     - std_srvs/srv/Trigger
+     - Check if the vehicle can be armed
+   * - /ap/set_parameters
+     - rcl_interfaces/srv/SetParameters
+     - Set a parameter; works with "ros2 param set ..."
 
 After building ``ardupilot_msgs`` and sourcing your workspace, you can inspect the message definitions likes so:
 
@@ -267,22 +196,16 @@ ArduPilot has a single ROS interface to receive it.
 This data typically comes from a `TF2 Transform Tree <https://docs.ros.org/en/humble/Tutorials/Intermediate/Tf2/Tf2-Main.html>`_.
 For more information on the coordinate systems used, review `ROS REP-105 <https://www.ros.org/reps/rep-0105.html>`_.
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Topic Name</th>
-   <th>Topic Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td>ap/tf</td>
-   <td>tf2_msgs/msg/TFMessage</td> 
-   <td>Receive the odometry dynamic transform on the normal tf2 dynamic transform topic.</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Topic Name
+     - Topic Type
+     - Description
+   * - ap/tf
+     - tf2_msgs/msg/TFMessage
+     - Receive the odometry dynamic transform on the normal tf2 dynamic transform topic.
 
 .. warning:: 
    Only the dynamic transformations on ``/ap/tf`` that have parent_frame ``odom`` and child_frame ``base_link`` are fed into ``AP_VisualOdom``. 

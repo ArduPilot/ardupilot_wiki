@@ -4,6 +4,10 @@
 Control a Winch
 ===============
 
+.. role:: unsupported
+.. role:: unsupported-strong(strong)
+   :class: unsupported
+
 This page explains how MAVLink can be used by a ground station or companion computer to control a winch.  The :ref:`user wiki pages for the winch is here <copter:common-daiwa-winch>`.
 
 Control the winch with MAV_CMD_DO_WINCH
@@ -11,72 +15,21 @@ Control the winch with MAV_CMD_DO_WINCH
 
 The servo's position can be set by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the command, param1 and param2 fields set as specified for the `MAV_CMD_DO_WINCH <https://mavlink.io/en/messages/common.html#MAV_CMD_DO_WINCH>`__ command.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_DO_WINCH=42600</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Winch instance number</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Action (0:Relax, 1:Length Control, 2:Rate Control)</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>Length of line to release (negative to wind in)</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>Release rate (negative to wind in)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_DO_WINCH=42600
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    Winch instance number
+   **param2**,                         float,    "Action (0:Relax, 1:Length Control, 2:Rate Control)"
+   **param3**,                         float,    Length of line to release (negative to wind in)
+   **param4**,                         float,    Release rate (negative to wind in)
+   :unsupported-strong:`param5`,       float,    not used
+   :unsupported-strong:`param6`,       float,    not used
+   :unsupported-strong:`param7`,       float,    not used
 
 **Example**
 

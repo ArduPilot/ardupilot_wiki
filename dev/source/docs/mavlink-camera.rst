@@ -4,6 +4,10 @@
 Control a Camera
 ================
 
+.. role:: unsupported
+.. role:: unsupported-strong(strong)
+   :class: unsupported
+
 This page explains how MAVLink can be used to control a camera.  These commands are supported in all versions of ArduPilot:
 
 - MAV_CMD_DO_DIGICAM_CONTROL to take a picture
@@ -56,72 +60,21 @@ MAV_CMD_DO_DIGICAM_CONTROL to take a picture
 
 A picture can be taken by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the command and param5 fields set as specified for the `MAV_CMD_DO_DIGICAM_CONTROL <https://mavlink.io/en/messages/common.html#MAV_CMD_DO_DIGICAM_CONTROL>`__ command.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_DO_DIGICAM_CONTROL=203</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Session Control (unused)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Zoom Absolute (unused)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>Zoom Relative (unused)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>Focus (unused)</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>Shoot Command=1</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>Command Identify (unused)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>Shot ID (unused)</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_DO_DIGICAM_CONTROL=203
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   :unsupported-strong:`param1`,       float,    Session Control (unused)
+   :unsupported-strong:`param2`,       float,    Zoom Absolute (unused)
+   :unsupported-strong:`param3`,       float,    Zoom Relative (unused)
+   :unsupported-strong:`param4`,       float,    Focus (unused)
+   **param5**,                         float,    Shoot Command=1
+   :unsupported-strong:`param6`,       float,    Command Identify (unused)
+   :unsupported-strong:`param7`,       float,    Shot ID (unused)
 
 **Example**
 
@@ -140,72 +93,21 @@ MAV_CMD_DO_SET_CAM_TRIGG_DIST to take a picture at regular distance intervals
 
 A picture can be taken at regular distance intervals by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the command and param fields set as specified for the `MAV_CMD_DO_SET_CAM_TRIGG_DIST <https://mavlink.io/en/messages/common.html#MAV_CMD_DO_SET_CAM_TRIGG_DIST>`__ command.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_DO_SET_CAM_TRIGG_DIST=206</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Distance in meters or 0 to stop triggering</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Shutter (unused)</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>Trigger camera once immediately. (0 = no trigger now, 1 = trigger now)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_DO_SET_CAM_TRIGG_DIST=206
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    Distance in meters or 0 to stop triggering
+   :unsupported-strong:`param2`,       float,    Shutter (unused)
+   **param3**,                         float,    "Trigger camera once immediately. (0 = no trigger now, 1 = trigger now)"
+   :unsupported-strong:`param4`,       float,    unused
+   :unsupported-strong:`param5`,       float,    unused
+   :unsupported-strong:`param6`,       float,    unused
+   :unsupported-strong:`param7`,       float,    unused
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) to test this command.  Before running these commands enter:
 
@@ -226,72 +128,21 @@ MAV_CMD_IMAGE_START_CAPTURE to take a picture
 
 One or more picture can be taken by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the command, param1, param2 and param3 fields set as specified for the `MAV_CMD_IMAGE_START_CAPTURE <https://mavlink.io/en/messages/common.html#MAV_CMD_IMAGE_START_CAPTURE>`__ command.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_IMAGE_START_CAPTURE=2000</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Camera Id (all=0, 1=1st, 2=2nd)</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Interval in seconds between pics (supported from AP4.5.0)</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>Total Images (0=capture forever)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>Sequence Number (unsupported)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>Sequence Number (unsupported)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_IMAGE_START_CAPTURE=2000
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    "Camera Id (all=0, 1=1st, 2=2nd)"
+   **param2**,                         float,    Interval in seconds between pics (supported from AP4.5.0)
+   **param3**,                         float,    Total Images (0=capture forever)
+   :unsupported-strong:`param4`,       float,    Sequence Number (unsupported)
+   :unsupported-strong:`param5`,       float,    Sequence Number (unsupported)
+   :unsupported-strong:`param6`,       float,    unused
+   :unsupported-strong:`param7`,       float,    unused
 
 **Example**
 
@@ -320,72 +171,21 @@ MAV_CMD_IMAGE_STOP_CAPTURE to stop taking pictures
 
 Stop taking time interval pictures by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the command and param1 fields set as specified for the `MAV_CMD_IMAGE_STOP_CAPTURE <https://mavlink.io/en/messages/common.html#MAV_CMD_IMAGE_STOP_CAPTURE>`__ command.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_IMAGE_STOP_CAPTURE=2001</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>CameraId (all=0, 1=1st, 2=2nd)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>Sequence Number (unsupported)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>Sequence Number (unsupported)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_IMAGE_STOP_CAPTURE=2001
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    "CameraId (all=0, 1=1st, 2=2nd)"
+   :unsupported-strong:`param2`,       float,    unused
+   :unsupported-strong:`param3`,       float,    unused
+   :unsupported-strong:`param4`,       float,    Sequence Number (unsupported)
+   :unsupported-strong:`param5`,       float,    Sequence Number (unsupported)
+   :unsupported-strong:`param6`,       float,    unused
+   :unsupported-strong:`param7`,       float,    unused
 
 **Example**
 
@@ -410,72 +210,21 @@ The camera zoom can be controlled by sending a `COMMAND_LONG <https://mavlink.io
 
 Zoom Type=1 (continuous, aka rate control) is support in 4.4.0 (and higher).  Zoom Type=2 (range, aka absolute) is supported in AP 4.5.0 (and higher)
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_SET_CAMERA_ZOOM=531</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Zoom Type=1 (continuous=1, range=2)</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Zoom Value (zoom in=1, zoom out=-1, stop=0 OR 0~100%)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_SET_CAMERA_ZOOM=531
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    "Zoom Type=1 (continuous=1, range=2)"
+   **param2**,                         float,    "Zoom Value (zoom in=1, zoom out=-1, stop=0 OR 0~100%)"
+   :unsupported-strong:`param3`,       float,    unused
+   :unsupported-strong:`param4`,       float,    unused
+   :unsupported-strong:`param5`,       float,    unused
+   :unsupported-strong:`param6`,       float,    unused
+   :unsupported-strong:`param7`,       float,    unused
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) to test this command.  Before running these commands enter:
 
@@ -500,72 +249,21 @@ MAV_CMD_SET_CAMERA_FOCUS to manually or automatically focus the camera
 
 The camera zoom can be controlled by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the command and param fields set as specified for the `MAV_CMD_SET_CAMERA_FOCUS <https://mavlink.io/en/messages/common.html#MAV_CMD_SET_CAMERA_FOCUS>`__ command.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_SET_CAMERA_FOCUS=532</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Focus Type=1 OR 4 (step=0, continuous=1, range=2, meters=3, auto=4, auto single=5, auto continuous=6)</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Focus Value (focus in=-1, focus out=1, hold=0)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_SET_CAMERA_FOCUS=532
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    "Focus Type=1 OR 4 (step=0, continuous=1, range=2, meters=3, auto=4, auto single=5, auto continuous=6)"
+   **param2**,                         float,    "Focus Value (focus in=-1, focus out=1, hold=0)"
+   :unsupported-strong:`param3`,       float,    unused
+   :unsupported-strong:`param4`,       float,    unused
+   :unsupported-strong:`param5`,       float,    unused
+   :unsupported-strong:`param6`,       float,    unused
+   :unsupported-strong:`param7`,       float,    unused
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) to test this command.  Before running these commands enter:
 
@@ -588,72 +286,21 @@ MAV_CMD_SET_CAMERA_SOURCE to set which lens (aka image sensor) is used
 
 The camera zoom can be controlled by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the command and param fields set as specified for the `MAV_CMD_SET_CAMERA_SOURCE <https://mavlink.io/en/messages/common.html#MAV_CMD_SET_CAMERA_SOURCE>`__ command.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_SET_CAMERA_SOURCE=534</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Camera Id (all=0, 1=1st, 2=2nd)</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Primary Source (0=default, 1=RGB, 2=IR, 3=NDVI, 4=WideAngleRGB)</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>Secondary Source (0=default, 1=RGB, 2=IR, 3=NDVI, 4=WideAngleRGB)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_SET_CAMERA_SOURCE=534
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    "Camera Id (all=0, 1=1st, 2=2nd)"
+   **param2**,                         float,    "Primary Source (0=default, 1=RGB, 2=IR, 3=NDVI, 4=WideAngleRGB)"
+   **param3**,                         float,    "Secondary Source (0=default, 1=RGB, 2=IR, 3=NDVI, 4=WideAngleRGB)"
+   :unsupported-strong:`param4`,       float,    unused
+   :unsupported-strong:`param5`,       float,    unused
+   :unsupported-strong:`param6`,       float,    unused
+   :unsupported-strong:`param7`,       float,    unused
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) to test this command.  Before running these commands enter:
 
@@ -680,72 +327,21 @@ MAV_CMD_VIDEO_START_CAPTURE, MAV_CMD_VIDEO_STOP_CAPTURE to start or stop recordi
 
 To start or stop recording video send a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the command and param fields set as specified for the `MAV_CMD_VIDEO_START_CAPTURE <https://mavlink.io/en/messages/common.html#MAV_CMD_VIDEO_START_CAPTURE>`__ or `MAV_CMD_VIDEO_STOP_CAPTURE <https://mavlink.io/en/messages/common.html#MAV_CMD_VIDEO_STOP_CAPTURE>`__ commands.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_VIDEO_START_CAPTURE=2500, MAV_CMD_VIDEO_STOP_CAPTURE=2501</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Stream ID (All=0, 1st camera=1, 2nd camera=2)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Status Frequency (unused)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, "MAV_CMD_VIDEO_START_CAPTURE=2500, MAV_CMD_VIDEO_STOP_CAPTURE=2501"
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    "Stream ID (All=0, 1st camera=1, 2nd camera=2)"
+   :unsupported-strong:`param2`,       float,    Status Frequency (unused)
+   :unsupported-strong:`param3`,       float,    unused
+   :unsupported-strong:`param4`,       float,    unused
+   :unsupported-strong:`param5`,       float,    unused
+   :unsupported-strong:`param6`,       float,    unused
+   :unsupported-strong:`param7`,       float,    unused
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) to test this command.  Before running these commands enter:
 
@@ -768,72 +364,21 @@ MAV_CMD_CAMERA_TRACK_POINT to start tracking a point on the live video stream
 
 To start tracking a point on the live video stream send a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the command and param fields set as specified for the `MAV_CMD_CAMERA_TRACK_POINT <https://mavlink.io/en/messages/common.html#MAV_CMD_CAMERA_TRACK_POINT>`__ commands.  The `MAV_CMD_CAMERA_STOP_TRACKING <https://mavlink.io/en/messages/common.html#MAV_CMD_CAMERA_STOP_TRACKING>`__ can be used to stop tracking.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_CAMERA_TRACK_POINT=2004</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Point X (0 to 1, 0 is left, 1 is right)</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Point Y (0 to 1, 0 is top, 1 is bottom)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>Radius (unused)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_CAMERA_TRACK_POINT=2004
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    "Point X (0 to 1, 0 is left, 1 is right)"
+   **param2**,                         float,    "Point Y (0 to 1, 0 is top, 1 is bottom)"
+   :unsupported-strong:`param3`,       float,    Radius (unused)
+   :unsupported-strong:`param4`,       float,    unused
+   :unsupported-strong:`param5`,       float,    unused
+   :unsupported-strong:`param6`,       float,    unused
+   :unsupported-strong:`param7`,       float,    unused
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) to test this command.  Before running these commands enter:
 
@@ -856,72 +401,21 @@ MAV_CMD_CAMERA_TRACK_RECTANGLE to start tracking a rectangle on the live video s
 
 To start tracking a rectangle on the live video stream send a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the command and param fields set as specified for the `MAV_CMD_CAMERA_TRACK_RECTANGLE <https://mavlink.io/en/messages/common.html#MAV_CMD_CAMERA_TRACK_RECTANGLE>`__ commands.  The `MAV_CMD_CAMERA_STOP_TRACKING <https://mavlink.io/en/messages/common.html#MAV_CMD_CAMERA_STOP_TRACKING>`__ can be used to stop tracking.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_CAMERA_TRACK_RECTANGLE=2005</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Top Left X (0 to 1, 0 is left, 1 is right)</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Top Left Y (0 to 1, 0 is top, 1 is bottom)</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>Bottom Right X (0 to 1, 0 is left, 1 is right)</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>Bottom Right Y (0 to 1, 0 is top, 1 is bottom)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_CAMERA_TRACK_RECTANGLE=2005
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    "Top Left X (0 to 1, 0 is left, 1 is right)"
+   **param2**,                         float,    "Top Left Y (0 to 1, 0 is top, 1 is bottom)"
+   **param3**,                         float,    "Bottom Right X (0 to 1, 0 is left, 1 is right)"
+   **param4**,                         float,    "Bottom Right Y (0 to 1, 0 is top, 1 is bottom)"
+   :unsupported-strong:`param5`,       float,    unused
+   :unsupported-strong:`param6`,       float,    unused
+   :unsupported-strong:`param7`,       float,    unused
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) to test this command.  Before running these commands enter:
 

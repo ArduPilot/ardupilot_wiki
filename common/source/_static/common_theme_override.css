@@ -72,3 +72,9 @@ table.partners-table td {
     color: red;
     font-weight: bold;
 }
+
+/* Mission command parameter tables: grey out rows for parameters ArduPilot does not support.
+   The row is marked by the :unsupported: or :unsupported-strong: role on its first cell. */
+tr:has(.unsupported) {
+    color: #c0c0c0;
+}
