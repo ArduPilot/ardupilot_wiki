@@ -124,8 +124,17 @@ In other modes, it will execute the :ref:`FENCE_ACTION<FENCE_ACTION>` below if t
 +------------+--------------------+-------------------+
 +     5      | SmartRTL or  LAND  | not applicable    +
 +------------+--------------------+-------------------+
++     9      | Auto RTL/RTL/LAND  | not applicable    +
++------------+--------------------+-------------------+
 
 .. note:: RTL/HOLD,etc. means it will attempt RTL first, but if it can't switch to that mode (ie for RTL, GPS lock is lost), it will attempt to switch to the next,in this case HOLD.
+
+[/site]
+[site wiki="copter"]
+Action 9 (4.8 and later) switches to Auto RTL, which rejoins the mission at a :ref:`DO_RETURN_PATH_START <common-do-return-path-start>` return path if the mission has one, or otherwise jumps to its :ref:`DO_LAND_START <common-do-land-start>` landing sequence. If the mission has neither, RTL is used, and then LAND if RTL is not possible.
+
+[/site]
+[site wiki="copter,rover"]
 
 If :ref:`common-object-avoidance-landing-page` is setup, RTL actions will attempt to avoid any fences as it returns.
 
