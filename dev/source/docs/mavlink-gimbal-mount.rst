@@ -4,6 +4,10 @@
 Control a Gimbal / Camera Mount
 ===============================
 
+.. role:: unsupported
+.. role:: unsupported-strong(strong)
+   :class: unsupported
+
 This page explains how MAVLink can be used to control a gimbal (aka camera mount).  In particular this page describes how to
 
 - use MAV_CMD_DO_MOUNT_CONTROL to set the gimbal's mode (aka mount mode)
@@ -38,72 +42,21 @@ The supported modes are:
 5. SysId Target: gimbal points towards another vehicle (see MAV_CMD_DO_SET_ROI_SYSID).  It is not necessary to specifically change to this mode, this will happen automatically if MAV_CMD_DO_SET_ROI_SYSID is sent
 6. Home Location: gimbal points towards home
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_DO_MOUNT_CONTROL=205</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Pitch in degrees (or zero)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Roll in degrees (or zero)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>Yaw in degrees (or zero)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>Altitude in meters (or zero)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>Longitude in degrees * 1E7 (or zero)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>Latitude in degrees * 1E7 (or zero)</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>Mode (0=Retract, 1=Neutral, 2=Mavlink Targeting, 3=RC Targeting, 4=GPS Point, 5=SysId Target, 6=Home Location)</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_DO_MOUNT_CONTROL=205
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   :unsupported-strong:`param1`,       float,    Pitch in degrees (or zero)
+   :unsupported-strong:`param2`,       float,    Roll in degrees (or zero)
+   :unsupported-strong:`param3`,       float,    Yaw in degrees (or zero)
+   :unsupported-strong:`param4`,       float,    Altitude in meters (or zero)
+   :unsupported-strong:`param5`,       float,    Longitude in degrees * 1E7 (or zero)
+   :unsupported-strong:`param6`,       float,    Latitude in degrees * 1E7 (or zero)
+   **param7**,                         float,    "Mode (0=Retract, 1=Neutral, 2=Mavlink Targeting, 3=RC Targeting, 4=GPS Point, 5=SysId Target, 6=Home Location)"
 
 **Example**
 
@@ -139,72 +92,21 @@ The gimbal's yaw behaviour as the vehicle rotates can also be controlled.  The t
 - body-frame/follow means the gimbal's yaw will rotate with the vehicle
 - earth-frame / lock means the gimbal's yaw will remain fixed and will not rotate with the vehicle
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_DO_GIMBAL_MANAGER_PITCHYAW=1000</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Pitch angle in deg (positive is up) or NaN if unused</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Yaw angle in deg (positive is clockwise) or NaN if unused</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>Pitch rate in deg/s (positive is up) or NaN if unused</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>Yaw rate in deg/s (positive is clockwise) or NaN if unused</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>Flags (0=Yaw is body-frame/follow, 16=Yaw is earth-frame/lock)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>Gimbal device ID (0 is primary gimbal, 1 is 1st gimbal, 2 is 2nd gimbal)</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_DO_GIMBAL_MANAGER_PITCHYAW=1000
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    Pitch angle in deg (positive is up) or NaN if unused
+   **param2**,                         float,    Yaw angle in deg (positive is clockwise) or NaN if unused
+   **param3**,                         float,    Pitch rate in deg/s (positive is up) or NaN if unused
+   **param4**,                         float,    Yaw rate in deg/s (positive is clockwise) or NaN if unused
+   **param5**,                         float,    "Flags (0=Yaw is body-frame/follow, 16=Yaw is earth-frame/lock)"
+   :unsupported-strong:`param6`,       float,    not used
+   **param7**,                         float,    "Gimbal device ID (0 is primary gimbal, 1 is 1st gimbal, 2 is 2nd gimbal)"
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) to test this command.  Before running these commands enter:
 
@@ -233,57 +135,18 @@ message to the flight controller.  Attitude targets use a quaternion while
 angular-rate targets use radians per second.  Specify either an attitude or
 angular rates, not both.
 
-.. raw:: html
+.. csv-table::
+   :header: "Message Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Message Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>flags</strong></td>
-   <td>uint32_t</td>
-   <td>0 for body-frame/follow yaw or 16 for earth-frame/lock yaw</td>
-   </tr>
-   <tr>
-   <td><strong>gimbal_device_id</strong></td>
-   <td>uint8_t</td>
-   <td>Gimbal device ID (0 is primary gimbal, 1 is 1st gimbal, 2 is 2nd gimbal)</td>
-   </tr>
-   <tr>
-   <td><strong>q</strong></td>
-   <td>float[4]</td>
-   <td>Attitude quaternion in w, x, y, z order, or all NaN for rate control</td>
-   </tr>
-   <tr>
-   <td><strong>angular_velocity_x</strong></td>
-   <td>float</td>
-   <td>Roll rate in rad/s (positive is right), or NaN for attitude control</td>
-   </tr>
-   <tr>
-   <td><strong>angular_velocity_y</strong></td>
-   <td>float</td>
-   <td>Pitch rate in rad/s (positive is up), or NaN for attitude control</td>
-   </tr>
-   <tr>
-   <td><strong>angular_velocity_z</strong></td>
-   <td>float</td>
-   <td>Yaw rate in rad/s (positive is right), or NaN for attitude control</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,      uint8_t,  System ID of flight controller or just 0
+   **target_component**,   uint8_t,  Component ID of flight controller or just 0
+   **flags**,              uint32_t, 0 for body-frame/follow yaw or 16 for earth-frame/lock yaw
+   **gimbal_device_id**,   uint8_t,  "Gimbal device ID (0 is primary gimbal, 1 is 1st gimbal, 2 is 2nd gimbal)"
+   **q**,                  float[4], "Attitude quaternion in w, x, y, z order, or all NaN for rate control"
+   **angular_velocity_x**, float,    "Roll rate in rad/s (positive is right), or NaN for attitude control"
+   **angular_velocity_y**, float,    "Pitch rate in rad/s (positive is up), or NaN for attitude control"
+   **angular_velocity_z**, float,    "Yaw rate in rad/s (positive is right), or NaN for attitude control"
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) after
 entering ``module load message``:
@@ -304,95 +167,59 @@ MAV_CMD_DO_SET_ROI_LOCATION to point at a Location
 The gimbal can be pointed at a Location (Lat, Lon, Alt) by sending a `COMMAND_INT <https://mavlink.io/en/messages/common.html#COMMAND_INT>`__ with the
 command and param1 through param6 fields set as specified for the `MAV_CMD_DO_SET_ROI_LOCATION <https://mavlink.io/en/messages/common.html#MAV_CMD_DO_SET_ROI_LOCATION>`__ command.
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>frame</strong></td>
-   <td>uint8_t</td>
-   <td>
+   * - Command Field
+     - Type
+     - Description
+   * - **target_system**
+     - uint8_t
+     - System ID of flight controller or just 0
+   * - **target_component**
+     - uint8_t
+     - Component ID of flight controller or just 0
+   * - **frame**
+     - uint8_t
+     - Valid options are:
 
-Valid options are:
-
-- MAV_FRAME_GLOBAL (0): alt is meters above sea level
-- MAV_FRAME_GLOBAL_INT (5): alt is meters above sea level
-- MAV_FRAME_GLOBAL_RELATIVE_ALT (3): alt is meters above home
-- MAV_FRAME_GLOBAL_RELATIVE_ALT_INT (6): alt is meters above home
-- MAV_FRAME_GLOBAL_TERRAIN_ALT (10): alt is meters above terrain
-- MAV_FRAME_GLOBAL_TERRAIN_ALT_INT (11): alt is meters above terrain
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_DO_SET_ROI_LOCATION=195</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>current</strong></td>
-   <td>uint8_t</td>
-   <td>0 (not used)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>autocontinue</strong></td>
-   <td>uint8_t</td>
-   <td>0 (not used)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Gimbal device id (unused)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>int32_t</td>
-   <td>Latitude in degrees * 10^7</td>
-   </tr>
-   <tr>
-   <td><strong>param6</strong></td>
-   <td>int32_t</td>
-   <td>Longitude in degrees * 10^7</td>
-   </tr>
-   <tr>
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>Altitude in meters</td>
-   </tr>
-   </tbody>
-   </table>
+       - MAV_FRAME_GLOBAL (0): alt is meters above sea level
+       - MAV_FRAME_GLOBAL_INT (5): alt is meters above sea level
+       - MAV_FRAME_GLOBAL_RELATIVE_ALT (3): alt is meters above home
+       - MAV_FRAME_GLOBAL_RELATIVE_ALT_INT (6): alt is meters above home
+       - MAV_FRAME_GLOBAL_TERRAIN_ALT (10): alt is meters above terrain
+       - MAV_FRAME_GLOBAL_TERRAIN_ALT_INT (11): alt is meters above terrain
+   * - **command**
+     - uint16_t
+     - MAV_CMD_DO_SET_ROI_LOCATION=195
+   * - :unsupported-strong:`current`
+     - uint8_t
+     - 0 (not used)
+   * - :unsupported-strong:`autocontinue`
+     - uint8_t
+     - 0 (not used)
+   * - :unsupported-strong:`param1`
+     - float
+     - Gimbal device id (unused)
+   * - :unsupported-strong:`param2`
+     - float
+     - not used
+   * - :unsupported-strong:`param3`
+     - float
+     - not used
+   * - :unsupported-strong:`param4`
+     - float
+     - not used
+   * - **param5**
+     - int32_t
+     - Latitude in degrees * 10^7
+   * - **param6**
+     - int32_t
+     - Longitude in degrees * 10^7
+   * - **param7**
+     - float
+     - Altitude in meters
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) to test this command.  Before running these commands enter:
 
@@ -413,82 +240,23 @@ MAV_CMD_DO_SET_ROI_NONE to stop pointing at a Location
 
 The gimbal ROI can be stopped (e.g. the gimbal will switch to its default mode held in the MNT1_DEFLT_MODE param)) by sending a `COMMAND_INT <https://mavlink.io/en/messages/common.html#COMMAND_INT>`__ with the command and param1 specified for the `MAV_CMD_DO_SET_ROI_NONE <https://mavlink.io/en/messages/common.html#MAV_CMD_DO_SET_ROI_NONE>`__ command.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>frame</strong></td>
-   <td>uint8_t</td>
-   <td>0 (not used)</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_DO_SET_ROI_NONE=197</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>current</strong></td>
-   <td>uint8_t</td>
-   <td>0 (not used)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>autocontinue</strong></td>
-   <td>uint8_t</td>
-   <td>0 (not used)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>Gimbal device id (unused)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>int32_t</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>int32_t</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   :unsupported-strong:`frame`,        uint8_t,  0 (not used)
+   **command**,                        uint16_t, MAV_CMD_DO_SET_ROI_NONE=197
+   :unsupported-strong:`current`,      uint8_t,  0 (not used)
+   :unsupported-strong:`autocontinue`, uint8_t,  0 (not used)
+   :unsupported-strong:`param1`,       float,    Gimbal device id (unused)
+   :unsupported-strong:`param2`,       float,    not used
+   :unsupported-strong:`param3`,       float,    not used
+   :unsupported-strong:`param4`,       float,    not used
+   :unsupported-strong:`param5`,       int32_t,  not used
+   :unsupported-strong:`param6`,       int32_t,  not used
+   :unsupported-strong:`param7`,       float,    not used
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) to test this command.  Before running these commands enter:
 
@@ -509,72 +277,21 @@ command and param1 fields set as specified for the `MAV_CMD_DO_SET_ROI_SYSID <ht
 
 This feature relies on the main vehicle receiving the other vehicle's position at regular intervals via the `GLOBAL_POSITION_INT <https://mavlink.io/en/messages/common.html#GLOBAL_POSITION_INT>`__ message.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_DO_SET_ROI_SYSID=198</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>System ID of other vehicle</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Gimbal device id (unused)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_DO_SET_ROI_SYSID=198
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    System ID of other vehicle
+   :unsupported-strong:`param2`,       float,    Gimbal device id (unused)
+   :unsupported-strong:`param3`,       float,    unused
+   :unsupported-strong:`param4`,       float,    unused
+   :unsupported-strong:`param5`,       float,    unused
+   :unsupported-strong:`param6`,       float,    unused
+   :unsupported-strong:`param7`,       float,    unused
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) to test this command.  Before running these commands enter:
 
@@ -594,72 +311,21 @@ The `MAVLink Gimbalv2 protocol <https://mavlink.io/en/services/gimbal_v2.html#st
 A ground station (or other MAVLink enabled device) can take control of the gimbal by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the
 command and param1 fields set as specified for the `MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE <https://mavlink.io/en/messages/common.html#MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE>`__ command.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE=1001</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>System ID for primary control (0:no one, -1:leave unchanged, -2:set self in control, -3:release control)</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>Component ID for primary control</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>System ID for secondary control (unused)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>Component ID for secondary control (unused)</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>unused</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>Gimbal device ID (0 is primary gimbal, 1 is 1st gimbal, 2 is 2nd gimbal)</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID of flight controller or just 0
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE=1001
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    "System ID for primary control (0:no one, -1:leave unchanged, -2:set self in control, -3:release control)"
+   **param2**,                         float,    Component ID for primary control
+   :unsupported-strong:`param3`,       float,    System ID for secondary control (unused)
+   :unsupported-strong:`param4`,       float,    Component ID for secondary control (unused)
+   :unsupported-strong:`param5`,       float,    unused
+   :unsupported-strong:`param6`,       float,    unused
+   :unsupported-strong:`param7`,       float,    "Gimbal device ID (0 is primary gimbal, 1 is 1st gimbal, 2 is 2nd gimbal)"
 
 The example commands below can be copy-pasted into MAVProxy (aka SITL) to test this command.  Before running these commands enter:
 

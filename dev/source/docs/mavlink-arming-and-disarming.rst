@@ -4,6 +4,10 @@
 Arming and Disarming
 ====================
 
+.. role:: unsupported
+.. role:: unsupported-strong(strong)
+   :class: unsupported
+
 This page explains how MAVLink can be used by a ground station or companion computer to arm or disarm a vehicle.  The user wiki page for :ref:`arming and disarming is here <copter:arming_the_motors>`.
 
 MAV_CMD_COMPONENT_ARM_DISARM within COMMAND_LONG
@@ -11,72 +15,21 @@ MAV_CMD_COMPONENT_ARM_DISARM within COMMAND_LONG
 
 Attempt to arm or disarm the vehicle by sending a `COMMAND_LONG <https://mavlink.io/en/messages/common.html#COMMAND_LONG>`__ with the command, param1 and param2 fields set as specified for the `MAV_CMD_COMPONENT_ARM_DISARM <https://mavlink.io/en/messages/common.html#MAV_CMD_COMPONENT_ARM_DISARM>`__ command.
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>command</strong></td>
-   <td>uint16_t</td>
-   <td>MAV_CMD_COMPONENT_ARM_DISARM=400</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>confirmation</strong></td>
-   <td>uint8_t</td>
-   <td>0</td>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>float</td>
-   <td>0:disarm, 1:arm</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td>float</td>
-   <td>0: arm-disarm unless prevented by safety checks, 21196: force arming or disarming</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param3</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param4</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,                  uint8_t,  System ID
+   **target_component**,               uint8_t,  Component ID of flight controller or just 0
+   **command**,                        uint16_t, MAV_CMD_COMPONENT_ARM_DISARM=400
+   :unsupported-strong:`confirmation`, uint8_t,  0
+   **param1**,                         float,    "0:disarm, 1:arm"
+   **param2**,                         float,    "0: arm-disarm unless prevented by safety checks, 21196: force arming or disarming"
+   :unsupported-strong:`param3`,       float,    not used
+   :unsupported-strong:`param4`,       float,    not used
+   :unsupported-strong:`param5`,       float,    not used
+   :unsupported-strong:`param6`,       float,    not used
+   :unsupported-strong:`param7`,       float,    not used
 
 **Example**
 

@@ -4,6 +4,10 @@
 RC Input (aka Pilot Input)
 ==========================
 
+.. role:: unsupported
+.. role:: unsupported-strong(strong)
+   :class: unsupported
+
 Traditionally the pilot's manual input via an RC transmitter is sent to the autopilot via a separate wireless link but it can alternatively be sent via MAVLink.  This page describes the messages that can be used and gives advice on some potential issues
 
 For reference here are some user focused RC related wiki pages:
@@ -29,117 +33,30 @@ If the MAVLink RC input stops, ArduPilot falls back to regular RC input within a
 
 Be careful not to change the flight mode inadvertently.  By default either channel 5 or channel 8 (depending upon the vehicle type) is used to set the flight mode but this can be disabled by setting :ref:`FLTMODE_CH <copter:FLTMODE_CH>` or :ref:`MODE_CH <rover:MODE_CH>` to 0
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>uint8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>chan1_raw</strong></td>
-   <td>uint16_t</td>
-   <td>RC channel 1 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX (e.g 65535) to ignore this field</td>
-   </tr>
-   <tr>
-   <td><strong>chan2_raw</strong></td>
-   <td>uint16_t</td>
-   <td>RC channel 2 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td><strong>chan3_raw</strong></td>
-   <td>uint16_t</td>
-   <td>RC channel 3 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td><strong>chan4_raw</strong></td>
-   <td>uint16_t</td>
-   <td>RC channel 4 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td><strong>chan5_raw</strong></td>
-   <td>uint16_t</td>
-   <td>RC channel 5 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td><strong>chan6_raw</strong></td>
-   <td>uint16_t</td>
-   <td>RC channel 6 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td><strong>chan7_raw</strong></td>
-   <td>uint16_t</td>
-   <td>RC channel 7 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td><strong>chan8_raw</strong></td>
-   <td>uint16_t</td>
-   <td>RC channel 8 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td>chan9_raw</td>
-   <td>uint16_t</td>
-   <td>RC channel 9 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td>chan10_raw</td>
-   <td>uint16_t</td>
-   <td>RC channel 10 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td>chan11_raw</td>
-   <td>uint16_t</td>
-   <td>RC channel 11 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td>chan12_raw</td>
-   <td>uint16_t</td>
-   <td>RC channel 12 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td>chan13_raw</td>
-   <td>uint16_t</td>
-   <td>RC channel 13 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td>chan14_raw</td>
-   <td>uint16_t</td>
-   <td>RC channel 14 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td>chan15_raw</td>
-   <td>uint16_t</td>
-   <td>RC channel 15 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td>chan16_raw</td>
-   <td>uint16_t</td>
-   <td>RC channel 16 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td>chan17_raw</td>
-   <td>uint16_t</td>
-   <td>RC channel 17 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   <tr>
-   <td>chan18_raw</td>
-   <td>uint16_t</td>
-   <td>RC channel 18 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field</td>
-   </tr>
-   </tbody>
-   </table>
+   **target_system**,    uint8_t,  System ID of flight controller or just 0
+   **target_component**, uint8_t,  Component ID of flight controller or just 0
+   **chan1_raw**,        uint16_t, "RC channel 1 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX (e.g 65535) to ignore this field"
+   **chan2_raw**,        uint16_t, "RC channel 2 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   **chan3_raw**,        uint16_t, "RC channel 3 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   **chan4_raw**,        uint16_t, "RC channel 4 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   **chan5_raw**,        uint16_t, "RC channel 5 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   **chan6_raw**,        uint16_t, "RC channel 6 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   **chan7_raw**,        uint16_t, "RC channel 7 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   **chan8_raw**,        uint16_t, "RC channel 8 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   chan9_raw,            uint16_t, "RC channel 9 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   chan10_raw,           uint16_t, "RC channel 10 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   chan11_raw,           uint16_t, "RC channel 11 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   chan12_raw,           uint16_t, "RC channel 12 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   chan13_raw,           uint16_t, "RC channel 13 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   chan14_raw,           uint16_t, "RC channel 14 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   chan15_raw,           uint16_t, "RC channel 15 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   chan16_raw,           uint16_t, "RC channel 16 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   chan17_raw,           uint16_t, "RC channel 17 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
+   chan18_raw,           uint16_t, "RC channel 18 value. Normally 1000 ~ 2000, 0 to release channel back to the RC radio, UINT16_MAX to ignore this field"
 
 **Example**
 
@@ -175,97 +92,26 @@ MANUAL_CONTROL
 
 The `MANUAL_CONTROL <https://mavlink.io/en/messages/common.html#MANUAL_CONTROL>`__ message allows sending roll, pitch, throttle and yaw values as normalised values between -1000 and +1000 and avoids any potential issues with channel mapping or PWM input ranges 
 
-.. raw:: html
+.. csv-table::
+   :header: "Command Field", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>target</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of flight controller (e.g. 1)</td>
-   </tr>
-   <tr>
-   <td><strong>x</strong></td>
-   <td>int16_t</td>
-   <td>X-axis / Pitch, normally -1000 (backwards) ~ +1000 (forwards), INT16_MAX (32767) if this axis is invalid</td>
-   </tr>
-   <tr>
-   <td><strong>y</strong></td>
-   <td>int16_t</td>
-   <td>Y-axis / Roll, normally -1000 (left) ~ +1000 (right), INT16_MAX if this axis is invalid</td>
-   </tr>
-   <tr>
-   <td><strong>z</strong></td>
-   <td>int16_t</td>
-   <td>Z-axis / Thrust, normally 0 (down) ~ +1000 (up), INT16_MAX if this axis is invalid</td>
-   </tr>
-   <tr>
-   <td><strong>r</strong></td>
-   <td>int16_t</td>
-   <td>R-axis / Yaw, normally -1000 (counter-clockwise) ~ +1000 (clockwise), INT16_MAX if this axis is invalid</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>buttons</strong></td>
-   <td>uint16_t</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>buttons2</td>
-   <td>uint16_t</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>enabled_extensions</td>
-   <td>uint8_t</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>s</td>
-   <td>int16_t</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>t</td>
-   <td>int16_t</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>aux1</td>
-   <td>int16_t</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>aux2</td>
-   <td>int16_t</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>aux3</td>
-   <td>int16_t</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>aux4</td>
-   <td>int16_t</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>aux5</td>
-   <td>int16_t</td>
-   <td>not used</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td>aux6</td>
-   <td>int16_t</td>
-   <td>not used</td>
-   </tr>
-   </tbody>
-   </table>
+   **target**,                        uint8_t,  System ID of flight controller (e.g. 1)
+   **x**,                             int16_t,  "X-axis / Pitch, normally -1000 (backwards) ~ +1000 (forwards), INT16_MAX (32767) if this axis is invalid"
+   **y**,                             int16_t,  "Y-axis / Roll, normally -1000 (left) ~ +1000 (right), INT16_MAX if this axis is invalid"
+   **z**,                             int16_t,  "Z-axis / Thrust, normally 0 (down) ~ +1000 (up), INT16_MAX if this axis is invalid"
+   **r**,                             int16_t,  "R-axis / Yaw, normally -1000 (counter-clockwise) ~ +1000 (clockwise), INT16_MAX if this axis is invalid"
+   :unsupported-strong:`buttons`,     uint16_t, not used
+   :unsupported:`buttons2`,           uint16_t, not used
+   :unsupported:`enabled_extensions`, uint8_t,  not used
+   :unsupported:`s`,                  int16_t,  not used
+   :unsupported:`t`,                  int16_t,  not used
+   :unsupported:`aux1`,               int16_t,  not used
+   :unsupported:`aux2`,               int16_t,  not used
+   :unsupported:`aux3`,               int16_t,  not used
+   :unsupported:`aux4`,               int16_t,  not used
+   :unsupported:`aux5`,               int16_t,  not used
+   :unsupported:`aux6`,               int16_t,  not used
 
 **Example**
 

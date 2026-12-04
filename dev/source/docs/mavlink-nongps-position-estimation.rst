@@ -4,6 +4,10 @@
 Non-GPS Position Estimation
 ===========================
 
+.. role:: unsupported
+.. role:: unsupported-strong(strong)
+   :class: unsupported
+
 This page explains how MAVLink can be used to send in external position and velocity estimates to ArduPilot's EKF allowing it to maintain a position estimate and thus control itself without a GPS
 
 This is also called "External Navigation" although to be more precise it involves estimation rather than navigation or control.
@@ -41,107 +45,28 @@ ODOMETRY message
 
 The preferred method is to send an `ODOMETRY <https://mavlink.io/en/messages/common.html#ODOMETRY>`__ with the fields populated as described below:
 
-.. raw:: html
+.. csv-table::
+   :header: "Field Name", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Field Name</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>time_usec</strong></td>
-   <td>uint64_t</td>
-   <td>Timestamp since system boot.  This does not need to be synchronised with the autopilot's time</td>
-   </tr>
-   <tr>
-   <td><strong>frame_id</strong></td>
-   <td>uint8_t</td>
-   <td>MAV_FRAME_BODY_FRD (12) or MAV_FRAME_LOCAL_FRD (20)</td>
-   </tr>
-   <tr>
-   <td><strong>child_frame_id</strong></td>
-   <td>uint8_t</td>
-   <td>MAV_FRAME_BODY_FRD (12) or MAV_FRAME_LOCAL_FRD (20)</td>
-   </tr>
-   <tr>
-   <td><strong>x</strong></td>
-   <td>float</td>
-   <td>X position in meters</td>
-   </tr>
-   <tr>
-   <td><strong>y</strong></td>
-   <td>float</td>
-   <td>Y position in meters</td>
-   </tr>
-   <tr>
-   <td><strong>z</strong></td>
-   <td>float</td>
-   <td>Z position in meters (positive is down)</td>
-   </tr>
-   <tr>
-   <td><strong>q</strong></td>
-   <td>float[4]</td>
-   <td>Quaternion components, w, x, y, z (1 0 0 0 is the null-rotation)</td>
-   </tr>
-   <tr>
-   <td><strong>vx</strong></td>
-   <td>float</td>
-   <td>X axis linear speed in m/s</td>
-   </tr>
-   <tr>
-   <td><strong>vy</strong></td>
-   <td>float</td>
-   <td>Y axis linear speed in m/s</td>
-   </tr>
-   <tr>
-   <td><strong>vz</strong></td>
-   <td>float</td>
-   <td>Z axis linear speed in m/s (positive is down)</td>
-   </tr>
-   <tr>
-   <td><strong>rollspeed</strong></td>
-   <td>float</td>
-   <td>Roll angular speed in rad/s (backwards is positive)</td>
-   </tr>
-   <tr>
-   <td><strong>pitchspeed</strong></td>
-   <td>float</td>
-   <td>Pitch angular speed in rad/s (forward is positive)</td>
-   </tr>
-   <tr>
-   <td><strong>yawspeed</strong></td>
-   <td>float</td>
-   <td>Yaw angular speed in rad/s (clockwise is positive)</td>
-   </tr>
-   <tr>
-   <td><strong>pos_covariance</strong></td>
-   <td>float[21]</td>
-   <td>elements 0, 6 and 11 are x, y and z-axis position error. 15, 18, 20 are roll, pitch and yaw angle error. Ignored if NaN</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>velocity_covariance</strong></td>
-   <td>float[21]</td>
-   <td>not used</td>
-   </tr>
-   <tr>
-   <td><strong>reset_counter</strong></td>
-   <td>uint8_t</td>
-   <td>External estimator reset counter.  This should be incremented when the estimate resets position, velocity, attitude or angular speed</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>estimator_type</strong></td>
-   <td>uint8_t</td>
-   <td>not used</td>
-   </tr>
-   <tr>
-   <td><strong>quality</strong></td>
-   <td>uint8_t</td>
-   <td>quality metric as a percentage. -1 = odometry has failed, 0 = unknown/unset quality, 1 = worst quality, 100 = best quality</td>
-   </tr>
-   </tbody>
-   </table>
+   **time_usec**,                             uint64_t,  Timestamp since system boot. This does not need to be synchronised with the autopilot's time
+   **frame_id**,                              uint8_t,   MAV_FRAME_BODY_FRD (12) or MAV_FRAME_LOCAL_FRD (20)
+   **child_frame_id**,                        uint8_t,   MAV_FRAME_BODY_FRD (12) or MAV_FRAME_LOCAL_FRD (20)
+   **x**,                                     float,     X position in meters
+   **y**,                                     float,     Y position in meters
+   **z**,                                     float,     Z position in meters (positive is down)
+   **q**,                                     float[4],  "Quaternion components, w, x, y, z (1 0 0 0 is the null-rotation)"
+   **vx**,                                    float,     X axis linear speed in m/s
+   **vy**,                                    float,     Y axis linear speed in m/s
+   **vz**,                                    float,     Z axis linear speed in m/s (positive is down)
+   **rollspeed**,                             float,     Roll angular speed in rad/s (backwards is positive)
+   **pitchspeed**,                            float,     Pitch angular speed in rad/s (forward is positive)
+   **yawspeed**,                              float,     Yaw angular speed in rad/s (clockwise is positive)
+   **pos_covariance**,                        float[21], "elements 0, 6 and 11 are x, y and z-axis position error. 15, 18, 20 are roll, pitch and yaw angle error. Ignored if NaN"
+   :unsupported-strong:`velocity_covariance`, float[21], not used
+   **reset_counter**,                         uint8_t,   "External estimator reset counter. This should be incremented when the estimate resets position, velocity, attitude or angular speed"
+   :unsupported-strong:`estimator_type`,      uint8_t,   not used
+   **quality**,                               uint8_t,   "quality metric as a percentage. -1 = odometry has failed, 0 = unknown/unset quality, 1 = worst quality, 100 = best quality"
 
 Six "pos_covariance" array elements are used to calculate the position error and angle error
 
@@ -168,67 +93,20 @@ An offboard optical flow sensor can send its horizontal flow sensor data to the 
 
 Users should set :ref:`FLOW_TYPE<copter:FLOW_TYPE>` = 5 (MAVLink) and then perform the :ref:`Optical Flow Setup procedure <copter:common-optical-flow-sensor-setup>` before use
 
-.. raw:: html
+.. csv-table::
+   :header: "Field Name", "Type", "Description"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Field Name</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>time_usec</strong></td>
-   <td>uint64_t</td>
-   <td>Timestamp since system boot.  This does not need to be synchronised with the autopilot's time</td>
-   </tr>
-   <tr>
-   <td>sensor_id</td>
-   <td>uint8_t</td>
-   <td>not used</td>
-   </tr>
-   <tr>
-   <td><strong>flow_x</strong></td>
-   <td>int16_t</td>
-   <td>Flow rate around X-axis</td>
-   </tr>
-   <tr>
-   <td><strong>flow_x</strong></td>
-   <td>int16_t</td>
-   <td>Flow rate around Y-axis</td>
-   </tr>
-   <tr>
-   <td>flow_comp_m_x</td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr>
-   <td>flow_comp_m_y</td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr>
-   <td><strong>quality</strong></td>
-   <td>uint8_t</td>
-   <td>Optical flow quality 0:bad, 255:best</td>
-   </tr>
-   <tr>
-   <td>ground_distance</td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr>
-   <td>flow_rate_x</td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   <tr>
-   <td>flow_rate_y</td>
-   <td>float</td>
-   <td>not used</td>
-   </tr>
-   </tbody>
-   </table>
+   **time_usec**,   uint64_t, Timestamp since system boot. This does not need to be synchronised with the autopilot's time
+   sensor_id,       uint8_t,  not used
+   **flow_x**,      int16_t,  Flow rate around X-axis
+   **flow_x**,      int16_t,  Flow rate around Y-axis
+   flow_comp_m_x,   float,    not used
+   flow_comp_m_y,   float,    not used
+   **quality**,     uint8_t,  "Optical flow quality 0:bad, 255:best"
+   ground_distance, float,    not used
+   flow_rate_x,     float,    not used
+   flow_rate_y,     float,    not used
 
 Please see this `issue 29131 <https://github.com/ArduPilot/ardupilot/issues/29131>`__ for improvements we should make to the handling of this message
 
