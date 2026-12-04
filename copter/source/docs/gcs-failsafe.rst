@@ -42,7 +42,7 @@ In Mission Planner's  full parameter list or full parameter tree, set the :ref:`
 -  **Enabled SmartRTL or RTL** (Value 3) will switch the copter to SmartRTL mode. If SmartRTL is not available, the copter will switch to RTL Mode instead.  If the GPS position is not usable, the copter will change to Land Mode instead.
 -  **Enabled SmartRTL or Land** (Value 4) will switch the copter to SmartRTL mode. If SmartRTL is not available, the copter will switch to Land Mode instead.
 -  **Enabled Always Land** (Value 5) will switch the copter to Land Mode.
--  **Auto DO_LAND_START or RTL** (Value 6) will execute a DO_LAND_START auto mission sequence or and RTL if no DO_LAND_START sequence exists(see :ref:`common-do-land-start`).
+-  **Auto DO_RETURN_PATH_START/DO_LAND_START or RTL** (Value 6) will switch the copter to Auto RTL mode, which rejoins the mission at a :ref:`DO_RETURN_PATH_START <common-do-return-path-start>` return path if the mission has one, or otherwise jumps to its :ref:`DO_LAND_START <common-do-land-start>` landing sequence. If the mission has neither, RTL is used, and then LAND if RTL is not possible.
 - **BRAKE or LAND** (Value 7): switch to BRAKE mode if included in firmware or to LAND mode, if not included.
 -  Any invalid value (Such as accidentally enter 99 as a parameter value) will will behave the same as **Enabled Always RTL**
 
