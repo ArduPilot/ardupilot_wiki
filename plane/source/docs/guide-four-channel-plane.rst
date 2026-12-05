@@ -30,16 +30,26 @@ Set the SERVOn_FUNCTION to the appropriate values.
 
 You can do this by setting the  parameter directly using Ground Station software such as Mission Planner or QGroundControl using either the full parameter lists or setup tab for outputs. In Mission Planner you can do this on the SETUP -> Mandatory Hardware -> Servo Output page. Each channel has a dropdown which can be used to select the function of the channel.
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Parameter</th><th>Value</th><th>Meaning</th></tr>
-   <tr><td>SERVO1_FUNCTION</td><td>4</td><td>aileron</td></tr>
-   <tr><td>SERVO2_FUNCTION</td><td>19</td><td>elevator</td></tr>
-   <tr><td>SERVO3_FUNCTION</td><td>70</td><td>throttle</td></tr>
-   <tr><td>SERVO4_FUNCTION</td><td>21</td><td>rudder</td></tr>
-   </table>
-   
+   * - Parameter
+     - Value
+     - Meaning
+   * - SERVO1_FUNCTION
+     - 4
+     - aileron
+   * - SERVO2_FUNCTION
+     - 19
+     - elevator
+   * - SERVO3_FUNCTION
+     - 70
+     - throttle
+   * - SERVO4_FUNCTION
+     - 21
+     - rudder
+
 .. tip:: Most 4-channel aircraft utilize a Y-splitter for ailerons. It works well if 
          the servos have equal travel ranges and mirrored movement. If you wish to set
          the trim, max, or min values for each aileron servo independently, then use
@@ -64,17 +74,24 @@ See the table for the correct control surface response to the movements.
 In each instance, the plane should move its control surfaces to level itself
 and coordinate its turns.
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Movement</th><th>Action</th></tr>
-   <tr><td>Roll Plane Right</td><td>Left aileron moves up and right aileron moves down</td></tr>
-   <tr><td>Roll Plane Left</td><td>Left aileron moves down and right aileron moves up</td></tr>
-   <tr><td>Pitch plane up</td><td>Elevator moves down</td></tr>
-   <tr><td>Pitch plane down</td><td>Elevator moves up</td></tr>
-   <tr><td>Roll Plane Right</td><td>Rudder moves left</td></tr>
-   <tr><td>Roll Plane Left</td><td>Rudder moves right</td></tr>
-   </table>
+   * - Movement
+     - Action
+   * - Roll Plane Right
+     - Left aileron moves up and right aileron moves down
+   * - Roll Plane Left
+     - Left aileron moves down and right aileron moves up
+   * - Pitch plane up
+     - Elevator moves down
+   * - Pitch plane down
+     - Elevator moves up
+   * - Roll Plane Right
+     - Rudder moves left
+   * - Roll Plane Left
+     - Rudder moves right
 
 If the any of the control surfaces do not respond correctly, reverse the 
 output by changing the corresponding SERVOn_REVERSED setting (from 0 to 1, 
@@ -89,17 +106,24 @@ Confirm RC Transmitter Input
 
 Keep the plane level in FBWA mode and command the following inputs by moving the sticks on your transmitter:
 
-.. raw:: html
-         
-   <table border="1" class="docutils">
-   <tr><th>Input</th><th>Action</th></tr>
-   <tr><td>Roll Right</td><td>Right aileron moves up and left aileron moves down</td></tr>
-   <tr><td>Roll Left</td><td>Left aileron moves up and right aileron moves down</td></tr>
-   <tr><td>Pitch up</td><td>Elevator moves up</td></tr>
-   <tr><td>Pitch down</td><td>Elevator moves down</td></tr>
-   <tr><td>Yaw right</td><td>Rudder moves right</td></tr>
-   <tr><td>Yaw left</td><td>Rudder moves left</td></tr>
-   </table>
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Input
+     - Action
+   * - Roll Right
+     - Right aileron moves up and left aileron moves down
+   * - Roll Left
+     - Left aileron moves up and right aileron moves down
+   * - Pitch up
+     - Elevator moves up
+   * - Pitch down
+     - Elevator moves down
+   * - Yaw right
+     - Rudder moves right
+   * - Yaw left
+     - Rudder moves left
 
 If the control surfaces do not respond correctly, change the RCn_reversed
 parameter (from 0 to 1, or from 1 to 0). Do NOT reverse the output on your transmitter. It must be changed in the autopilot!

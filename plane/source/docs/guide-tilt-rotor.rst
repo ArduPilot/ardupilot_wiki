@@ -52,18 +52,26 @@ The quadplane frame class is in :ref:`Q_FRAME_CLASS<Q_FRAME_CLASS>`. The frame c
 chosen based on your vehicles rotor configuration while
 hovering. Currently supported tilt-rotor frame classes are:
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Frame Class</th><th>Q_FRAME_CLASS</th></tr>
-   <tr><td>Quadcopter</td><td>1</td></tr>
-   <tr><td>Hexacopter</td><td>2</td></tr>
-   <tr><td>Octacopter</td><td>3</td></tr>
-   <tr><td>Octaquad</td><td>4</td></tr>
-   <tr><td>Y6</td><td>5</td></tr>
-   <tr><td>Tricopter</td><td>7</td></tr>
-   <tr><td>Bicopter</td><td>10</td></tr>
-   </table>
+   * - Frame Class
+     - Q_FRAME_CLASS
+   * - Quadcopter
+     - 1
+   * - Hexacopter
+     - 2
+   * - Octacopter
+     - 3
+   * - Octaquad
+     - 4
+   * - Y6
+     - 5
+   * - Tricopter
+     - 7
+   * - Bicopter
+     - 10
 
 .. note: the BiCopter tilt-rotor QuadPlane is a special case. It requires that :ref:`Q_FRAME_CLASS<Q_FRAME_CLASS>` be set to 10 which is reserved for Tailsitter configurations only, normally. See :ref:`BiCopter <bicopter>`  below.
 
@@ -114,15 +122,20 @@ rotors.
 You need to set the type of tilt you have using the :ref:`Q_TILT_TYPE<Q_TILT_TYPE>`
 parameter. Valid values are:
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Tilt Type</th><th>Q_TILT_TYPE</th></tr>
-   <tr><td>Continuous</td><td>0</td></tr>
-   <tr><td>Binary</td><td>1</td></tr>
-   <tr><td>Vectored</td><td>2</td></tr>
-   <tr><td>BiCopter</td><td>3</td></tr>
-   </table>
+   * - Tilt Type
+     - Q_TILT_TYPE
+   * - Continuous
+     - 0
+   * - Binary
+     - 1
+   * - Vectored
+     - 2
+   * - BiCopter
+     - 3
 
 
 Tilt Servos
@@ -133,17 +146,24 @@ the tiltable rotors.
 
 You control that with the following servo function values.
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Tilt Control</th><th>SERVOn_FUNCTION</th></tr>
-   <tr><td>TiltMotorsFront</td><td>41</td></tr>
-   <tr><td>TiltMotorFrontLeft</td><td>75</td></tr>
-   <tr><td>TiltMotorFrontRight</td><td>76</td></tr>
-   <tr><td>TiltMotorsRear</td><td>45</td></tr>
-   <tr><td>TiltMotorRearLeft</td><td>46</td></tr>
-   <tr><td>TiltMotorRearRight</td><td>47</td></tr>
-   </table>
+   * - Tilt Control
+     - SERVOn_FUNCTION
+   * - TiltMotorsFront
+     - 41
+   * - TiltMotorFrontLeft
+     - 75
+   * - TiltMotorFrontRight
+     - 76
+   * - TiltMotorsRear
+     - 45
+   * - TiltMotorRearLeft
+     - 46
+   * - TiltMotorRearRight
+     - 47
 
 .. note:: For Vectored Yaw applications, the right and left tilt servos would be used for front and/or back. You should choose normal ``TiltMotorsFront`` and/or ``TiltMotorsRear`` otherwise.
 

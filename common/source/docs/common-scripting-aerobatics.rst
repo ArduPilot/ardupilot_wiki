@@ -5,6 +5,9 @@
 Scripted Aerobatics
 ===================
 
+.. role:: unsupported-strong(strong)
+   :class: unsupported
+
 
 .. note:: **ARCHIVED:** This page applies to firmware versions prior to 4.4. See :ref:`common-scripted-aerobatics-4.4` for current firmware.
 
@@ -19,53 +22,34 @@ The SCRIPT_TIME waypoint type allows for a :ref:`LUA<common-lua-scripts>` script
 
 The format of the SCRIPT_TIME item is:
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>
-   </td>
-   <td>Command ID number, accessible from running script to identify requested maneuver</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td></td>
-   <td>Maximu time in seconds before next mission item is processed</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td></td>
-   <td>Parameter which is accessible from running script for maneuver use a first variable.</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td></td>
-   <td>Parameter which is accessible from running script for maneuver use as a second variable..</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Target longitude</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Target altitude</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Command Field
+     - Mission Planner Field
+     - Description
+   * - **param1**
+     -
+     - Command ID number, accessible from running script to identify requested maneuver
+   * - **param2**
+     -
+     - Maximu time in seconds before next mission item is processed
+   * - **param3**
+     -
+     - Parameter which is accessible from running script for maneuver use a first variable.
+   * - **param4**
+     -
+     - Parameter which is accessible from running script for maneuver use as a second variable..
+   * - :unsupported-strong:`param5`
+     - Lat
+     - Target latitude
+   * - :unsupported-strong:`param6`
+     - Lon
+     - Target longitude
+   * - :unsupported-strong:`param7`
+     - Alt
+     - Target altitude
 
 A LUA script would need to be running when the above mission command is encountered to recognize that it needs to take control, and start sending pitch/roll/yaw rate inputs into the autopilot to control its attitude and/or trajectory. It can use the two variable input parameters of the command to control aspects of the maneuver, such as rate of rolls/loops, repeat counts, time for certain segments of the maneuver, etc. An example is provided in the LUA Scripting examples directory called `plane_aerobatics.lua <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/applets/Aerobatics/FixedWing/plane_aerobatics.lua>`__ for several types of tricks.
 

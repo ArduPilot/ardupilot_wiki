@@ -124,308 +124,93 @@ The easiest way to find these is to look in the dataflash logs and filter the fi
 
 The Subsys (aka Sub-system) gives the area that generated the error and the ECode (aka Error Code) tells you what the error was specifically.  The list of subsystems and error codes can be found in the AP_Logger library `AP_Logger.h file <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Logger/AP_Logger.h#L33>`__.
 
-.. raw:: html
-
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Subsys</th>
-   <th>ECode and Description</th>
-   </tr>
-   <tr>
-   <td>2 = Radio</td>
-   <td>
-
-- 0 = Errors Resolved
-- 2 = Late Frame : no updates received from receiver for two seconds
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>3 = Compass</td>
-   <td>
-
-- 0 = Errors Resolved
-- 1 = Failed to initialise (probably a hardware issue)
-- 4 = Unhealthy : failed to read from the sensor
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>5 = Radio Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>6 = Battery Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>8 = GCS Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>9 = Fence Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Altitude fence breach, Failsafe Triggered
-- 2 = Circular fence breach, Failsafe Triggered
-- 3 = Both Alt and Circular fence breached, Failsafe Triggered
-- 4 = Polygon fence breached, Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>10 = Flight mode Change failure</td>
-   <td>
-
-Vehicle was unable to enter the desired flight mode normally because of a bad position estimate
-
-See `flight mode numbers here <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/mode.h#L14>`__ for Copter, `Plane modes here <https://github.com/ArduPilot/ardupilot/blob/master/ArduPlane/mode.h#L15>`__, and `Rover modes here <https://github.com/ArduPilot/ardupilot/blob/master/Rover/mode.h#L19>`__
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>11 = GPS</td>
-   <td>
-
-- 0 = Glitch cleared
-- 2 = GPS Glitch occurred
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>12 = Crash Check</td>
-   <td>
-
-- 1 = Crash into ground detected.  Normally vehicle is disarmed soon after
-- 2 = Loss of control detected.  Normally parachute is released soon after
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>13 = Flip mode</td>
-   <td>2 = Flip abandoned (not armed, pilot input or timeout)</td>
-   </tr>
-   <tr>
-   <td>15 = Parachute</td>
-   <td>
-
-- 2 = Not Deployed, vehicle too low
-- 3 = Not Deployed, vehicle landed
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>16 = EKF Check</td>
-   <td>
-
-- 0 = Variance cleared (position estimate OK)
-- 2 = Bad Variance (position estimate bad)
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>17 = EKF Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>18 = Barometer</td>
-   <td>
-
-- 0 = Errors Resolved
-- 4 = Unhealthy : failed to read from the sensor
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>19 = CPU Load Watchdog</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Failsafe Triggered (normally vehicle disarms)
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>20 = ADSB Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = No action just report to Pilot
-- 2 = Vehicle avoids by climbing or descending
-- 3 = Vehicle avoids by moving horizontally
-- 4 = Vehicle avoids by moving perpendicular to other vehicle
-- 5 = RTL invoked
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>21 = Terrain Data</td>
-   <td>2 = missing terrain data</td>
-   </tr>
-
-   <tr>
-   <td>22 = Navigation</td>
-   <td>
-
-- 2 = Failed to set destination
-- 3 = RTL restarted
-- 4 = Circle initialisation failed
-- 5 = Destination outside fence
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>23 = Terrain Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Failsafe Triggered (normally vehicle RTLs)
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>24 = EKF Primary changed</td>
-   <td>
-
-- 0 = 1st EKF has become primary
-- 1 = 2nd EKF has become primary
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>25 = Thrust Loss Check</td>
-   <td>
-
-- 0 = Thrust Restored
-- 1 = Thrust Loss Detected (altitude may be prioritised over yaw control)
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>26 = Sensor Failsafe (Sub)</td>
-   <td>
-
-- 0 = Sensor Failsafe Cleared
-- 1 = Sensor Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>27 = Leak Failsafe (Sub)</td>
-   <td>
-
-- 0 = Leak Failsafe Cleared
-- 1 = Leak Detector Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>28 = Pilot Input Timeout Failsafe (Sub only)</td>
-   <td>
-
-- 0 = Pilot Input Failsafe Cleared
-- 1 = Pilot Input Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>29 = Vibration Failsafe</td>
-   <td>
-
-- 0 = Excessive Vibration Compensation De-activated
-- 1 = Excessive Vibration Compenstaion Activated
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   </tbody>
-   </table>
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Subsys
+     - ECode and Description
+   * - 2 = Radio
+     - - 0 = Errors Resolved
+       - 2 = Late Frame : no updates received from receiver for two seconds
+   * - 3 = Compass
+     - - 0 = Errors Resolved
+       - 1 = Failed to initialise (probably a hardware issue)
+       - 4 = Unhealthy : failed to read from the sensor
+   * - 5 = Radio Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = Failsafe Triggered
+   * - 6 = Battery Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = Failsafe Triggered
+   * - 8 = GCS Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = Failsafe Triggered
+   * - 9 = Fence Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = Altitude fence breach, Failsafe Triggered
+       - 2 = Circular fence breach, Failsafe Triggered
+       - 3 = Both Alt and Circular fence breached, Failsafe Triggered
+       - 4 = Polygon fence breached, Failsafe Triggered
+   * - 10 = Flight mode Change failure
+     - Vehicle was unable to enter the desired flight mode normally because of a bad position estimate
+
+       See `flight mode numbers here <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/mode.h#L14>`__ for Copter, `Plane modes here <https://github.com/ArduPilot/ardupilot/blob/master/ArduPlane/mode.h#L15>`__, and `Rover modes here <https://github.com/ArduPilot/ardupilot/blob/master/Rover/mode.h#L19>`__
+   * - 11 = GPS
+     - - 0 = Glitch cleared
+       - 2 = GPS Glitch occurred
+   * - 12 = Crash Check
+     - - 1 = Crash into ground detected.  Normally vehicle is disarmed soon after
+       - 2 = Loss of control detected.  Normally parachute is released soon after
+   * - 13 = Flip mode
+     - 2 = Flip abandoned (not armed, pilot input or timeout)
+   * - 15 = Parachute
+     - - 2 = Not Deployed, vehicle too low
+       - 3 = Not Deployed, vehicle landed
+   * - 16 = EKF Check
+     - - 0 = Variance cleared (position estimate OK)
+       - 2 = Bad Variance (position estimate bad)
+   * - 17 = EKF Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = Failsafe Triggered
+   * - 18 = Barometer
+     - - 0 = Errors Resolved
+       - 4 = Unhealthy : failed to read from the sensor
+   * - 19 = CPU Load Watchdog
+     - - 0 = Failsafe Resolved
+       - 1 = Failsafe Triggered (normally vehicle disarms)
+   * - 20 = ADSB Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = No action just report to Pilot
+       - 2 = Vehicle avoids by climbing or descending
+       - 3 = Vehicle avoids by moving horizontally
+       - 4 = Vehicle avoids by moving perpendicular to other vehicle
+       - 5 = RTL invoked
+   * - 21 = Terrain Data
+     - 2 = missing terrain data
+   * - 22 = Navigation
+     - - 2 = Failed to set destination
+       - 3 = RTL restarted
+       - 4 = Circle initialisation failed
+       - 5 = Destination outside fence
+   * - 23 = Terrain Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = Failsafe Triggered (normally vehicle RTLs)
+   * - 24 = EKF Primary changed
+     - - 0 = 1st EKF has become primary
+       - 1 = 2nd EKF has become primary
+   * - 25 = Thrust Loss Check
+     - - 0 = Thrust Restored
+       - 1 = Thrust Loss Detected (altitude may be prioritised over yaw control)
+   * - 26 = Sensor Failsafe (Sub)
+     - - 0 = Sensor Failsafe Cleared
+       - 1 = Sensor Failsafe Triggered
+   * - 27 = Leak Failsafe (Sub)
+     - - 0 = Leak Failsafe Cleared
+       - 1 = Leak Detector Failsafe Triggered
+   * - 28 = Pilot Input Timeout Failsafe (Sub only)
+     - - 0 = Pilot Input Failsafe Cleared
+       - 1 = Pilot Input Failsafe Triggered
+   * - 29 = Vibration Failsafe
+     - - 0 = Excessive Vibration Compensation De-activated
+       - 1 = Excessive Vibration Compenstaion Activated

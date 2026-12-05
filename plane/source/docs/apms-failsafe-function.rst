@@ -463,32 +463,20 @@ after :ref:`FS_LONG_TIMEOUT<FS_LONG_TIMEOUT>` seconds of no MAVLink heartbeat or
 
 There are three possible enabled settings. Seeing :ref:`FS_GCS_ENABL<FS_GCS_ENABL>` to 1 means that GCS failsafe will be triggered when the aircraft has not received a MAVLink HEARTBEAT message. Setting :ref:`FS_GCS_ENABL<FS_GCS_ENABL>` to 2 means that GCS failsafe will be triggered on either a loss of HEARTBEAT messages, or a RADIO_STATUS message from a MAVLink enabled telemetry radio indicating that the ground station is not receiving status updates from the aircraft, which is indicated by the RADIO_STATUS.remrssi field being zero (this may happen if you have a one way link due to asymmetric noise on the ground station and aircraft radios).Setting :ref:`FS_GCS_ENABL<FS_GCS_ENABL>` to 3 means that GCS failsafe will be triggered by Heartbeat(like option one), but only in AUTO mode. WARNING: Enabling this option opens up the possibility of your plane going into failsafe mode and running the motor on the ground it it loses contact with your ground station. If this option is enabled on an electric plane then you should enable :ref:`ARMING_REQUIRE<ARMING_REQUIRE>`.
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>VALUE</th>
-   <th>MEANING</th>
-   </tr>
-   <tr>
-   <td>0</td>
-   <td>Disabled</td>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>Heartbeat</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>Heartbeat and REMRSSI</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>Heartbeat and AUTO</td>
-   </tr>
-   </tbody>
-   </table>
+   * - VALUE
+     - MEANING
+   * - 0
+     - Disabled
+   * - 1
+     - Heartbeat
+   * - 2
+     - Heartbeat and REMRSSI
+   * - 3
+     - Heartbeat and AUTO
 
 EKF Failsafe
 ============
@@ -503,91 +491,37 @@ Failsafe Diagnosis in Logs or GCS
 GCSs will often display text indicating the type of failsafe encountered, such as "Failsafe Short event on: type=1/reason=3". Type and Reason can be determined using the table below:
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>TYPE</th>
-   <th>MEANING</th>
-   </tr>
-   <tr>
-   <td>0</td>
-   <td>None</td>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>Short Failsafe</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>Long Failsafe</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>GCS Failsafe</td>
-   </tr>
-   </tbody>
-   </table>
-   
-.. raw:: html
+   * - TYPE
+     - MEANING
+   * - 0
+     - None
+   * - 1
+     - Short Failsafe
+   * - 2
+     - Long Failsafe
+   * - 3
+     - GCS Failsafe
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>REASON</th>
-   <th>MEANING</th>
-   </tr>
-   <tr>
-   <td>0</td>
-   <td>Unknown</td>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>RC Command</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>GCS Command</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>Radio Failsafe</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>Battery Failsafe</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>GCS Failsafe</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>EKF Failsafe</td>
-   </tr>
-   <tr>
-   <td>7</td>
-   <td>GPS Glitch</td>
-   </tr>
-   <tr>
-   <td>10</td>
-   <td>Fence Breached</td>
-   </tr>
-   <tr>
-   <td>11</td>
-   <td>Terrain</td>
-   </tr>
-   <tr>
-   <td>19</td>
-   <td>Crash</td>
-   </tr>
-   <tr>
-   <td>25+</td>
-   <td>General unspecific</td>
-   </tr>
-   </tbody>
-   </table>
+.. csv-table::
+   :header: "REASON", "MEANING"
+   :widths: auto
+
+   0,   Unknown
+   1,   RC Command
+   2,   GCS Command
+   3,   Radio Failsafe
+   4,   Battery Failsafe
+   5,   GCS Failsafe
+   6,   EKF Failsafe
+   7,   GPS Glitch
+   10,  Fence Breached
+   11,  Terrain
+   19,  Crash
+   25+, General unspecific
 
 
 Independent Watchdog
