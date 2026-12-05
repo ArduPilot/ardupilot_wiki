@@ -112,37 +112,25 @@ SmartAP AIRLink's Core edition is intended for medium to high volume production 
 
 .. image:: ../../../images/airlink/airlink-core.jpg
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Parameter </th>
-   <th>AIRLink Enterprise </th>
-   <th>AIRLink Core </th>
-   </tr>
-   <tr>
-   <td>Enclosure</td>
-   <td>Aluminum, with integrated heatsink and fan mounting option.</td>
-   <td>External heatsink or reasonable power dissipation should be provided by the design.</td>
-   </tr>
-   <tr>
-   <td>Dimensions</td>
-   <td>L103 x W61 x H37 mm</td>
-   <td>L100 x W57 x H22 mm</td>
-   </tr>
-   <tr>
-   <td>Weight</td>
-   <td>198 g</td>
-   <td>89 g</td>
-   </tr>
-   <tr>
-   <td>Ambient temperature</td>
-   <td>-40°C-..+50°C</td>
-   <td>-40°C-..+50°C</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Parameter
+     - AIRLink Enterprise
+     - AIRLink Core
+   * - Enclosure
+     - Aluminum, with integrated heatsink and fan mounting option.
+     - External heatsink or reasonable power dissipation should be provided by the design.
+   * - Dimensions
+     - L103 x W61 x H37 mm
+     - L100 x W57 x H22 mm
+   * - Weight
+     - 198 g
+     - 89 g
+   * - Ambient temperature
+     - -40°C-..+50°C
+     - -40°C-..+50°C
 
 Features
 ========
@@ -174,89 +162,20 @@ Left side interfaces:
 
 - **POWER - JST GH SM10B-GHS-TB**
 
-.. raw:: html
+.. csv-table::
+   :header: "Pin number", "Pin name", "Direction", "Voltage", "Function"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin number </th>
-   <th>Pin name </th>
-   <th>Direction </th>
-   <th>Voltage </th>
-   <th>Function </th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>12V</td>
-   <td>IN</td>
-   <td>+12V</td>
-   <td>Main power input</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>12V</td>
-   <td>IN</td>
-   <td>+12V</td>
-   <td>Main power input</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>12V</td>
-   <td>IN</td>
-   <td>+12V</td>
-   <td>Main power input</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>BAT_CURRENT</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>Battery current monitoring</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>BAT_VOLTAGE</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>Battery voltage monitoring</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>3V3</td>
-   <td>OUT</td>
-   <td>+3.3V</td>
-   <td>3.3V output</td>
-   </tr>
-   <tr>
-   <td>7</td>
-   <td>PWR_KEY</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>Power key input</td>
-   </tr>
-   <tr>
-   <td>8</td>
-   <td>GND</td>
-   <td></td>
-   <td></td>
-   <td>Ground</td>
-   </tr>
-   <tr>
-   <td>9</td>
-   <td>GND</td>
-   <td></td>
-   <td></td>
-   <td>Ground</td>
-   </tr>
-   <tr>
-   <td>10</td>
-   <td>GND</td>
-   <td></td>
-   <td></td>
-   <td>Ground</td>
-   </tr>
-   </tbody>
-   </table>
+   1,  12V,         IN,  +12V,  Main power input
+   2,  12V,         IN,  +12V,  Main power input
+   3,  12V,         IN,  +12V,  Main power input
+   4,  BAT_CURRENT, IN,  +3.3V, Battery current monitoring
+   5,  BAT_VOLTAGE, IN,  +3.3V, Battery voltage monitoring
+   6,  3V3,         OUT, +3.3V, 3.3V output
+   7,  PWR_KEY,     IN,  +3.3V, Power key input
+   8,  GND,         ,    ,      Ground
+   9,  GND,         ,    ,      Ground
+   10, GND,         ,    ,      Ground
 
 - **CPU SD card - microSD**
 
@@ -264,61 +183,16 @@ Left side interfaces:
 
 - **RC Connector - JST GH SM06B-GHS-TB**
 
-.. raw:: html
+.. csv-table::
+   :header: "Pin number", "Pin name", "Direction", "Voltage", "Function"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin number </th>
-   <th>Pin name </th>
-   <th>Direction </th>
-   <th>Voltage </th>
-   <th>Function </th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>5V</td>
-   <td>OUT</td>
-   <td>+5V</td>
-   <td>5V output</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>PPM_IN</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>PPM input</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>RSSI_IN</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>RSSI input</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>FAN_OUT</td>
-   <td>OUT</td>
-   <td>+5V</td>
-   <td>Fan output</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>SBUS_OUT</td>
-   <td>OUT</td>
-   <td>+3.3V</td>
-   <td>SBUS output</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td></td>
-   <td></td>
-   <td>Ground</td>
-   </tr>
-   </tbody>
-   </table>
+   1, 5V,       OUT, +5V,   5V output
+   2, PPM_IN,   IN,  +3.3V, PPM input
+   3, RSSI_IN,  IN,  +3.3V, RSSI input
+   4, FAN_OUT,  OUT, +5V,   Fan output
+   5, SBUS_OUT, OUT, +3.3V, SBUS output
+   6, GND,      ,    ,      Ground
 
 - **FMU SD card - microSD**
 
@@ -338,249 +212,57 @@ Right side interfaces:
 
 - **ETHERNET - JST GH SM08B-GHS-TB**
 
-.. raw:: html
+.. csv-table::
+   :header: "Pin number", "Pin name", "Direction", "Voltage", "Function"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin number </th>
-   <th>Pin name </th>
-   <th>Direction </th>
-   <th>Voltage </th>
-   <th>Function </th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>5V</td>
-   <td>OUT</td>
-   <td>+5V</td>
-   <td>Radio module power supply</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>5V</td>
-   <td>OUT</td>
-   <td>+5V</td>
-   <td>Radio module power supply</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>ETH_TXP</td>
-   <td>OUT</td>
-   <td>+3.3V</td>
-   <td>Ethernet transmit positive</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>ETH_TXN</td>
-   <td>OUT</td>
-   <td>+3.3V</td>
-   <td>Ethernet transmit negative</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>ETH_RXP</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>Ethernet receive positive</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>ETH_RXN</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>Ethernet receive negative</td>
-   </tr>
-   <tr>
-   <td>7</td>
-   <td>GND</td>
-   <td></td>
-   <td></td>
-   <td>Ground</td>
-   </tr>
-   <tr>
-   <td>8</td>
-   <td>GND</td>
-   <td></td>
-   <td></td>
-   <td>Ground</td>
-   </tr>
-   </tbody>
-   </table>
+   1, 5V,      OUT, +5V,   Radio module power supply
+   2, 5V,      OUT, +5V,   Radio module power supply
+   3, ETH_TXP, OUT, +3.3V, Ethernet transmit positive
+   4, ETH_TXN, OUT, +3.3V, Ethernet transmit negative
+   5, ETH_RXP, IN,  +3.3V, Ethernet receive positive
+   6, ETH_RXN, IN,  +3.3V, Ethernet receive negative
+   7, GND,     ,    ,      Ground
+   8, GND,     ,    ,      Ground
 
 - **TEL3 - JST GH SM06B-GHS-TB**
 
-.. raw:: html
+.. csv-table::
+   :header: "Pin number", "Pin name", "Direction", "Voltage", "Function"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin number </th>
-   <th>Pin name </th>
-   <th>Direction </th>
-   <th>Voltage </th>
-   <th>Function </th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>5V</td>
-   <td>OUT</td>
-   <td>+5V</td>
-   <td>Power supply output</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>USART2_TX</td>
-   <td>OUT</td>
-   <td>+3.3V</td>
-   <td>Telemetry 3 TX</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>USART2_RX</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>Telemetry 3 RX</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>USART2_CTS</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>Telemetry 3 CTS</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>USART2_RTS</td>
-   <td>OUT</td>
-   <td>+3.3V</td>
-   <td>Telemetry 3 RTS</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td></td>
-   <td></td>
-   <td>Ground</td>
-   </tr>
-   </tbody>
-   </table>
+   1, 5V,         OUT, +5V,   Power supply output
+   2, USART2_TX,  OUT, +3.3V, Telemetry 3 TX
+   3, USART2_RX,  IN,  +3.3V, Telemetry 3 RX
+   4, USART2_CTS, IN,  +3.3V, Telemetry 3 CTS
+   5, USART2_RTS, OUT, +3.3V, Telemetry 3 RTS
+   6, GND,        ,    ,      Ground
 
 - **I2C3 / UART4 - JST GH SM06B-GHS-TB**
 
-.. raw:: html
+.. csv-table::
+   :header: "Pin number", "Pin name", "Direction", "Voltage", "Function"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin number </th>
-   <th>Pin name </th>
-   <th>Direction </th>
-   <th>Voltage </th>
-   <th>Function </th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>5V</td>
-   <td>OUT</td>
-   <td>+5V</td>
-   <td>Power supply output</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>USART4_TX</td>
-   <td>OUT</td>
-   <td>+3.3V</td>
-   <td>UART 4 TX</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>USART4_RX</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>UART 4 RX</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>I2C3_SCL</td>
-   <td>I/O</td>
-   <td>+3.3V</td>
-   <td>I2C3 Clock</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>I2C3_SDA</td>
-   <td>I/O</td>
-   <td>+3.3V</td>
-   <td>I2C3 Data</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td></td>
-   <td></td>
-   <td>Ground</td>
-   </tr>
-   </tbody>
-   </table>
+   1, 5V,        OUT, +5V,   Power supply output
+   2, USART4_TX, OUT, +3.3V, UART 4 TX
+   3, USART4_RX, IN,  +3.3V, UART 4 RX
+   4, I2C3_SCL,  I/O, +3.3V, I2C3 Clock
+   5, I2C3_SDA,  I/O, +3.3V, I2C3 Data
+   6, GND,       ,    ,      Ground
 
 - **GPS2 - JST GH SM06B-GHS-TB**
 
-.. raw:: html
+.. csv-table::
+   :header: "Pin number", "Pin name", "Direction", "Voltage", "Function"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin number </th>
-   <th>Pin name </th>
-   <th>Direction </th>
-   <th>Voltage </th>
-   <th>Function </th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>5V</td>
-   <td>OUT</td>
-   <td>+5V</td>
-   <td>Power supply output</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>USART8_TX</td>
-   <td>OUT</td>
-   <td>+3.3V</td>
-   <td>UART 8 TX</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>USART8_RX</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>UART 8 RX</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>I2C2_SCL</td>
-   <td>I/O</td>
-   <td>+3.3V</td>
-   <td>I2C2 Clock</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>I2C2_SDA</td>
-   <td>I/O</td>
-   <td>+3.3V</td>
-   <td>I2C2 Data</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td></td>
-   <td></td>
-   <td>Ground</td>
-   </tr>
-   </tbody>
-   </table>
+   1, 5V,        OUT, +5V,   Power supply output
+   2, USART8_TX, OUT, +3.3V, UART 8 TX
+   3, USART8_RX, IN,  +3.3V, UART 8 RX
+   4, I2C2_SCL,  I/O, +3.3V, I2C2 Clock
+   5, I2C2_SDA,  I/O, +3.3V, I2C2 Data
+   6, GND,       ,    ,      Ground
 
 
 - **FMU USB - USB Type C**
@@ -606,238 +288,100 @@ Front side interfaces:
 
 - **TEL1 - JST GH SM06B-GHS-TB**
 
-.. raw:: html
+.. csv-table::
+   :header: "Pin number", "Pin name", "Direction", "Voltage", "Function"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin number </th>
-   <th>Pin name </th>
-   <th>Direction </th>
-   <th>Voltage </th>
-   <th>Function </th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>5V</td>
-   <td>OUT</td>
-   <td>+5V</td>
-   <td>Power supply output</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>USART7_TX</td>
-   <td>OUT</td>
-   <td>+3.3V</td>
-   <td>Telemetry 1 TX</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>USART7_RX</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>Telemetry 1 RX</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>USART7_CTS</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>Telemetry 1 CTS</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>USART7_RTS</td>
-   <td>OUT</td>
-   <td>+3.3V</td>
-   <td>Telemetry 1 RTS</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td></td>
-   <td></td>
-   <td>Ground</td>
-   </tr>
-   </tbody>
-   </table>
+   1, 5V,         OUT, +5V,   Power supply output
+   2, USART7_TX,  OUT, +3.3V, Telemetry 1 TX
+   3, USART7_RX,  IN,  +3.3V, Telemetry 1 RX
+   4, USART7_CTS, IN,  +3.3V, Telemetry 1 CTS
+   5, USART7_RTS, OUT, +3.3V, Telemetry 1 RTS
+   6, GND,        ,    ,      Ground
 
 
 - **GPS1 - JST GH SM10B-GHS-TB**
 
-.. raw:: html
+.. csv-table::
+   :header: "Pin number", "Pin name", "Direction", "Voltage", "Function"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin number </th>
-   <th>Pin name </th>
-   <th>Direction </th>
-   <th>Voltage </th>
-   <th>Function </th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>5V</td>
-   <td>OUT</td>
-   <td>+5V</td>
-   <td>Power supply output</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>USART1_TX</td>
-   <td>OUT</td>
-   <td>+3.3V</td>
-   <td>GPS 1 TX</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>USART1_RX</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>GPS 1 RX</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>I2C1_SCL</td>
-   <td>I/O</td>
-   <td>+3.3V</td>
-   <td>Mag 1 Clock</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>I2C1_SDA</td>
-   <td>I/O</td>
-   <td>+3.3V</td>
-   <td>Mag 1 Data</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>SAFETY_BTN</td>
-   <td>IN</td>
-   <td>+3.3V</td>
-   <td>Safety button</td>
-   </tr>
-   <tr>
-   <td>7</td>
-   <td>SAFETY_LED</td>
-   <td>OUT</td>
-   <td>+3.3V</td>
-   <td>Safety LED</td>
-   </tr>
-   <tr>
-   <td>8</td>
-   <td>+3V3</td>
-   <td>OUT</td>
-   <td>+3.3V</td>
-   <td>3.3V output</td>
-   </tr>
-   <tr>
-   <td>9</td>
-   <td>BUZZER</td>
-   <td>OUT</td>
-   <td>+5V</td>
-   <td>Buzzer output</td>
-   </tr>
-   <tr>
-   <td>10</td>
-   <td>GND</td>
-   <td></td>
-   <td></td>
-   <td>Ground</td>
-   </tr>
-   </tbody>
-   </table>
+   1,  5V,         OUT, +5V,   Power supply output
+   2,  USART1_TX,  OUT, +3.3V, GPS 1 TX
+   3,  USART1_RX,  IN,  +3.3V, GPS 1 RX
+   4,  I2C1_SCL,   I/O, +3.3V, Mag 1 Clock
+   5,  I2C1_SDA,   I/O, +3.3V, Mag 1 Data
+   6,  SAFETY_BTN, IN,  +3.3V, Safety button
+   7,  SAFETY_LED, OUT, +3.3V, Safety LED
+   8,  +3V3,       OUT, +3.3V, 3.3V output
+   9,  BUZZER,     OUT, +5V,   Buzzer output
+   10, GND,        ,    ,      Ground
 
 
 - **CAN1 - JST GH SM04B-GHS-TB**
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin number </th>
-   <th>Pin name </th>
-   <th>Direction </th>
-   <th>Voltage </th>
-   <th>Function </th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>5V</td>
-   <td>OUT</td>
-   <td>+5V</td>
-   <td>Power supply output</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>CAN1_H</td>
-   <td>I/O</td>
-   <td>+5V</td>
-   <td>CAN 1 High (120Ω)</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>CAN1_L</td>
-   <td>I/O</td>
-   <td>+5V</td>
-   <td>CAN 1 Low (120Ω)</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>GND</td>
-   <td></td>
-   <td></td>
-   <td>Ground</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin number
+     - Pin name
+     - Direction
+     - Voltage
+     - Function
+   * - 1
+     - 5V
+     - OUT
+     - +5V
+     - Power supply output
+   * - 2
+     - CAN1_H
+     - I/O
+     - +5V
+     - CAN 1 High (120Ω)
+   * - 3
+     - CAN1_L
+     - I/O
+     - +5V
+     - CAN 1 Low (120Ω)
+   * - 4
+     - GND
+     -
+     -
+     - Ground
 
 
 - **CAN2 - JST GH SM04B-GHS-TB**
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin number </th>
-   <th>Pin name </th>
-   <th>Direction </th>
-   <th>Voltage </th>
-   <th>Function </th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>5V</td>
-   <td>OUT</td>
-   <td>+5V</td>
-   <td>Power supply output</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>CAN2_H</td>
-   <td>I/O</td>
-   <td>+5V</td>
-   <td>CAN 2 High (120Ω)</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>CAN2_L</td>
-   <td>I/O</td>
-   <td>+5V</td>
-   <td>CAN 2 Low (120Ω)</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>GND</td>
-   <td></td>
-   <td></td>
-   <td>Ground</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin number
+     - Pin name
+     - Direction
+     - Voltage
+     - Function
+   * - 1
+     - 5V
+     - OUT
+     - +5V
+     - Power supply output
+   * - 2
+     - CAN2_H
+     - I/O
+     - +5V
+     - CAN 2 High (120Ω)
+   * - 3
+     - CAN2_L
+     - I/O
+     - +5V
+     - CAN 2 Low (120Ω)
+   * - 4
+     - GND
+     -
+     -
+     - Ground
 
 - **CAMERA - FPC 30 pin, 0.5mm pitch**
 
@@ -859,57 +403,37 @@ UART Order
 
 AIRLink has a large number of internal and external serial ports:
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Serial </th>
-   <th>UART </th>
-   <th>Function </th>
-   </tr>
-   <tr>
-   <td>Serial 0</td>
-   <td>USB</td>
-   <td>Console</td>
-   </tr>
-   <tr>
-   <td>Serial 1</td>
-   <td>UART 7</td>
-   <td>Telemetry 1</td>
-   </tr>
-   <tr>
-   <td>Serial 2</td>
-   <td>UART 5</td>
-   <td>Telemetry 2 (used internally with Mission Computer)</td>
-   </tr>
-   <tr>
-   <td>Serial 3</td>
-   <td>USART 1</td>
-   <td>GPS 1</td>
-   </tr>
-   <tr>
-   <td>Serial 4</td>
-   <td>UART 8</td>
-   <td>GPS 2</td>
-   </tr>
-   <tr>
-   <td>Serial 5</td>
-   <td>USART 3</td>
-   <td>Debug console (internal connector)</td>
-   </tr>
-   <tr>
-   <td>Serial 6</td>
-   <td>USART 2</td>
-   <td>Telemetry 3</td>
-   </tr>
-   <tr>
-   <td>Serial 7</td>
-   <td>UART 4</td>
-   <td>External UART</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Serial
+     - UART
+     - Function
+   * - Serial 0
+     - USB
+     - Console
+   * - Serial 1
+     - UART 7
+     - Telemetry 1
+   * - Serial 2
+     - UART 5
+     - Telemetry 2 (used internally with Mission Computer)
+   * - Serial 3
+     - USART 1
+     - GPS 1
+   * - Serial 4
+     - UART 8
+     - GPS 2
+   * - Serial 5
+     - USART 3
+     - Debug console (internal connector)
+   * - Serial 6
+     - USART 2
+     - Telemetry 3
+   * - Serial 7
+     - UART 4
+     - External UART
 
 RC Input
 ========
@@ -924,57 +448,37 @@ Outputs
 
 AIRLink has 16 PWM outputs. Main outputs 1-8 and connected to IO MCU. AUX outputs 1-8 are connected to FMU. 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Output </th>
-   <th>Timer </th>
-   <th>Channel </th>
-   </tr>
-   <tr>
-   <td>AUX 1</td>
-   <td>Timer 1</td>
-   <td>Channel 4</td>
-   </tr>
-   <tr>
-   <td>AUX 2</td>
-   <td>Timer 1</td>
-   <td>Channel 3</td>
-   </tr>
-   <tr>
-   <td>AUX 3</td>
-   <td>Timer 1</td>
-   <td>Channel 2</td>
-   </tr>
-   <tr>
-   <td>AUX 4</td>
-   <td>Timer 1</td>
-   <td>Channel 1</td>
-   </tr>
-   <tr>
-   <td>AUX 5</td>
-   <td>Timer 4</td>
-   <td>Channel 2</td>
-   </tr>
-   <tr>
-   <td>AUX 6</td>
-   <td>Timer 4</td>
-   <td>Channel 3</td>
-   </tr>
-   <tr>
-   <td>AUX 7</td>
-   <td>Timer 12</td>
-   <td>Channel 1</td>
-   </tr>
-   <tr>
-   <td>AUX 8</td>
-   <td>Timer 12</td>
-   <td>Channel 2</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Output
+     - Timer
+     - Channel
+   * - AUX 1
+     - Timer 1
+     - Channel 4
+   * - AUX 2
+     - Timer 1
+     - Channel 3
+   * - AUX 3
+     - Timer 1
+     - Channel 2
+   * - AUX 4
+     - Timer 1
+     - Channel 1
+   * - AUX 5
+     - Timer 4
+     - Channel 2
+   * - AUX 6
+     - Timer 4
+     - Channel 3
+   * - AUX 7
+     - Timer 12
+     - Channel 1
+   * - AUX 8
+     - Timer 12
+     - Channel 2
 
 DShot capability can be used on the first four AUX pins.
 
