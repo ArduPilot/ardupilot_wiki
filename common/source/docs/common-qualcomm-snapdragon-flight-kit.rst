@@ -131,217 +131,141 @@ WLAN0, WLAN1 (+BT 4.0): U.FL connector: `Taoglas adhesive antenna (DigiKey) <htt
 J9 / GPS
 --------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table>
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Comment</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>3.3V</td>
-   <td>Output (3.3V)</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>UART2_TX</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>UART2_RX</td>
-   <td>Input (3.3V)</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>I2C2_SDA</td>
-   <td>(3.3V)</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>GND</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>I2C2_SCL</td>
-   <td>(3.3V)</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Comment
+   * - 1
+     - 3.3V
+     - Output (3.3V)
+   * - 2
+     - UART2_TX
+     - \-
+   * - 3
+     - UART2_RX
+     - Input (3.3V)
+   * - 4
+     - I2C2_SDA
+     - (3.3V)
+   * - 5
+     - GND
+     - \-
+   * - 6
+     - I2C2_SCL
+     - (3.3V)
 
 J12 / Gimbal bus
 ----------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table>
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Comment</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>3.3V</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>UART8_TX</td>
-   <td>Output (3.3V)</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>UART8_RX</td>
-   <td>Input (3.3V)</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>APQ_GPIO_47</td>
-   <td>(3.3V)</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>GND</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>APQ_GPIO_48</td>
-   <td>(3.3V)</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Comment
+   * - 1
+     - 3.3V
+     - \-
+   * - 2
+     - UART8_TX
+     - Output (3.3V)
+   * - 3
+     - UART8_RX
+     - Input (3.3V)
+   * - 4
+     - APQ_GPIO_47
+     - (3.3V)
+   * - 5
+     - GND
+     - \-
+   * - 6
+     - APQ_GPIO_48
+     - (3.3V)
 
 J13 / ESC bus
 -------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table>
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Comment</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>5V</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>UART6_TX</td>
-   <td>Output (5V)</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>UART6_RX</td>
-   <td>Input (5V)</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>APQ_GPIO_29</td>
-   <td>(5V)</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>GND</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>APQ_GPIO_30</td>
-   <td>(5V)</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Comment
+   * - 1
+     - 5V
+     - \-
+   * - 2
+     - UART6_TX
+     - Output (5V)
+   * - 3
+     - UART6_RX
+     - Input (5V)
+   * - 4
+     - APQ_GPIO_29
+     - \(5V)
+   * - 5
+     - GND
+     - \-
+   * - 6
+     - APQ_GPIO_30
+     - \(5V)
 
 J14 / Power
 -----------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table>
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Comment</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>5V DC</td>
-   <td>Power input</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>GND</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>I2C3_SCL</td>
-   <td>(5V)</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>I2C3_SDA</td>
-   <td>(5V)</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Comment
+   * - 1
+     - 5V DC
+     - Power input
+   * - 2
+     - GND
+     - \-
+   * - 3
+     - I2C3_SCL
+     - \(5V)
+   * - 4
+     - I2C3_SDA
+     - \(5V)
 
 J15 / Radio Receiver / Sensors
 ------------------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table>
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Comment</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>3.3V</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>UART9_TX</td>
-   <td>Output</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>UART9_RX</td>
-   <td>Input</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>I2C9_SDA</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>GND</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>I2C9_SCL</td>
-   <td>-</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Comment
+   * - 1
+     - 3.3V
+     - \-
+   * - 2
+     - UART9_TX
+     - Output
+   * - 3
+     - UART9_RX
+     - Input
+   * - 4
+     - I2C9_SDA
+     - \-
+   * - 5
+     - GND
+     - \-
+   * - 6
+     - I2C9_SCL
+     - \-
 
 ESC PWM Output
 ==============

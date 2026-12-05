@@ -51,138 +51,83 @@ Port Mapping
 .. image:: ../../../images/Ports.jpg
     :target: ../_images/Ports.jpg
 
-.. raw:: html
+.. list-table:: Telemetry UART (Auto Pilot)
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th colspan="6">Telemetry UART (Auto Pilot)</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>2</td>
-   <td>3</td>
-   <td>4</td>
-   <td>5</td>
-   <td>6</td>
-   </tr>
-   <tr>
-   <td>5V</td>
-   <td>TX</td>
-   <td>RX</td>
-   <td>CTS</td>
-   <td>RTS</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - 1
+     - 2
+     - 3
+     - 4
+     - 5
+     - 6
+   * - 5V
+     - TX
+     - RX
+     - CTS
+     - RTS
+     - GND
 
+.. list-table:: I2C (3V3)
+   :header-rows: 1
+   :widths: auto
 
+   * - 1
+     - 2
+     - 3
+     - 4
+   * - GND
+     - SCA
+     - SCL
+     - 3V3
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th colspan="4">I2C (3V3)</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>2</td>
-   <td>3</td>
-   <td>4</td>
-   </tr>
-   <tr>
-   <td>GND</td>
-   <td>SCA</td>
-   <td>SCL</td>
-   <td>3V3</td>
-   </tr>
-   </tbody>
-   </table>
+.. list-table:: Digital IO
+   :header-rows: 1
+   :widths: auto
 
+   * - 1
+     - 2
+     - 3
+     - 4
+   * - GND
+     - D2
+     - D8
+     - D7
 
+.. list-table:: Analog IO
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th colspan="4">Digital IO</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>2</td>
-   <td>3</td>
-   <td>4</td>
-   </tr>
-   <tr>
-   <td>GND</td>
-   <td>D2</td>
-   <td>D8</td>
-   <td>D7</td>
-   </tr>
-   </tbody>
-   </table>
+   * - 1
+     - 2
+     - 3
+     - 4
+   * - GND
+     - A1
+     - A2
+     - A3
 
+.. list-table:: Optocoupled IO (LANC-C Control)
+   :header-rows: 1
+   :widths: auto
 
+   * - 1
+     - 2
+     - 3
+   * - V+ LAN-C(5-9V)
+     - LAN-C Line
+     - GND LAN-C
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th colspan="4">Analog IO</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>2</td>
-   <td>3</td>
-   <td>4</td>
-   </tr>
-   <tr>
-   <td>GND</td>
-   <td>A1</td>
-   <td>A2</td>
-   <td>A3</td>
-   </tr>
-   </tbody>
-   </table>
+.. list-table:: Optocoupled IO (Contact Closure Triggering)
+   :header-rows: 1
+   :widths: auto
 
-
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th colspan="3">Optocoupled IO (LANC-C Control)</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>2</td>
-   <td>3</td>
-   </tr>
-   <tr>
-   <td>V+ LAN-C(5-9V)</td>
-   <td>LAN-C Line</td>
-   <td>GND LAN-C</td>
-   </tr>
-   </tbody>
-   </table>
-
-
-
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th colspan="3">Optocoupled IO (Contact Closure Triggering)</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>2</td>
-   <td>3</td>
-   </tr>
-   <tr>
-   <td>NC</td>
-   <td>Shutter</td>
-   <td>Ground</td>
-   </tr>
-   </tbody>
-   </table>
-
-
+   * - 1
+     - 2
+     - 3
+   * - NC
+     - Shutter
+     - Ground
 
 USB Connector Types
 ===================
