@@ -26,15 +26,25 @@ Overview
 Each of the servo output functions is settable with the
 corresponding SERVOn_FUNCTION parameter. The defaults are:
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Parameter</th><th>Value</th><th>Meaning</th></tr>
-   <tr><td>SERVO1_FUNCTION</td><td>4</td><td>aileron</td></tr>
-   <tr><td>SERVO2_FUNCTION</td><td>19</td><td>elevator</td></tr>
-   <tr><td>SERVO3_FUNCTION</td><td>70</td><td>throttle</td></tr>
-   <tr><td>SERVO4_FUNCTION</td><td>21</td><td>rudder</td></tr>
-   </table>
+   * - Parameter
+     - Value
+     - Meaning
+   * - SERVO1_FUNCTION
+     - 4
+     - aileron
+   * - SERVO2_FUNCTION
+     - 19
+     - elevator
+   * - SERVO3_FUNCTION
+     - 70
+     - throttle
+   * - SERVO4_FUNCTION
+     - 21
+     - rudder
 
 Available Output Functions
 ==========================
@@ -68,16 +78,22 @@ The parameters are:
 
 For example, if you have:
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Parameter</th><th>Value</th></tr>
-   <tr><td>SERVO5_FUNCTION</td><td>77</td></tr>
-   <tr><td>SERVO5_MIN</td><td>1000</td></tr>
-   <tr><td>SERVO5_MAX</td><td>2000</td></tr>
-   <tr><td>SERVO5_TRIM</td><td>1504</td></tr>
-   <tr><td>SERVO5_REVERSED</td><td>1</td></tr>
-   </table>
+   * - Parameter
+     - Value
+   * - SERVO5_FUNCTION
+     - 77
+   * - SERVO5_MIN
+     - 1000
+   * - SERVO5_MAX
+     - 2000
+   * - SERVO5_TRIM
+     - 1504
+   * - SERVO5_REVERSED
+     - 1
 
 then that would setup servo output 5 as a reversed left elevon, with a
 throw from 1000 to 2000, and a trim of 1504.

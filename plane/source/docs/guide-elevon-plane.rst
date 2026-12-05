@@ -18,14 +18,22 @@ Setting Up Your Plane
 
 The recommended setup for APM:Plane with elevon planes is:
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Parameter</th><th>Value</th><th>Meaning</th></tr>
-   <tr><td>SERVO1_FUNCTION</td><td>77</td><td>Left elevon</td></tr>
-   <tr><td>SERVO2_FUNCTION</td><td>78</td><td>Right elevon</td></tr>
-   <tr><td>SERVO3_FUNCTION</td><td>70</td><td>Throttle</td></tr>
-   </table>
+   * - Parameter
+     - Value
+     - Meaning
+   * - SERVO1_FUNCTION
+     - 77
+     - Left elevon
+   * - SERVO2_FUNCTION
+     - 78
+     - Right elevon
+   * - SERVO3_FUNCTION
+     - 70
+     - Throttle
 
 .. warning:: You should remove the propeller from your aircraft before
              starting your setup.
@@ -57,15 +65,20 @@ servos so that you get correct movement.
 Correct FBWA (automatic stabilization)movement for an elevon plane WITHOUT 
 PROVIDING RC INPUT is:
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Input</th><th>Action</th></tr>
-   <tr><td>Roll right</td><td>Left elevon goes up and right elevon goes down</td></tr>
-   <tr><td>Roll left</td><td>Right elevon goes up and left elevon goes down</td></tr>
-   <tr><td>Pitch down</td><td>Both elevons go up</td></tr>
-   <tr><td>Pitch up</td><td>Both elevons go down</td></tr>
-   </table>
+   * - Input
+     - Action
+   * - Roll right
+     - Left elevon goes up and right elevon goes down
+   * - Roll left
+     - Right elevon goes up and left elevon goes down
+   * - Pitch down
+     - Both elevons go up
+   * - Pitch up
+     - Both elevons go down
 
 If your movements are incorrect then you need to adjust which servo
 output is left/right and the reversals of each elevon.

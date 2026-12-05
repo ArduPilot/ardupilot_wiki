@@ -269,48 +269,28 @@ gain of less than 10dBi you should be within the ISM rules.
 The radio cannot support arbitrary power levels. It can only support the
 power levels given in the following table
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table>
-   <tbody>
-   <tr>
-   <th>Power (dBm)</th>
-   <th>Power (milliWatts)</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>1.3</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>1.6</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>3.2</td>
-   </tr>
-   <tr>
-   <td>8</td>
-   <td>6.3</td>
-   </tr>
-   <tr>
-   <td>11</td>
-   <td>12.5</td>
-   </tr>
-   <tr>
-   <td>14</td>
-   <td>25</td>
-   </tr>
-   <tr>
-   <td>17</td>
-   <td>50</td>
-   </tr>
-   <tr>
-   <td>20</td>
-   <td>100</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Power (dBm)
+     - Power (milliWatts)
+   * - 1
+     - 1.3
+   * - 2
+     - 1.6
+   * - 5
+     - 3.2
+   * - 8
+     - 6.3
+   * - 11
+     - 12.5
+   * - 14
+     - 25
+   * - 17
+     - 50
+   * - 20
+     - 100
 
 If you choose an unsupported power level the radio will choose the next
 highest power level from the above table.
@@ -449,27 +429,19 @@ Available frequency ranges
 The following table may be helpful matching your local radio regulations
 to the two radio models available
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table>
-   <tbody>
-   <tr>
-   <th>Radio</th>
-   <th>Minimum Frequency (MHz)</th>
-   <th>Maximum Frequency (MHz)</th>
-   </tr>
-   <tr>
-   <td>433</td>
-   <td>414.0</td>
-   <td>454.0</td>
-   </tr>
-   <tr>
-   <td>900</td>
-   <td>895.0</td>
-   <td>935.0</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Radio
+     - Minimum Frequency (MHz)
+     - Maximum Frequency (MHz)
+   * - 433
+     - 414.0
+     - 454.0
+   * - 900
+     - 895.0
+     - 935.0
 
 DUTY_CYCLE setting
 ==================

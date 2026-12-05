@@ -6,6 +6,9 @@
 Scripted Aerobatics
 ===================
 
+.. role:: unsupported-strong(strong)
+   :class: unsupported
+
 
 ArduPilot has the capability of executing aerobatics from a LUA script. Either via AUTO mode mission items, or via scripts executed in many normal plane flight modes, usually controlled via a transmitter switch and selection RC channels.
 
@@ -18,53 +21,34 @@ The SCRIPT_TIME waypoint type allows for a :ref:`LUA<common-lua-scripts>` script
 
 The format of the SCRIPT_TIME item is:
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>
-   </td>
-   <td>Command ID number, accessible from running script to identify requested maneuver</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td></td>
-   <td>Maximum time in seconds (1-255) before next mission item is processed. A value of 0 is unlimited time and should be used only with verified scripts</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td>arg1</td>
-   <td>Parameter which is accessible from running script for maneuver use a first variable.</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td></td>
-   <td>Parameter which is accessible from running script for maneuver use as a second variable.</td>
-   </tr>
-   <tr>
-   <td><strong>param5</strong></td>
-   <td>arg3</td>
-   <td>Parameter which is accessible from running script for maneuver use as a third variable.</td>
-   </tr>
-   <tr >
-   <td><strong>param6</strong></td>
-   <td>arg4</td>
-   <td>Parameter which is accessible from running script for maneuver use as a fourth variable.</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Target altitude</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Command Field
+     - Mission Planner Field
+     - Description
+   * - **param1**
+     -
+     - Command ID number, accessible from running script to identify requested maneuver
+   * - **param2**
+     -
+     - Maximum time in seconds (1-255) before next mission item is processed. A value of 0 is unlimited time and should be used only with verified scripts
+   * - **param3**
+     - arg1
+     - Parameter which is accessible from running script for maneuver use a first variable.
+   * - **param4**
+     -
+     - Parameter which is accessible from running script for maneuver use as a second variable.
+   * - **param5**
+     - arg3
+     - Parameter which is accessible from running script for maneuver use as a third variable.
+   * - **param6**
+     - arg4
+     - Parameter which is accessible from running script for maneuver use as a fourth variable.
+   * - :unsupported-strong:`param7`
+     - Alt
+     - Target altitude
 
 A LUA script would need to be running when the above mission command is encountered to recognize that it needs to take control, and start sending pitch/roll/yaw rate inputs into the autopilot to control its attitude and/or trajectory. It can use the four variable input parameters of the command to control aspects of the maneuver, such as rate of rolls/loops, repeat counts, time for certain segments of the maneuver, etc. An example is provided in the LUA Scripting Applet directory called `plane_aerobatics.lua <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/applets/Aerobatics/FixedWing>`__ for several types of tricks and full aerobatic schedules.
 

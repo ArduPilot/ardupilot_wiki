@@ -90,80 +90,41 @@ Failsafes and pre-arm checks are hard-coded and based on the error codes sent by
 Failsafe Low Action Error Code Group
 ++++++++++++++++++++++++++++++++++++
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-
-   <tr>
-   <th>Error Code</th>
-   <th>Definition</th>
-   </tr>
-
-   <tr>
-   <td>31</td>
-   <td>Start Denied</td>
-   </tr>
-
-   <tr>
-   <td>30</td>
-   <td>Pressure Alert</td>
-   </tr>
-
-   <tr>
-   <td>21</td>
-   <td>Battery Low</td>
-   </tr>
-
-   <tr>
-   <td>20</td>
-   <td>Pressure Low</td>
-   </tr>
-
-   <tr>
-   <td>11</td>
-   <td>SPM Lost</td>
-   </tr>
-
-   <tr>
-   <td>10</td>
-   <td>Reduced Power</td>
-   </tr>
-
-   </tbody>
-   </table>
+   * - Error Code
+     - Definition
+   * - 31
+     - Start Denied
+   * - 30
+     - Pressure Alert
+   * - 21
+     - Battery Low
+   * - 20
+     - Pressure Low
+   * - 11
+     - SPM Lost
+   * - 10
+     - Reduced Power
 
 
 Failsafe Critical Action Error Code Group
 +++++++++++++++++++++++++++++++++++++++++
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-
-   <tr>
-   <th>Error Code</th>
-   <th>Definition</th>
-   </tr>
-
-   <tr>
-   <td>40</td>
-   <td>Battery Critical</td>
-   </tr>
-
-   <tr>
-   <td>33</td>
-   <td>Pressure Critical</td>
-   </tr>
-
-   <tr>
-   <td>32</td>
-   <td>System Critical</td>
-   </tr>
-
-   </tbody>
-   </table>
+   * - Error Code
+     - Definition
+   * - 40
+     - Battery Critical
+   * - 33
+     - Pressure Critical
+   * - 32
+     - System Critical
 
 
 Example

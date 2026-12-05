@@ -14,38 +14,26 @@ Archived:LEDs (APM 2.x)
 APM 2.5 board
 =============
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table>
-   <tbody>
-   <tr>
-   <th>LED:</th>
-   <th>Behavior:</th>
-   </tr>
-   <tr>
-   <td>Power</td>
-   <td>On when powered</td>
-   </tr>
-   <tr>
-   <td>**A (red)**</td>
-   <td>Solid = armed, motors will spin when throttle raisedSingle Blink =
-   disarmed, motors will not spinDouble Blink = disarmed, motors will not
-   spin, cannot arm because of failure in pre-arm checks</td>
-   </tr>
-   <tr>
-   <td>**B (yellow)**</td>
-   <td>Only flashes along with A and B during calibration or as part of the in-flight auto trim feature</td>
-   </tr>
-   <tr>
-   <td>**C (blue)**</td>
-   <td>Solid = GPS working, 3D lockBlinking = GPS working, no LockOFF = GPS not attached or not working</td>
-   </tr>
-   <tr>
-   <td>PPM/Serial</td>
-   <td>Flashing when data detected</td>
-   </tr>
-   </tbody>
-   </table>
+   * - LED:
+     - Behavior:
+   * - Power
+     - On when powered
+   * - **A (red)**
+     - | Solid = armed, motors will spin when throttle raised
+       | Single Blink = disarmed, motors will not spin
+       | Double Blink = disarmed, motors will not spin, cannot arm because of failure in pre-arm checks
+   * - **B (yellow)**
+     - Only flashes along with A and B during calibration or as part of the in-flight auto trim feature
+   * - **C (blue)**
+     - | Solid = GPS working, 3D lock
+       | Blinking = GPS working, no Lock
+       | OFF = GPS not attached or not working
+   * - PPM/Serial
+     - Flashing when data detected
 
 .. image:: ../../../images/APM25leds2.jpg
     :target: ../_images/APM25leds2.jpg
@@ -56,28 +44,18 @@ APM 2.5 board
 APM 2.0 board
 =============
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table>
-   <tbody>
-   <tr>
-   <th>LEDs:</th>
-   <th>Behavior:</th>
-   </tr>
-   <tr>
-   <td>Power</td>
-   <td>On when powered</td>
-   </tr>
-   <tr>
-   <td>3D Fix</td>
-   <td>Flashing while GPS is waiting for a fix; solid once it has a fix</td>
-   </tr>
-   <tr>
-   <td>ABC</td>
-   <td>See below</td>
-   </tr>
-   </tbody>
-   </table>
+   * - LEDs:
+     - Behavior:
+   * - Power
+     - On when powered
+   * - 3D Fix
+     - Flashing while GPS is waiting for a fix; solid once it has a fix
+   * - ABC
+     - See below
 
 .. image:: ../../../images/LED_and_their_meaning_APM2.jpg
     :target: ../_images/LED_and_their_meaning_APM2.jpg
