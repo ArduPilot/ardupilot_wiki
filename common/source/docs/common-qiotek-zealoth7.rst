@@ -72,401 +72,261 @@ Unless noted otherwise all connectors are JST GH
 UART1(TELEM1), UART2(TELEM2) ports
 ----------------------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>TX (OUT)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>RX (IN)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - TX (OUT)
+     - +3.3V
+   * - 3
+     - RX (IN)
+     - +3.3V
+   * - 4
+     - GND
+     - GND
 
 OSD
 ---
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VIN</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>VOUT</td>
-   <td>3.3V</td>
-   </tr>
-   </tbody>
-   </table>
-   
+   * - Pin
+     - Signal
+     - Volt
+   * - 1
+     - VIN
+     - +3.3V
+   * - 2
+     - GND
+     - GND
+   * - 3
+     - GND
+     - GND
+   * - 4
+     - VOUT
+     - 3.3V
+
 USB remote port
 ---------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>USB VDD</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>DM</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>DP</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - USB VDD
+     - +5V
+   * - 2
+     - DM
+     - +3.3V
+   * - 3
+     - DP
+     - +3.3V
+   * - 4
+     - GND
+     - GND
 
 I2C1 port
 ---------
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>SCL1</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>SDA1</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - SCL1
+     - +3.3V
+   * - 3
+     - SDA1
+     - +3.3V
+   * - 4
+     - GND
+     - GND
 
 
 DroneCAN/CAN ports
 ------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>CAN_H</td>
-   <td>+12V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>CAN_L</td>
-   <td>+12V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - CAN_H
+     - +12V
+   * - 3
+     - CAN_L
+     - +12V
+   * - 4
+     - GND
+     - GND
 
 USART5/ADC1/SBus Out port
 -------------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>TX5</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>RX5</td>
-   <td>+3.3V</td>
-   </tr>8
-   <tr>
-   <td>4</td>
-   <td>SBUS Out</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>ADC1 </td>
-   <td>+6V</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND </td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - TX5
+     - +3.3V
+   * - 3
+     - RX5
+     - +3.3V
+   * - 4
+     - SBUS Out
+     - +3.3V
+   * - 5
+     - ADC1
+     - +6V
+   * - 6
+     - GND
+     - GND
 
 Safety/Buzzer port
 ------------------
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-    <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC3.3</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>VCC5.5</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>SafKey</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>SafLED</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>BUZZER-</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC3.3
+     - +3.3V
+   * - 2
+     - VCC5.5
+     - +5V
+   * - 3
+     - SafKey
+     - +3.3V
+   * - 4
+     - SafLED
+     - +3.3V
+   * - 5
+     - BUZZER-
+     - +5V
+   * - 6
+     - GND
+     - GND
 
 Relay/ADC2 port
 ---------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>ADC2</td>
-   <td>+6V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>Relay1</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>Relay2</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>Relay3</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>Relay4</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - ADC2
+     - +6V
+   * - 2
+     - Relay1
+     - +5V
+   * - 3
+     - Relay2
+     - +5V
+   * - 4
+     - Relay3
+     - +5V
+   * - 5
+     - Relay4
+     - +5V
+   * - 6
+     - GND
+     - GND
 
 USART3(GPS1/I2C1), UART4(GPS2/I2C2) ports
 -----------------------------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>TX</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>RX</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>SCL</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>SDA</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - TX
+     - +3.3V
+   * - 3
+     - RX
+     - +3.3V
+   * - 4
+     - SCL
+     - +3.3V
+   * - 5
+     - SDA
+     - +3.3V
+   * - 6
+     - GND
+     - GND
 
 Power1, Power2 ports
 --------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>CURRENT</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>VOLTAGE</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - VCC
+     - +5V
+   * - 3
+     - CURRENT
+     - +3.3V
+   * - 4
+     - VOLTAGE
+     - +3.3V
+   * - 5
+     - GND
+     - GND
+   * - 6
+     - GND
+     - GND
 
 
 .. image:: ../../../images/qiotek-zealot-power-input.jpg

@@ -110,94 +110,62 @@ Pixhawk connector pin assignments
 TELEM1, TELEM2 ports
 ~~~~~~~~~~~~~~~~~~~~
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin </th>
-   <th>Signal </th>
-   <th>Volt </th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>TX (OUT)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>RX (IN)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>CTS</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>RTS</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - TX (OUT)
+     - +3.3V
+   * - 3 (blk)
+     - RX (IN)
+     - +3.3V
+   * - 4 (blk)
+     - CTS
+     - +3.3V
+   * - 5 (blk)
+     - RTS
+     - +3.3V
+   * - 6 (blk)
+     - GND
+     - GND
 
 
 
 GPS port
 ~~~~~~~~
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>TX (OUT)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>RX (IN)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>CAN2 TX</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>CAN2 RX</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - TX (OUT)
+     - +3.3V
+   * - 3 (blk)
+     - RX (IN)
+     - +3.3V
+   * - 4 (blk)
+     - CAN2 TX
+     - +3.3V
+   * - 5 (blk)
+     - CAN2 RX
+     - +3.3V
+   * - 6 (blk)
+     - GND
+     - GND
 
 
 
@@ -206,79 +174,53 @@ SERIAL 4/5 port - due to space constraints two ports are on one connector.
 
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>TX (#4)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>RX (#4)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>TX (#5)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>RX (#5)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - TX (#4)
+     - +3.3V
+   * - 3 (blk)
+     - RX (#4)
+     - +3.3V
+   * - 4 (blk)
+     - TX (#5)
+     - +3.3V
+   * - 5 (blk)
+     - RX (#5)
+     - +3.3V
+   * - 6 (blk)
+     - GND
+     - GND
 
 
 ADC 6.6V
 ~~~~~~~~
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>ADC IN</td>
-   <td>up to +6.6V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - ADC IN
+     - up to +6.6V
+   * - 3 (blk)
+     - GND
+     - GND
 
 
 
@@ -287,42 +229,28 @@ ADC 3.3V
 
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>ADC IN</td>
-   <td>up to +3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>ADC IN</td>
-   <td>up to +3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - ADC IN
+     - up to +3.3V
+   * - 3 (blk)
+     - GND
+     - GND
+   * - 4 (blk)
+     - ADC IN
+     - up to +3.3V
+   * - 5 (blk)
+     - GND
+     - GND
 
 
 
@@ -331,37 +259,25 @@ I2C
 
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>SCL</td>
-   <td>+3.3 (pullups)</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>SDA</td>
-   <td>+3.3 (pullups)</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - SCL
+     - +3.3 (pullups)
+   * - 3 (blk)
+     - SDA
+     - +3.3 (pullups)
+   * - 4 (blk)
+     - GND
+     - GND
 
 
 
@@ -370,164 +286,108 @@ CAN
 
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>CAN_H</td>
-   <td>+12V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>CAN_L</td>
-   <td>+12V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - CAN_H
+     - +12V
+   * - 3 (blk)
+     - CAN_L
+     - +12V
+   * - 4 (blk)
+     - GND
+     - GND
 
 SPI
 ~~~
 
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>SPI_SCK</td>
-   <td>3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>SPI_MISO</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>SPI_MOSI</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>!SPI_NSS</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6 (blk)</td>
-   <td>!GPIO</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>7 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - SPI_SCK
+     - 3.3V
+   * - 3 (blk)
+     - SPI_MISO
+     - +3.3V
+   * - 4 (blk)
+     - SPI_MOSI
+     - +3.3V
+   * - 5 (blk)
+     - !SPI_NSS
+     - +3.3V
+   * - 6 (blk)
+     - !GPIO
+     - +3.3V
+   * - 7 (blk)
+     - GND
+     - GND
 
 POWER
 ~~~~~
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>CURRENT</td>
-   <td>up to +3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>VOLTAGE</td>
-   <td>up to +3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>6 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - VCC
+     - +5V
+   * - 3 (blk)
+     - CURRENT
+     - up to +3.3V
+   * - 4 (blk)
+     - VOLTAGE
+     - up to +3.3V
+   * - 5 (blk)
+     - GND
+     - GND
+   * - 6 (blk)
+     - GND
+     - GND
 
 SWITCH
 ~~~~~~
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>!IO_LED_SAFETY</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>SAFETY</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +3.3V
+   * - 2 (blk)
+     - !IO_LED_SAFETY
+     - GND
+   * - 3 (blk)
+     - SAFETY
+     - GND
 
 Console Port
 ~~~~~~~~~~~~
@@ -537,57 +397,16 @@ pinout is standard serial pinout, to connect to a standard FTDI cable
 (3.3V, but it's 5V tolerant).
 
 
-.. raw:: html
+.. csv-table::
+   :header: "Pixhawk", "", "FTDI", ""
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pixhawk</th>
-   <th></th>
-   <th>FTDI</th>
-   <th>
-   </th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>+5V (red)</td>
-   <td>
-   </td>
-   <td>N/C</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>Tx</td>
-   <td></td>
-   <td>N/C</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>Rx</td>
-   <td>
-   </td>
-   <td>N/C</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>Tx</td>
-   <td>5</td>
-   <td>Rx (yellow)</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>Rx</td>
-   <td>4</td>
-   <td>Tx (orange)</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td>1</td>
-   <td>GND (black)</td>
-   </tr>
-   </tbody>
-   </table>
+   1, +5V (red), ,  N/C
+   2, Tx,        ,  N/C
+   3, Rx,        ,  N/C
+   4, Tx,        5, Rx (yellow)
+   5, Rx,        4, Tx (orange)
+   6, GND,       1, GND (black)
 
 Spektrum/DSM Port
 ~~~~~~~~~~~~~~~~~
@@ -595,32 +414,22 @@ Spektrum/DSM Port
 The Spektrum/DSM port is for connecting Spektrum DSM-2/DSMX receiver
 modules.
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (white)</td>
-   <td>Signal</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>2 (black)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>3 (red)</td>
-   <td>VCC</td>
-   <td>+3.3V</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (white)
+     - Signal
+     - +3.3V
+   * - 2 (black)
+     - GND
+     - GND
+   * - 3 (red)
+     - VCC
+     - +3.3V
 
 Connecting and disconnecting DF13 connectors
 ============================================
