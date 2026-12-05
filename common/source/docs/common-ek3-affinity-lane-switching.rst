@@ -36,16 +36,40 @@ Thus a mishap may be avoided by simply EKF lane-switching to a less-noisy IMU+se
 **Example: Vehicle uses 4 IMUs, 2 Airspeeds, 3 Barometers, 2 GPS, and 3 Magnetometers.
 Affinity is disabled for airspeed & barometers, enabled for GPS & magnetometers.**
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>LANE</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
-   <tr><td>IMU</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
-   <tr><td>AIRSPEED</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-   <tr><td>BAROMETER</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-   <tr><td>GPS</td><td>1</td><td>2</td><td>1</td><td>1</td></tr>
-   <tr><td>MAGNETOMETER</td><td>1</td><td>2</td><td>3</td><td>1</td></tr>
-   </table>
+   * - LANE
+     - 1
+     - 2
+     - 3
+     - 4
+   * - IMU
+     - 1
+     - 2
+     - 3
+     - 4
+   * - AIRSPEED
+     - 1
+     - 1
+     - 1
+     - 1
+   * - BAROMETER
+     - 1
+     - 1
+     - 1
+     - 1
+   * - GPS
+     - 1
+     - 2
+     - 1
+     - 1
+   * - MAGNETOMETER
+     - 1
+     - 2
+     - 3
+     - 1
 
 *Numbers indicate the lane's initial primary sensor instance.*
 

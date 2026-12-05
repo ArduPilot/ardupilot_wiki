@@ -92,37 +92,25 @@ to safely land your copter (and not ruin the battery).
    -  The battery voltage monitor linked above has a buzzer and LEDs
       that function as follows:
 
-      .. raw:: html
+      .. list-table::
+         :header-rows: 1
+         :widths: auto
 
-         <table border="1" class="docutils">
-         <tbody>
-         <tr>
-         <th>Voltage</th>
-         <th>LED</th>
-         <th>Buzzer</th>
-         </tr>
-         <tr>
-         <td>11.0v</td>
-         <td>Solid Blue</td>
-         <td>Off</td>
-         </tr>
-         <tr>
-         <td>10.0v - 11.0v</td>
-         <td>Flashing Blue</td>
-         <td>Off</td>
-         </tr>
-         <tr>
-         <td>9.8v - 10.0v</td>
-         <td>Solid Red</td>
-         <td>Off</td>
-         </tr>
-         <tr>
-         <td>9.8v</td>
-         <td>Flashing Red</td>
-         <td>On</td>
-         </tr>
-         </tbody>
-         </table>
+         * - Voltage
+           - LED
+           - Buzzer
+         * - 11.0v
+           - Solid Blue
+           - Off
+         * - 10.0v - 11.0v
+           - Flashing Blue
+           - Off
+         * - 9.8v - 10.0v
+           - Solid Red
+           - Off
+         * - 9.8v
+           - Flashing Red
+           - On
 
 .. note::
 

@@ -30,15 +30,25 @@ Servo cables can be connected to any output of the autopilot,
 but using the default channels 1-4 listed below is recommended. 
 Set the SERVOn_FUNCTIONS to the appropriate values.
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Parameter</th><th>Value</th><th>Meaning</th></tr>
-   <tr><td>SERVO1_FUNCTION</td><td>4</td><td>aileron</td></tr>
-   <tr><td>SERVO2_FUNCTION</td><td>79</td><td>left V-tail</td></tr>
-   <tr><td>SERVO3_FUNCTION</td><td>70</td><td>throttle</td></tr>
-   <tr><td>SERVO4_FUNCTION</td><td>80</td><td>right V-tail</td></tr>
-   </table>
+   * - Parameter
+     - Value
+     - Meaning
+   * - SERVO1_FUNCTION
+     - 4
+     - aileron
+   * - SERVO2_FUNCTION
+     - 79
+     - left V-tail
+   * - SERVO3_FUNCTION
+     - 70
+     - throttle
+   * - SERVO4_FUNCTION
+     - 80
+     - right V-tail
 
 
 Servo Function & Reversal
@@ -58,17 +68,24 @@ and reversals are correct. See the table for the correct control
 surface response to the movements. In each instance, the plane 
 should move its control surfaces to level itself.
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Movement</th><th>Action</th></tr>
-   <tr><td>Roll Plane Right</td><td>Left aileron moves up and right aileron moves down</td></tr>
-   <tr><td>Roll Plane Left</td><td>Left aileron moves down and right aileron moves up</td></tr>
-   <tr><td>Pitch plane up</td><td>Both tail surfaces move down</td></tr>
-   <tr><td>Pitch plane down</td><td>Both tail surfaces move up</td></tr>
-   <tr><td>Roll Plane Right</td><td>Both tail surfaces move left</td></tr>
-   <tr><td>Roll Plane Left</td><td>Both tail surfaces move right</td></tr>
-   </table>
+   * - Movement
+     - Action
+   * - Roll Plane Right
+     - Left aileron moves up and right aileron moves down
+   * - Roll Plane Left
+     - Left aileron moves down and right aileron moves up
+   * - Pitch plane up
+     - Both tail surfaces move down
+   * - Pitch plane down
+     - Both tail surfaces move up
+   * - Roll Plane Right
+     - Both tail surfaces move left
+   * - Roll Plane Left
+     - Both tail surfaces move right
 
 If the ailerons do not respond correctly, reverse the output by changing 
 the corresponding SERVOn_REVERSED setting (from 0 to 1, or from 1 to 0).
@@ -77,13 +94,16 @@ If the V-tails do not respond correctly, change parameters using the
 following table to enable the correct behavior. Work on one channel 
 at a time to avoid confusion.
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Control Surface Response</th><th>Corrective Action</th></tr>
-   <tr><td>Correct for 1 movement (pitch or roll), but not the other</td><td>Change the function (from 79 to 80; or 80 to 79)</td></tr>
-   <tr><td>Incorrect for both movements (pitch and roll)</td><td>Change the reversal of that channel</td></tr>
-   </table>
+   * - Control Surface Response
+     - Corrective Action
+   * - Correct for 1 movement (pitch or roll), but not the other
+     - Change the function (from 79 to 80; or 80 to 79)
+   * - Incorrect for both movements (pitch and roll)
+     - Change the reversal of that channel
 
 .. note:: :ref:`KFF_RDDRMIX<KFF_RDDRMIX>` must not be set to 0 for rudder setup. If the 
           plane actually needs 0, then reset it after this setup.
@@ -97,17 +117,24 @@ Confirm RC Transmitter Input
 
 Keep the plane level in FBWA mode and command the following inputs:
 
-.. raw:: html
-         
-   <table border="1" class="docutils">
-   <tr><th>Input</th><th>Action</th></tr>
-   <tr><td>Roll Right</td><td>Right aileron moves up and left aileron moves down</td></tr>
-   <tr><td>Roll Left</td><td>Left aileron moves up and right aileron moves down</td></tr>
-   <tr><td>Pitch up</td><td>Both tail surfaces moveup</td></tr>
-   <tr><td>Pitch down</td><td>Both tail surfaces move down</td></tr>
-   <tr><td>Yaw right</td><td>Both tail surfaces move right</td></tr>
-   <tr><td>Yaw left</td><td>Both tail surfaces move left</td></tr>
-   </table>
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Input
+     - Action
+   * - Roll Right
+     - Right aileron moves up and left aileron moves down
+   * - Roll Left
+     - Left aileron moves up and right aileron moves down
+   * - Pitch up
+     - Both tail surfaces moveup
+   * - Pitch down
+     - Both tail surfaces move down
+   * - Yaw right
+     - Both tail surfaces move right
+   * - Yaw left
+     - Both tail surfaces move left
 
 Double check MANUAL mode for the inputs as well. If everything is setup correctly, 
 the plane should be almost ready to fly.
