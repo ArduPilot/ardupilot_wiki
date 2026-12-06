@@ -218,6 +218,7 @@ Closed Hardware
     NarinFC-X3 <common-NarinFC-X3>
     NWBlue Pro H757 <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/NWBLUE_PROH757/README.md>
     NxtPX4v2 <common-NxtPX4v2>
+    Nyxtronics NYX405V1 <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Nyxtronics_NYX405V1/README.md>
     Omnibus F4 AIO/Pro <common-omnibusf4pro>
     OmnibusNanoV6 <common-omnibusnanov6>
     Omnibus F7V2 <common-omnibusf7>
