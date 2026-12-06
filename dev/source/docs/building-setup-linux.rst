@@ -26,16 +26,6 @@ Clone ArduPilot repository
     :end-before: Cloning with the GitHub GUI (Windows or MAC)
 
 
-.. note:: In case some firewalls do not allow ssh access which can cause the above submodule updates to fail, in this instance, you can tell git to unilaterally use https through the following command:
-
-    ::
-
-         git config --global url."https://".insteadOf git://
-
-    to use https protocols instead of the default git:// prefix.
-
-
-
 Install some required packages
 ------------------------------
 

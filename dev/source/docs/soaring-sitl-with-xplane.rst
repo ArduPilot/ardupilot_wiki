@@ -117,7 +117,7 @@ Setting up ArduPlane SITL
     
        ::
 
-           git clone --recurse-submodules git://github.com/ArduPilot/ardupilot.git
+           git clone --recurse-submodules https://github.com/ArduPilot/ardupilot.git
            cd ardupilot
 
     c) Delete the contents of *ArduPilot\\Logs* directory and, assuming you are in the *ArduPilot* directory in Cygwin, run
