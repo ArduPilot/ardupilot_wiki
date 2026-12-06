@@ -228,7 +228,7 @@ with the DTB blob appended to the kernel for ease of use.
 
 ::
 
-    git clone git://github.com/beagleboard/kernel.git
+    git clone https://github.com/beagleboard/kernel.git
     cd kernel
     git checkout 3.8-rt
     ./patch.sh
@@ -458,7 +458,7 @@ install git, make, gawk, g++, arduino-core on your BBB
 ::
 
     apt-get install git make gawk g++ arduino-core
-    git clone --recurse-submodules git://github.com/ArduPilot/ardupilot.git
+    git clone --recurse-submodules https://github.com/ArduPilot/ardupilot.git
     cd ardupilot
 
 then open

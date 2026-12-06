@@ -25,7 +25,7 @@ To download code and build
 
 ::
 
-    git clone git://github.com/tridge/crrcsim-ardupilot.git
+    git clone https://github.com/tridge/crrcsim-ardupilot.git
     cd crrcsim-ardupilot
     ./autogen.sh
     ./configure

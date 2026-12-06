@@ -25,16 +25,11 @@ Clone ArduPilot repository
     :start-after: inclusion-marker-do-not-remove
     :end-before: Cloning with the GitHub GUI (Windows or MAC)
 
-
-.. note:: In case some firewalls do not allow ssh access which can cause the above submodule updates to fail, in this instance, you can tell git to unilaterally use https through the following command:
+.. note:: Source trees from before November 2021 (Copter and Rover 4.1.0, Plane 4.1.2 and earlier) list their submodules with ``git://`` URLs, which GitHub no longer serves. If the submodule update fails on such a tree, tell git to use https instead and run it again:
 
     ::
 
          git config --global url."https://".insteadOf git://
-
-    to use https protocols instead of the default git:// prefix.
-
-
 
 Install some required packages
 ------------------------------
