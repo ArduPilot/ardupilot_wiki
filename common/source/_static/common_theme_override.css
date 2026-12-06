@@ -78,3 +78,76 @@ table.partners-table td {
 tr:has(.unsupported) {
     color: #c0c0c0;
 }
+
+/* Print layout for the MAVProxy cheatsheet: fit it on two pages */
+@media print {
+    @page mavproxy-cheatsheet { margin: 10mm; }
+    body:has(#mavproxy-cheatsheet) {
+        page: mavproxy-cheatsheet;
+    }
+    body:has(#mavproxy-cheatsheet) .wy-breadcrumbs,
+    body:has(#mavproxy-cheatsheet) footer,
+    body:has(#mavproxy-cheatsheet) .rst-footer-buttons,
+    body:has(#mavproxy-cheatsheet) .wy-nav-content hr {
+        display: none !important;
+    }
+    body:has(#mavproxy-cheatsheet) .wy-nav-content {
+        max-width: none;
+        padding: 0;
+    }
+    #mavproxy-cheatsheet {
+        font-size: 7pt;
+        line-height: 1.2;
+        column-count: 2;
+        column-gap: 5mm;
+    }
+    #mavproxy-cheatsheet h1 {
+        column-span: all;
+        font-size: 13pt;
+        margin: 0 0 2mm 0;
+    }
+    #mavproxy-cheatsheet h2 {
+        font-size: 9pt;
+        margin: 2mm 0 1mm 0;
+        break-after: avoid;
+    }
+    #mavproxy-cheatsheet p,
+    #mavproxy-cheatsheet ul,
+    #mavproxy-cheatsheet li,
+    #mavproxy-cheatsheet td p,
+    #mavproxy-cheatsheet th p {
+        font-size: 7pt;
+        line-height: 1.25;
+        margin: 0 0 1mm 0;
+    }
+    #mavproxy-cheatsheet td p,
+    #mavproxy-cheatsheet th p {
+        margin: 0;
+    }
+    #mavproxy-cheatsheet li {
+        margin: 0;
+    }
+    #mavproxy-cheatsheet .wy-table-responsive {
+        margin-bottom: 1mm;
+        overflow: visible;
+    }
+    #mavproxy-cheatsheet table.docutils {
+        width: 100%;
+        font-size: 7pt;
+    }
+    #mavproxy-cheatsheet table.docutils td,
+    #mavproxy-cheatsheet table.docutils th {
+        padding: 0.4mm 1mm;
+        font-size: 7pt;
+        line-height: 1.2;
+    }
+    #mavproxy-cheatsheet table.docutils tr {
+        break-inside: avoid;
+    }
+    #mavproxy-cheatsheet code.literal {
+        font-size: 6.5pt;
+        padding: 0 1px;
+        border: none;
+        white-space: normal;
+    }
+}
