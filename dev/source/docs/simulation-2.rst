@@ -37,6 +37,7 @@ The most commonly used simulators are:
 -  :ref:`RealFlight <sitl-with-realflight>` a commercial flight simulator with a rich 3D interface and ability to design custom vehicles
 -  :ref:`Replay <testing-with-replay>` has no graphical interface but allows re-running master from a dataflash log
 -  :ref:`JSBSim <sitl-with-jsbsim>` is a sophisticated open-source plane and multicopter simulator with no graphical interface. It can be used with a wide variety of airframes.
+-  :ref:`Project AirSim <sitl-with-project-airsim>` is an MIT-licensed, open-source simulator maintained by IAMAI and the community, with an Unreal Engine environment and ArduPilot multicopter examples
 -  :ref:`PteroSim <sitl-with-pterosim>` is a UAV simulator built on Unreal Engine, providing 6-DOF flight dynamics and simulated sensors
 -  :ref:`Silent Wings Soaring<soaring-sitl-with-silentwings>` 
 -  :ref:`MATLAB and Simulink<sitl-with-MATLAB>` are numerical computing environments used for developing algorithms and plotting data developed by `MathWorks <https://www.mathworks.com/>`__.
@@ -63,6 +64,7 @@ List of simulators (so they can appear in the menu):
     RealFlight <sitl-with-realflight>
     Replay <testing-with-replay>
     JSBSim <sitl-with-jsbsim>
+    Project AirSim <sitl-with-project-airsim>
     PteroSim <sitl-with-pterosim>
     Silent Wings Soaring<soaring-sitl-with-silentwings>
     Last Letter <using-last_letter-as-an-external-sitl-simulator>
