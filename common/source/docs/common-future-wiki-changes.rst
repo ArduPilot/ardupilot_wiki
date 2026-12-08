@@ -36,6 +36,8 @@ New Board Support
 - DCD FC, see https://github.com/ArduPilot/ardupilot_wiki/pull/8344
 - Nyxtronics NYX405V1, see https://github.com/ArduPilot/ardupilot_wiki/pull/8365
 - AET U7, see https://github.com/ArduPilot/ardupilot_wiki/pull/8366
+- GEPRC Taker H743 MINI, see https://github.com/ArduPilot/ardupilot_wiki/pull/8393
+- AeroStem AeroH7, see https://github.com/ArduPilot/ardupilot_wiki/pull/8300
 
 New Peripheral Support
 ======================
