@@ -148,6 +148,7 @@ Closed Hardware
     Furious FPV F-35 Lightning and Wing FC-10 <common-furiousfpv-f35>
     GEPRC Taker F745 <common-geprc-takerf745>
     GEPRC Taker H743 BT <common-geprc-taker-h743-bt>
+    GEPRC Taker H743 MINI <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/GEPRC_TAKER_H743MINI/README.md>
     GreenSightUltraBlue <common-greensightultrablue>
     HeeWing F405/F405V2 <common-heewingf405>
     Holybro Kakute F4 <common-holybro-kakutef4>
