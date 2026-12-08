@@ -51,6 +51,14 @@ def raw_images(lines):
     """Yield (line number, file name) for every <img> in a raw html block that builds."""
     skip = None   # indent of the literal or code block being skipped
     raw = None    # indent of the raw html block being gathered
+    start = 0
+    held = []
+
+    def matches():
+        # Match across the full raw block so an <img> wrapped over lines is checked as one tag.
+        text = "\n".join(held)
+        for match in IMG_RE.finditer(text):
+            yield start + text.count("\n", 0, match.start()), match.group(2)
 
     for number, line in enumerate(lines, 1):
         blank = not line.strip()
@@ -60,15 +68,19 @@ def raw_images(lines):
             skip = None
         if raw is not None:
             if blank or indent_of(line) > raw:
-                for match in IMG_RE.finditer(line):
-                    yield number, match.group(2)
+                if not held:
+                    start = number
+                held.append(line)
                 continue
-            raw = None
+            yield from matches()
+            raw, held = None, []
         match = RAW_HTML_RE.match(line)
         if match:
             raw = len(match.group(1))
         elif opens_literal(line):
             skip = indent_of(line)
+    if raw is not None:
+        yield from matches()
 
 
 def declared_images(lines):

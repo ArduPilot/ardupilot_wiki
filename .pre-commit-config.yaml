@@ -92,3 +92,12 @@ repos:
         language: system
         files: '^scripts/(dedupe_params\.py|tests/test_dedupe_params\.py)$'
         pass_filenames: false
+
+  - repo: local
+    hooks:
+      - id: test-raw-images
+        name: Test scripts/check_raw_images.py
+        entry: python3 scripts/tests/test_check_raw_images.py
+        language: system
+        files: '^scripts/(check_raw_images\.py|tests/test_check_raw_images\.py)$'
+        pass_filenames: false
