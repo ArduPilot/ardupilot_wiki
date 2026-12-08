@@ -67,8 +67,8 @@ the following:
 -  When finished press the **Save Modes** button.
 [/site]
 [site wiki="copter"]
-(Copter) Some modes can also be invoked from the :ref:`auxiliary switches <copter:common-auxiliary-functions>`
-(a.k.a. ch7, ch8 option switches). For example, to set a dedicated
+(Copter) Some modes can also be invoked from :ref:`auxiliary switches <copter:common-auxiliary-functions>`
+(via ``RCx_OPTION`` parameters). For example, to set a dedicated
 switch for RTL.
 [/site]
 [site wiki="sub"]
@@ -87,7 +87,7 @@ parameter. Default is channel 5.
 [/site]
 [site wiki="plane"]
 On Plane this is configurable using the :ref:`FLTMODE_CH <FLTMODE_CH>`
-parameter. DEfault is channel 8.
+parameter. Default is channel 8.
 [/site]
 [site wiki="rover"]
 On Rover this is configurable using the :ref:`MODE_CH <rover:MODE_CH>` parameter. Default is channel 8,
@@ -123,7 +123,7 @@ but it’s hard to reliably turn a dial to just the right position for six
 distinct settings.
 
 The sections below provide links showing how to configure transmitters
-from different manufactures, and how to test (in Mission Planner) that
+from different manufacturers, and how to test (in Mission Planner) that
 each switch setting is emitting the appropriate PWM signal.
 
 Test transmitter switch settings
@@ -161,31 +161,18 @@ Setup your flight mode channel using "6P', the six position switch, as its sourc
     :target: ../_images/mode_curve.png
 
 -  `JR XG8 DMSS <https://www.diydrones.com/forum/topics/how-to-set-up-6-apm-flight-modes-on-1-channel-of-jr-xg8-rc>`__
--  `JR9303 <https://diydrones.com/profiles/blogs/how-to-program-6-flight-modes>`__
 -  `JR X2720 <https://diydrones.com/forum/topics/six-flight-modes-can-be-done>`__
 -  `FlySky FS-I6 <https://diydrones.com/profiles/blogs/flysky-fs-i6-flight-modes>`__
--  `Futaba T8FG <https://diydrones.com/profiles/blogs/acmapm-futaba-t8fg-super-mode>`__
--  `Futaba T8J <https://www.diydrones.com/profiles/blogs/pixhawk-futaba-t8j-6-modes-configuration-with-2-switches-c-d>`__
--  `Futaba T7CP <https://diydrones.com/profiles/blogs/configure-6-flight-modes-for>`__
 -  `Futaba T6EX <https://diydrones.com/profiles/blogs/four-modes-switch-for-futaba>`__
 -  `Futaba 9ZAP/ZHP <https://diydrones.com/profiles/blogs/flight-mode-switching-on-a>`__
 -  `Futaba T10CAG <https://diydrones.com/profiles/blogs/getting-six-fly-modes-on-futaba-t10cag-transmitter>`__
--  `Futaba T14 <https://diydrones.com/profiles/blogs/futaba-t14-mz-mode-configuration-for-all-6-modes>`__
 -  `Futaba T14SG <https://diydrones.com/forum/topics/set-6-point-switch-for-flight-mode-control-in-futaba-t14sg>`__
--  `Futaba 9C Super <https://diydrones.com/profiles/blogs/6-positions-for-futaba-9c-super>`__
--  `Graupner MX-16 <https://diydrones.com/profiles/blogs/six-modes-with-graupner-mx-16>`__
--  `Turnigy 9x <https://diydrones.com/profiles/blogs/mode-switch-setup-for-turnigy-1>`__\ (or
-   an even easier way)
-   `(Here!) <https://diydrones.com/profiles/blogs/another-way-to-set-modes-on-turnigy-9x>`__ - `Turnigy 9x with ER9x firmware <https://diydrones.com/profiles/blogs/mode-switch-setup-for-turnigy>`__
--  `Turnigy 9XR <https://diydrones.com/profiles/blogs/change-between-6-modes-with-turnigy-9xr-using-mixing>`__
+-  `Turnigy 9x <https://diydrones.com/profiles/blogs/mode-switch-setup-for-turnigy-1>`__
+-  `Turnigy 9x with ER9x firmware <https://diydrones.com/profiles/blogs/mode-switch-setup-for-turnigy>`__
 -  `Turnigy TGY-I6 <https://diydrones.com/profiles/blogs/flysky-fs-i6-flight-modes>`__
--  `Hitech Aurora 9 <https://www.diydrones.com/forum/topics/quad-goes-to-full-throttle?commentId>`__
--  `Spektrum DX8 <https://diydrones.com/profiles/blogs/spectrum-dx8-2-switches-1-tx-channel-6-flight-modes?>`__ 
+-  `Spektrum DX8 <https://diydrones.com/profiles/blogs/spectrum-dx8-2-switches-1-tx-channel-6-flight-modes?>`__
    (alternate method below)
 -  `Spektrum DX7s <https://diydrones.com/profiles/blogs/getting-6-modes-out-of-channel-5-on-a-spektrum-dx7s>`__
--  `Spektrum DX7 Version 6 <https://diydrones.com/profiles/blogs/dx7-new-version-6-flight-mode-setup-with-pixhawk>`__
-
-Or `build your own six-position switch! <https://diydrones.com/profiles/blogs/6-position-mode-switch-for-apm>`__
 
 Spektrum DX8 (alternate method)
 -------------------------------
@@ -227,7 +214,7 @@ Modes setup to monitor the Current PWM for these adjustments.
 -  Set sub trim to 0
 -  Select Travel.
 -  Set travel (left, position 0) for 1165 us pulse  (~90%).
--  Set travel (right, position 1 for 1815 us pulse (~74%).
+-  Set travel (right, position 1) for 1815 us pulse (~74%).
 -  Set up Mix 1 to change the Gear Pulse width when F Mode is in
    position 1
 
@@ -243,7 +230,7 @@ Modes setup to monitor the Current PWM for these adjustments.
    -  Set top Rate for pulse width of 1290 us for mode 2  (~-35%)
 
       (change = 400 us \* -90% \* -35% = 126 us. Result = 1165 us + 126
-      us = 1251 us = mode 2)
+      us = 1291 us = mode 2)
    -  Set the Gear switch on the transmitter to position 1.
    -  Set bottom Rate for pulse width of 1685 us for mode 5  (~– 45%)
 
