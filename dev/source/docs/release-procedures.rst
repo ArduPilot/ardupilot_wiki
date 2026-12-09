@@ -118,7 +118,21 @@ Update Beta tags for Periph
 
 Check the `GitHub Tags <https://github.com/ArduPilot/ardupilot/tags>`__ to ensure all tags have been updated
 
-Pull the release notes commits into the ardupilot/master branch
+Create Release Notes Pull Request against master
+------------------------------------------------
+
+1. In your local repo, create a new branch based on the upstream master branch:
+
+  - ``git fetch upstream``
+  - ``git checkout upstream/master``
+  - ``git checkout -b ap-470-xxx-release-notes``
+
+2. Cherry-pick the release notes commits from the release branch:
+
+  - use ``gitk upstream/ArduPilot-4.7`` to cherry-pick only the ReleaseNotes.txt changes (not the version.h changes) from the release branch to the new PR branch ("ArduPilot-4.7" should be replaced with the correct major version number)
+
+3. Create the PR and get an approval from at least one other developer
+4. Merge the PR
 
 Check the firmwares have been updated
 -------------------------------------
