@@ -38,6 +38,7 @@ New Board Support
 - AET U7, see https://github.com/ArduPilot/ardupilot_wiki/pull/8366
 - GEPRC Taker H743 MINI, see https://github.com/ArduPilot/ardupilot_wiki/pull/8393
 - AeroStem AeroH7, see https://github.com/ArduPilot/ardupilot_wiki/pull/8300
+- Lectron H7-Core, see https://github.com/ArduPilot/ardupilot_wiki/pull/8397
 
 New Peripheral Support
 ======================
