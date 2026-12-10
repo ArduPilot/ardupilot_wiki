@@ -22,7 +22,7 @@ waypoints, and FBW-B doesn't start until 77.2% through the log.
    post \ `**here** <https://diydrones.com/forum/topics/arduplane-2-73-released?commentId=705844%3AComment%3A1265467>`__. - `X8 Parameters spreadsheet file download (14 KB) <https://download.ardupilot.org/downloads/wiki/other_files/X8Parameters.xlsx>`__
 
 By analyzing this data
-using \ **`Mavgraph <https://ardupilot.org/mavproxy/docs/analysis/mavtools.html#mavgraph-py>`__**,
+using :ref:`Mavgraph <mavproxy:mavproxy-mavgraph>`,
 Tridge was able to provide the following insight.
 
 ***May 29, 2013 DIYDrones; posted to Plane 2.x Software forum:***
