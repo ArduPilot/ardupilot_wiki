@@ -1138,6 +1138,17 @@ Details on the Partners Program and how to join can be found on the :doc:`Partne
             :align: center
             :target:  https://www.lihai.co.kr/
 
+      - .. image:: ../../../images/supporters/supporters_logo_heq_uav_intelligent_technology_co_ltd.png
+            :width: 250px
+            :align: center
+            :target:  https://hequavtech.com/
+
+    *
+      - .. image:: ../../../images/supporters/supporters_logo_thinkorbital_inc.png
+            :width: 250px
+            :align: center
+            :target:  https://www.thinkorbital.com
+
       -
 
 
