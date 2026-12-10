@@ -77,9 +77,9 @@ ArduPilot allows custom swashplate servo placement for three servo swashplates. 
 
  and if :ref:`H_SW2_TYPE<H_SW2_TYPE>` = 0 (dual helis only):
 
-- :ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>`
-- :ref:`H_SW2_H3_SV2_POS<H_SW_H3_SV2_POS__AP_MotorsHeli_Dual>`
-- :ref:`H_SW2_H3_SV3_POS<H_SW_H3_SV3_POS__AP_MotorsHeli_Dual>`
+- :ref:`H_SW2_H3_SV1_POS<H_SW2_H3_SV1_POS>`
+- :ref:`H_SW2_H3_SV2_POS<H_SW2_H3_SV2_POS>`
+- :ref:`H_SW2_H3_SV3_POS<H_SW2_H3_SV3_POS>`
 - ``H_SW2_H3_PHANG``
 
 Rotor Speed Control Setup

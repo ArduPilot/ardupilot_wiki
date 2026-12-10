@@ -78,6 +78,14 @@ repos:
 
   - repo: local
     hooks:
+      - id: check-param-ref-targets
+        name: Check parameter cross-references point at the parameter they name
+        entry: python scripts/check_param_ref_targets.py
+        language: python
+        types: [rst]
+
+  - repo: local
+    hooks:
       - id: check-raw-iframes
         name: Check video embeds use the youtube or vimeo directive, not a raw iframe
         entry: python scripts/check_raw_iframes.py
@@ -100,4 +108,13 @@ repos:
         entry: python3 scripts/tests/test_check_raw_images.py
         language: system
         files: '^scripts/(check_raw_images\.py|tests/test_check_raw_images\.py)$'
+        pass_filenames: false
+
+  - repo: local
+    hooks:
+      - id: test-param-ref-targets
+        name: Test scripts/check_param_ref_targets.py
+        entry: python3 scripts/tests/test_check_param_ref_targets.py
+        language: system
+        files: '^scripts/(check_param_ref_targets\.py|tests/test_check_param_ref_targets\.py)$'
         pass_filenames: false
