@@ -102,7 +102,7 @@ QGroundControl works with MAVLink capable autopilots including ArduPilot.
 It's unique among the GCS offerings as it runs on all platforms desktop and mobile.
 
 -  **Platform**: Windows, Mac OS X, Linux, Android and iOS
--  **Licence**: `Open Source <http://www.qgroundcontrol.org/license>`__
+-  **Licence**: `Open Source <https://github.com/mavlink/qgroundcontrol/blob/master/.github/COPYING.md>`__
    (GPLv3)
 
 .. image:: ../../../images/QGroundControlTabletImage.jpg
@@ -192,7 +192,7 @@ QGroundControl works with MAVLink capable autopilots including ArduPilot.
 It's unique among the GCS offerings as it runs on all platforms desktop and mobile.
 
 -  **Platform**: Windows, Mac OS X, Linux, Android and iOS
--  **Licence**: `Open Source <http://www.qgroundcontrol.org/license>`__
+-  **Licence**: `Open Source <https://github.com/mavlink/qgroundcontrol/blob/master/.github/COPYING.md>`__
    (GPLv3)
 
 .. image:: ../../../images/QGroundControlTabletImage.jpg

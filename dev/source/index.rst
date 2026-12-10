@@ -84,7 +84,7 @@ ArduPilot dev team.
    station specifically for APM written in C++ using the Qt libraries
 -  :ref:`MAVProxy <mavproxy:home>`
    - command line oriented and scriptable ground station (mostly used by developers) in Python
--  `QGroundControl* <http://www.qgroundcontrol.org/>`__ is an alternative ground station written in C++ using the Qt libraries
+-  `QGroundControl* <https://qgroundcontrol.com/>`__ is an alternative ground station written in C++ using the Qt libraries
 -  `Pixhawk* <https://pixhawk.org>`__ - Pixhawk open standards hardware project
 -  `MAVLink* <https://mavlink.io>`__ -
    the protocol for communication between the ground station, flight
