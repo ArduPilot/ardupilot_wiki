@@ -60,5 +60,29 @@ check("several mismatches in one file are all reported",
       flagged("- :ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>`\n"
               "- :ref:`H_SW2_H3_SV2_POS<H_SW_H3_SV2_POS__AP_MotorsHeli_Dual>`\n") == [1, 2])
 
+check("a reference inside a comment is skipped",
+      flagged(".. showing the bad form:\n"
+              "   :ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>`\n") == [])
+check("a reference inside a code block is skipped",
+      flagged(".. code-block:: rst\n"
+              "\n"
+              "    :ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>`\n") == [])
+check("a reference inside a double colon literal block is skipped",
+      flagged("For example::\n"
+              "\n"
+              "    :ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>`\n") == [])
+check("a reference inside an inline literal is skipped",
+      flagged("write it as ``:ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>` `` in the page\n") == [])
+check("a real reference after a code block is still flagged",
+      flagged(".. code-block:: rst\n"
+              "\n"
+              "    :ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>`\n"
+              "\n"
+              "- :ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>`\n") == [5])
+check("a reference on the paragraph that opens a literal block still counts",
+      flagged("see :ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>`::\n"
+              "\n"
+              "    indented example text\n") == [1])
+
 print(f"\n{'all checks passed' if not failures else str(failures) + ' CHECK(S) FAILED'}\n")
 sys.exit(1 if failures else 0)
