@@ -125,7 +125,7 @@ Interfaces
 More Information
 ================
 
-`CUAV docs <https://doc.cuav.net/controller/v5-autopilot/en/v5+.html>`__.
+`CUAV docs <https://doc.cuav.net/en/controller/v5-plus/v5+.html>`__.
 
 CUAV V5 Plus PDF Manual `here <https://manual.cuav.net/V5-Plus.pdf>`__
 

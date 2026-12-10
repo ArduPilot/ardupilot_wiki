@@ -32,4 +32,4 @@ The following command can be used to connect a MAVProxy ground station to the ve
 More information
 ================
 
-`CUAV docs <https://doc.cuav.net/data-transmission/pw-link/en/>`__.
+`CUAV docs <https://doc.cuav.net/en/link/pw-link/>`__.

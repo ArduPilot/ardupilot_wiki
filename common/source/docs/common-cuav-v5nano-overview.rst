@@ -181,7 +181,7 @@ Firmware for this board can be found `here <https://firmware.ardupilot.org>`_ in
 More Information
 ================
 
-`CUAV docs <https://doc.cuav.net/controller/v5-autopilot/en/v5-nano.html>`__.
+`CUAV docs <https://doc.cuav.net/en/controller/v5-nano/v5-nano.html>`__.
 
 CUAV V5 Nano PDF `here <https://manual.cuav.net/V5-nano.pdf>`__
 
