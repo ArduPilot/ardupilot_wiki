@@ -95,4 +95,4 @@ Be sure to setup the offset parameters for the antennas, see: :ref:`Antenna Offs
 
 CUAV docs
 =========
-`C-RTK2 HP <https://doc.cuav.net/gps/c-rtk-series/en/c-rtk2-hp/>`__
+`C-RTK2 HP <https://doc.cuav.net/en/gnss/c-rtk-series/c-rtk-2hp/>`__
