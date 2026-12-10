@@ -173,7 +173,7 @@ lighter weight than NiMh and NiCad batteries.
 
 **MAVLink**. The Micro Air Vehicle communications protocol used by the
 Copter and Plane line of autopilots.
-See \ `here <http://qgroundcontrol.org/mavlink/start>`__ for more info
+See \ `here <https://mavlink.io/en/>`__ for more info
 on MAVLink.
 
 **MAV**: Micro Air Vehicle. A small UAV.
