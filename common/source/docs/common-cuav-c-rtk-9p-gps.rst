@@ -137,4 +137,4 @@ C-RTK 9P estimated Yaw
 More information
 ================
 
-`User guide <https://doc.cuav.net/gps/c-rtk-series/en/c-rtk-9p.html>`__.
+`User guide <https://doc.cuav.net/en/gnss/c-rtk-series/c-rtk-9p.html>`__.
