@@ -113,6 +113,7 @@ New Features
 - Dijkstra's path planning now plans fence entry and exit points when the vehicle or its destination is outside the fence, see https://github.com/ArduPilot/ardupilot_wiki/pull/8349
 - FENCE_ACTION = 9 switches to Auto RTL (DO_RETURN_PATH_START or DO_LAND_START), falling back to RTL and then LAND, see https://github.com/ArduPilot/ardupilot_wiki/pull/8377
 - FENCE_OPTIONS bit 0 (disable mode change until the fence breach is cleared) is no longer used by Copter, so failsafe and pilot mode changes are no longer blocked during fence recovery, see https://github.com/ArduPilot/ardupilot_wiki/pull/8380
+- Follow mode is no longer a form of Guided mode: it refuses Guided-only commands such as MAV_CMD_NAV_TAKEOFF, and FS_OPTIONS bit 2 is renamed "Continue if in Guided or Follow on RC failsafe", see https://github.com/ArduPilot/ardupilot_wiki/pull/8406
 [/site]
 [site wiki="rover"]
 - Follow: changing FOLL_SYSID now discards the previous lead vehicle's state, and FOLL_SYSID = 0 no longer adopts the first vehicle seen, see https://github.com/ArduPilot/ardupilot_wiki/pull/8061
