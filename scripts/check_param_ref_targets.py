@@ -31,8 +31,9 @@ REF_RE = re.compile(r":ref:`([^`<>]*?)\s*<([^`<>]+?)>`", re.DOTALL)
 
 PARAM_RE = re.compile(r"^[A-Z][A-Z0-9]*_[A-Z0-9_]+$")
 
-CODE_RE = re.compile(r"^\.\.\s+(?:code|code-block|parsed-literal)::")
+CODE_RE = re.compile(r"^\.\.\s+(?:code|code-block)::")
 DIRECTIVE_RE = re.compile(r"^\.\.\s+(?:\|[^|]+\|\s+)?[\w.-]+::")
+FOOTNOTE_RE = re.compile(r"^\.\.\s+\[[^\]]+\]")
 INLINE_LITERAL_RE = re.compile(r"``.+?``", re.DOTALL)
 
 
@@ -42,13 +43,16 @@ def indent_of(line: str) -> int:
 
 def opens_literal(line: str) -> bool:
     """A block whose body never reaches the built page: a code directive or
-    a true comment. Other directives still build."""
+    a true comment. Other directives still build, and so do footnotes and
+    citations, whose bodies are ordinary text."""
     text = line.strip()
     if text == "..":
         return True
     if text.startswith(".. "):
         if CODE_RE.match(text):
             return True
+        if FOOTNOTE_RE.match(text):
+            return False
         return not DIRECTIVE_RE.match(text)
     return text.endswith("::")
 
@@ -61,9 +65,12 @@ def opener_renders(line: str) -> bool:
     return not line.strip().startswith("..")
 
 
-def blank_literals(line: str) -> str:
-    """The line with every inline literal replaced by spaces of equal width."""
-    return INLINE_LITERAL_RE.sub(lambda m: " " * len(m.group(0)), line)
+def blank_literals(text: str) -> str:
+    """The text with every inline literal blanked, newlines kept in place."""
+    def blank(match):
+        return "".join("\n" if ch == "\n" else " " for ch in match.group(0))
+
+    return INLINE_LITERAL_RE.sub(blank, text)
 
 
 def live_text(lines) -> str:
@@ -73,20 +80,26 @@ def live_text(lines) -> str:
     gives the line number it came from.
     """
     kept = []
-    skip = None
+    skip = None       # indent of the block body being skipped
+    pending = None    # indent of an opener whose body has not started yet
     for line in lines:
         blank = not line.strip()
+        if pending is not None and not blank:
+            if indent_of(line) > pending:
+                skip, pending = indent_of(line), None
+            else:
+                pending = None
         if skip is not None:
-            if blank or indent_of(line) > skip:
+            if blank or indent_of(line) >= skip:
                 kept.append("")
                 continue
             skip = None
         if opens_literal(line):
-            skip = indent_of(line)
-            kept.append(blank_literals(line) if opener_renders(line) else "")
+            pending = indent_of(line)
+            kept.append(line if opener_renders(line) else "")
             continue
-        kept.append(blank_literals(line))
-    return "\n".join(kept)
+        kept.append(line)
+    return blank_literals("\n".join(kept))
 
 
 def target_parameter(target: str) -> str:

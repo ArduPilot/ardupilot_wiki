@@ -84,5 +84,23 @@ check("a reference on the paragraph that opens a literal block still counts",
               "\n"
               "    indented example text\n") == [1])
 
+check("a reference in a footnote is checked",
+      flagged(".. [1] a note holding :ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>`\n") == [1])
+check("a reference in a citation is checked",
+      flagged(".. [CIT] a citation holding :ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>`\n") == [1])
+check("a reference inside parsed-literal is checked",
+      flagged(".. parsed-literal::\n"
+              "\n"
+              "    :ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>`\n") == [3])
+check("the paragraph after a literal block in a list item is checked",
+      flagged("- Example::\n"
+              "\n"
+              "      indented literal body\n"
+              "\n"
+              "  :ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>` still in the item\n") == [5])
+check("an inline literal wrapped over two lines is skipped",
+      flagged("write it as ``:ref:`H_SW2_H3_SV1_POS<H_SW_H3_SV1_POS__AP_MotorsHeli_Dual>`\n"
+              "spanning two lines`` in the page\n") == [])
+
 print(f"\n{'all checks passed' if not failures else str(failures) + ' CHECK(S) FAILED'}\n")
 sys.exit(1 if failures else 0)
