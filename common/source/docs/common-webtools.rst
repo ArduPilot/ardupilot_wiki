@@ -4,7 +4,7 @@
 `ArduPilot WebTools <https://firmware.ardupilot.org/Tools/WebTools/>`__
 =======================================================================
 
-This is a collection of log analysis tools that are web-based.
+This is a collection of web-based tools, mostly for log analysis.
 
 :ref:`UAV Log Viewer <common-uavlogviewer>`
 ===========================================
@@ -42,6 +42,11 @@ Review PID tune in the frequency domain. Step response estimate is generated. Re
 
 .. image:: ../../../images/PIDReview_Icon.png
 
+`OSD Parameter Editor <https://firmware.ardupilot.org/Tools/WebTools/OSDParamScreenEditor/>`__
+==============================================================================================
+Configures the nine adjustable parameter slots on OSD screens 5 and 6. Slots can be edited offline and saved or loaded as JSON files, or read from and written to the autopilot directly over USB. See [site wiki="copter,plane,rover,sub"]:ref:`OSD based parameter menu <common-paramosd>`\ [/site][site wiki="dev,antennatracker,planner"]:ref:`OSD based parameter menu <copter:common-paramosd>`\ [/site] for details.
+
+.. image:: ../../../images/OSDParamScreenEditor_Icon.png
 
 .. toctree::
     :hidden:
