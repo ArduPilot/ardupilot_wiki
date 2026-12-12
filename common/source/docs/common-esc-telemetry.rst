@@ -28,7 +28,7 @@ Set the following parameters to enable BLHeli32/AM32 telemetry feedback to the a
 
 - :ref:`SERVO_BLH_TRATE <SERVO_BLH_TRATE>` defaults to 10 and normally does not need to be changed. this enables telemetry at a 10Hz update rate from the ESC.  If using the [site wiki="copter,plane"]:ref:`harmonic notch feature <common-imu-notch-filtering>`\ [/site][site wiki="rover,sub"]harmonic notch feature[/site] this can be raised to 100.
 
-- :ref:`SERVO_BLH_POLES <SERVO_BLH_POLES>` Generally the number of magnets in your motor. Defaults to 14 which applies to the majority of brushless motors and normally does not need to be changed.  Adjust as required if you're using motors with a magnetic pole count other than 14 to calculate true motor shaft RPM from ESC's e-field RPM.
+- :ref:`SERVO_BLH_POLES <SERVO_BLH_POLES>` Generally the number of magnets (magnet poles) in your motor, not the number of stator poles. Defaults to 14 which applies to the majority of brushless motors and normally does not need to be changed.  Adjust as required if you're using motors with a magnetic pole count other than 14 to calculate true motor shaft RPM from ESC's e-field RPM. Motor specifications often give both counts in the form ``12N14P``: ``N`` is the number of stator poles (12) and ``P`` is the number of magnet poles (14), so this parameter would be set to 14.
 
 .. note:: using the RPM value reported using single wire telemetry for the center frequency adjustment of the [site wiki="copter,plane"]:ref:`harmonic notch feature <common-imu-notch-filtering>`\ [/site][site wiki="rover,sub"]harmonic notch feature[/site]  works well, but the responsiveness is slower than using telemetry provided by bi-directional DShot. See next section.
 
@@ -54,7 +54,7 @@ Set the following parameters to enable BLHeli32 and BLHeli_S bi-directional DSho
 
 - :ref:`SERVO_BLH_BDMASK <SERVO_BLH_BDMASK>`: a bitmap used to enable BLHeli32, AM32, or BLHeli_S bi-directional DShot support. On autopilots without IOMCU this would normally be set to 15 to indicate four active channels. On autopilots with an IOMCU this can be set to 3840 to indicate four active AUX channels (bi-directional DShot will only work on the AUX outputs).
 
-- :ref:`SERVO_BLH_POLES <SERVO_BLH_POLES>` Generally the number of magnets in your motor. Defaults to 14 which applies to the majority of brushless motors and normally does not need to be changed. Adjust as required if you're using motors with a magnetic pole count other than 14 to calculate true motor shaft RPM from ESC's e-field RPM (small motors might have 12 poles).
+- :ref:`SERVO_BLH_POLES <SERVO_BLH_POLES>` Generally the number of magnets (magnet poles) in your motor, not the number of stator poles. Defaults to 14 which applies to the majority of brushless motors and normally does not need to be changed. Adjust as required if you're using motors with a magnetic pole count other than 14 to calculate true motor shaft RPM from ESC's e-field RPM (small motors might have 12 magnet poles). For a motor listed as ``12N14P``, use the ``P`` number (14), not the ``N`` number (12).
 
 - :ref:`SERVO_DSHOT_ESC<SERVO_DSHOT_ESC>` must be set to the type of Dshot ESC you are using.
 
