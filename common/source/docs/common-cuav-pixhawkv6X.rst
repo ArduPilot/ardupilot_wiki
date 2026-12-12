@@ -191,6 +191,6 @@ Bi-Directional DShot firmware variations are available also providing BDShot cap
 More information
 ================
 
-`CUAV docs <https://doc.cuav.net/en/controller/pixhawk-v6x/>`__.
+`CUAV docs <https://doc.cuav.net/en/controller/pixhawk-v6x-v2/pixhawk-v6x.html>`__.
 
 [copywiki destination="plane,copter,rover,blimp,sub"]
