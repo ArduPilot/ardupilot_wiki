@@ -85,12 +85,14 @@ New Features
 - SITL DDS topics are timestamped from the ROS 2 simulation ``/clock`` topic when SITL is started with ``--use_sim_time true`` (the default in the ardupilot_sitl ROS 2 launch files), see https://github.com/ArduPilot/ardupilot_wiki/pull/8319
 - u-blox modules configured with key-value messages (e.g. X20P) now report GLONASS, warn when a GPSn_GNSS_MODE constellation selection is rejected instead of retrying forever, and apply GPSn_GNSS_MODE changes without a reboot, see https://github.com/ArduPilot/ardupilot_wiki/pull/8347
 - A return via DO_RETURN_PATH_START now flies to the closest point on the return path and follows the leg from there, instead of flying to the waypoint at the end of the closest leg, see https://github.com/ArduPilot/ardupilot_wiki/pull/8375
+- ARKV6X-bdshot firmware now has Bi-Directional DShot on outputs 1-6 instead of 1-4, see https://github.com/ArduPilot/ardupilot_wiki/pull/8408
 
 [site wiki="plane"]
 - Rangefinder engagement distance, see https://github.com/ArduPilot/ardupilot_wiki/pull/7559
 - QRTL approach now descends gradually to RTL_ALTITUDE instead of stepping down to it, see https://github.com/ArduPilot/ardupilot_wiki/pull/8031
 - Weathervaning is now active while navigating between VTOL waypoints in AUTO, see https://github.com/ArduPilot/ardupilot_wiki/pull/8058
 - Q_RTL_PAUSE_TIME pauses above the landing point before the final VTOL descent, defaulting to 5s on tailsitters, see https://github.com/ArduPilot/ardupilot_wiki/pull/8059
+- With Q_RTL_MODE = 1, the VTOL stopping distance only triggers the switch from RTL to QRTL while the aircraft is moving toward the return point, see https://github.com/ArduPilot/ardupilot_wiki/pull/8413
 - Automatic flap speed schedule reworked: target airspeed is used without needing an airspeed sensor, with AIRSPEED_CRUISE as the fallback, see https://github.com/ArduPilot/ardupilot_wiki/pull/8060
 - ALT_OFFSET now always resets to zero at boot, and new FLIGHT_OPTIONS bit 17 also resets it on flight mode and AUTO navigation command changes, see https://github.com/ArduPilot/ardupilot_wiki/pull/8094
 - AUTOLAND now limits bank angle to LEVEL_ROLL_LIMIT during the flare, as AUTO mode landings do, see https://github.com/ArduPilot/ardupilot_wiki/pull/8262
@@ -102,10 +104,12 @@ New Features
 - Pilot yaw input now also gates during landing (LAND_REPOSITION), see https://github.com/ArduPilot/ardupilot_wiki/pull/7879
 - MAV_CMD_DO_SET_ROI_WPNEXT_OFFSET mission command (point gimbal at next waypoint with an offset), see https://github.com/ArduPilot/ardupilot_wiki/pull/7920
 - Simple/Super Simple mode fix: rotation now correctly applied in more flight modes, including Drift mode and during Precision Landing reposition, see https://github.com/ArduPilot/ardupilot_wiki/pull/7967
+- Arc and spline waypoints are flown as planned whenever the mission reaches them from the previous navigation command (including after a takeoff, delay or NAV_DELAY), and flown straight when the mission is started, resumed or set to them, see https://github.com/ArduPilot/ardupilot_wiki/pull/8412
 - Tradheli: DDFP tail rotor moved to the RSC controller with independent H_TAIL_RAMP_TIME, see https://github.com/ArduPilot/ardupilot_wiki/pull/7979
 - Throttle used for barometer thrust compensation is now low-pass filtered, cutoff set by BARO_THST_FILT, see https://github.com/ArduPilot/ardupilot_wiki/pull/8295
 - With fast rate enabled, the rate target is now smoothly interpolated between main loop updates, allowing higher ATC_RAT_xxx_FLTT, see https://github.com/ArduPilot/ardupilot_wiki/pull/8296
 - Flip mode rotation rate is now set by FLIP_RATE, with the flip timeout derived from it, see https://github.com/ArduPilot/ardupilot_wiki/pull/8049
+- SkyViper V2450 and Journey control the Sonix video board as a MAVLink camera (CAM1_TYPE = 6) and record video while armed by default, see https://github.com/ArduPilot/ardupilot_wiki/pull/8411
 - Follow: changing FOLL_SYSID now discards the previous lead vehicle's state, and FOLL_SYSID = 0 no longer adopts the first vehicle seen, see https://github.com/ArduPilot/ardupilot_wiki/pull/8061
 - Battery failsafe no longer disarms a landed vehicle when the failsafe action is 0 (Warn Only), so a vehicle that was force-armed with a low battery stays armed, see https://github.com/ArduPilot/ardupilot_wiki/pull/8118
 - Tradheli: SWSH log blade pitch angles are now calculated from the actual swashplate servo outputs, and SWSH logging requires the new H_CYC_ANG_MAX to be set (default 0 disables it), see https://github.com/ArduPilot/ardupilot_wiki/pull/8155
@@ -123,6 +127,7 @@ New Features
 - Remote (MAVLink) leak detection, see https://github.com/ArduPilot/ardupilot_wiki/pull/7593
 - GUIDED mode accepts an acceleration target alongside position and velocity, see https://github.com/ArduPilot/ardupilot_wiki/pull/8053
 - SURFACE_MAX_THR now limits upwards thrust near the surface on all frame types, not only Vectored 6DOF, see https://github.com/ArduPilot/ardupilot_wiki/pull/8373
+- Maximum lean angle no longer depends on vertical (depth) input, so full roll and pitch authority is available while ascending or descending, and ATC_ANG_LIM_TC has no effect, see https://github.com/ArduPilot/ardupilot_wiki/pull/8410
 [/site]
 [site wiki="blimp"]
 - Four motor (propeller) blimp frame, AUTO (waypoint) and HOLD modes, LAND now descends while holding position, and Loiter/Velocity parameters moved and renamed under ``LOIT_``, see https://github.com/ArduPilot/ardupilot_wiki/pull/8135
