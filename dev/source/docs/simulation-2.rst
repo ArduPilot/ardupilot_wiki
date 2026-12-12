@@ -39,6 +39,7 @@ The most commonly used simulators are:
 -  :ref:`JSBSim <sitl-with-jsbsim>` is a sophisticated open-source plane and multicopter simulator with no graphical interface. It can be used with a wide variety of airframes.
 -  :ref:`Project AirSim <sitl-with-project-airsim>` is an MIT-licensed, open-source simulator maintained by IAMAI and the community, with an Unreal Engine environment and ArduPilot multicopter examples
 -  :ref:`PteroSim <sitl-with-pterosim>` is a UAV simulator built on Unreal Engine, providing 6-DOF flight dynamics and simulated sensors
+-  :ref:`KOAFC Simulation <sitl-with-koafc>` is a multicopter flight simulator for Windows built on Unreal Engine, with maps of real places, payloads and simulated sensors, usable as a physics backend through the JSON interface
 -  :ref:`Silent Wings Soaring<soaring-sitl-with-silentwings>` 
 -  :ref:`MATLAB and Simulink<sitl-with-MATLAB>` are numerical computing environments used for developing algorithms and plotting data developed by `MathWorks <https://www.mathworks.com/>`__.
 -  :ref:`JSON interface<sitl-with-JSON>` The JSON interface is a generic interface protocol designed to be easy to implement for those developing physics backend. There are Python and MATLAB examples.
@@ -66,6 +67,7 @@ List of simulators (so they can appear in the menu):
     JSBSim <sitl-with-jsbsim>
     Project AirSim <sitl-with-project-airsim>
     PteroSim <sitl-with-pterosim>
+    KOAFC Simulation <sitl-with-koafc>
     Silent Wings Soaring<soaring-sitl-with-silentwings>
     Last Letter <using-last_letter-as-an-external-sitl-simulator>
     CRRCSim <simulation-2sitl-simulator-software-in-the-loopusing-using-the-crrcsim-simulator>
