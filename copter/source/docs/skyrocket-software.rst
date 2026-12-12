@@ -10,6 +10,14 @@ SkyRocket Software
 - the transmitter has a relatively low powered STM8 processor running open source software written by Tridge (incorporates some code from Paparazzi).  `Github repo is here <https://github.com/SkyRocketToys/STM8TX>`__.
 - live video can be viewed through a SkyRocket app or Mission Planner.
 
+Recording video while armed
+---------------------------
+
+In ArduPilot 4.8 and later firmware for the V2450 and Journey, the autopilot controls the Sonix video board as a MAVLink camera. By default :ref:`CAM1_TYPE <CAM1_TYPE>` = 6 (MAVLinkCamV2) and :ref:`CAM1_OPTIONS <CAM1_OPTIONS>` = 1, so the drone starts recording video when it arms and stops when it disarms. A ground station can also start and stop recording through the autopilot with ``MAV_CMD_VIDEO_START_CAPTURE`` and ``MAV_CMD_VIDEO_STOP_CAPTURE``. See :ref:`common-camera-controls` for the other camera parameters.
+
+- this needs Sonix firmware that includes `ArduPilot/SkyRocketToys-Sonix#9 <https://github.com/ArduPilot/SkyRocketToys-Sonix/pull/9>`__, which lets the autopilot find the camera. With older Sonix firmware, recording from the transmitter button, the phone app or a GCS on WiFi works as before, but the autopilot cannot reach the camera and gives a "Camera: failed to start recording" or "Camera: failed to stop recording" warning on each arm and disarm
+- the new defaults only apply if :ref:`CAM1_TYPE <CAM1_TYPE>` and :ref:`CAM1_OPTIONS <CAM1_OPTIONS>` have never been saved on the vehicle. If :ref:`CAM1_TYPE <CAM1_TYPE>` is already saved as 0 or 5, set it to 6, set :ref:`CAM1_OPTIONS <CAM1_OPTIONS>` to 1, and reboot. Type 5 (plain MAVLink camera) is no longer included in SkyViper firmware
+
 Uploading alternative firmware
 ------------------------------
 
