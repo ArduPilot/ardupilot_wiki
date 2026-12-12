@@ -54,4 +54,4 @@ More information
 ================
 
 - `CUAV docs <https://doc.cuav.net/data-transmission/p8-radio/en/>`__
-- `User manual <http://manual.cuav.net/data-transmission/p8-radio/p8-user-manual-en.pdf>`__
+- `User manual <https://manual.cuav.net/data-transmission/p8-radio/p8_user_manual_en.pdf>`__

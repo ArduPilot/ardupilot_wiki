@@ -187,6 +187,6 @@ Flight video
 More Information
 ================
 
-- `CUAV docs <https://doc.cuav.net/controller/x7/en/>`__
+- `CUAV docs <https://doc.cuav.net/en/controller/x7-plus/x7-plus.html>`__
 - `x7 schematic <https://github.com/cuav/hardware/tree/master/X7_Autopilot>`__
 [copywiki destination="plane,copter,rover,blimp,sub"]

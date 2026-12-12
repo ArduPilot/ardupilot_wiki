@@ -77,7 +77,7 @@ Use the [site wiki="plane,copter,rover,sub"]:ref:`Pixhawk Wiring QuickStart <com
 More Information
 ================
 
-see more documentation `here <http://doc.cuav.net/flight-controller/v5-autopilot/en/>`__
+see more documentation `here <https://doc.cuav.net/en/controller/pixhack/v5.html>`__
 
 More Images
 ===========
