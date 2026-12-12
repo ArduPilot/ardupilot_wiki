@@ -1120,6 +1120,13 @@ paths (both vertically and horizontally) instead of straight lines.
 Spline waypoints can be mixed with regular straight-line waypoints as
 shown in the screenshot below.
 
+.. note:: In 4.8 and later, if the mission is started, resumed or set to a spline
+   waypoint from outside the mission sequence (for example on entering Auto, or
+   when the current waypoint is changed from a ground station), the vehicle flies a
+   straight line to that waypoint instead of a spline, since it is not at the
+   start of the spline that was planned. Splines reached by completing the
+   previous navigation command are flown as planned.
+
 **Command parameters**
 
 .. csv-table::
@@ -1163,7 +1170,17 @@ param1 sets how far around the circle the vehicle turns between those two points
 which sets the radius of the arc. If the two waypoints are at different altitudes,
 the vehicle climbs or descends steadily along the arc.
 
-.. note:: The arc is only flown if the previous navigation command is a regular
+.. note:: In 4.8 and later, the arc is flown whenever the mission reaches the arc
+   waypoint by completing, or skipping past, the previous navigation command. This
+   includes after a takeoff, a waypoint with a delay, a NAV_DELAY, a LOITER_TURNS, a
+   spline waypoint or a DO_JUMP. The arc starts where the previous command ended. If
+   the mission is instead started, resumed or set to the arc waypoint from outside
+   the mission sequence (for example on entering Auto, when the current waypoint is
+   changed from a ground station, when a completed mission is restarted, or when an
+   Auto RTL jumps into the mission), the vehicle flies a straight line to the arc's
+   end point, since it is not at the start of the arc that was planned.
+
+   In 4.7, the arc is only flown if the previous navigation command is a regular
    waypoint with no delay, or another arc waypoint, with both or neither using
    terrain altitude. Otherwise, for example directly after a takeoff, after a waypoint with
    a delay, a NAV_DELAY or a spline waypoint, or when a mission is resumed at the
