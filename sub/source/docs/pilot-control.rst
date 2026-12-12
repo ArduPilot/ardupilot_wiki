@@ -73,7 +73,7 @@ Depending on vehicle design and pilot experience, it can be desirable to limit h
     - :ref:`JS_THR_GAIN<JS_THR_GAIN>` for an additional scaling applied to vertical inputs, to either reduce them further or boost them relative to horizontal/turning inputs
     - :ref:`JS_GAIN_STEPS<JS_GAIN_STEPS>` to determine how much the gain changes with each increment/decrement button press
 - When using radio channels for RC control of the vehicle, it is possible to ignore small RC stick adjustments and timing inconsistencies using ``RCn_DZ`` to specify the deadzone for each RC channel
-- Attitude stabilisation limits the vehicle's maximum lean angle (roll/pitch away from level) to :ref:`ATC_ANGLE_MAX<ATC_ANGLE_MAX>`
+- Attitude stabilisation limits the vehicle's maximum lean angle (roll/pitch away from level) to :ref:`ATC_ANGLE_MAX<ATC_ANGLE_MAX>`. In 4.8 and later, this limit does not depend on vertical (depth) input, so the full :ref:`ATC_ANGLE_MAX<ATC_ANGLE_MAX>` lean range remains available while ascending or descending, and :ref:`ATC_ANG_LIM_TC<ATC_ANG_LIM_TC>` has no effect. In 4.7 and earlier, high upward thrust demand could reduce the allowed lean angle in modes such as ALT_HOLD and SURFTRAK, and :ref:`ATC_ANG_LIM_TC<ATC_ANG_LIM_TC>` controlled how quickly that limit changed
 - Automatic depth control (in modes like ALT_HOLD, SURFTRAK, POSHOLD, and CIRCLE) can be configured with the parameters
 
   - :ref:`THR_DZ<THR_DZ>` for the throttle deadzone, to avoid small joystick movements adjusting the current depth target
