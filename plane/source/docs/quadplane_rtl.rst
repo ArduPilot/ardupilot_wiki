@@ -60,6 +60,11 @@ ensure that the aircraft travels at a safe altitude.
 The distance from the return point at which the aircraft switches from
 fixed wing to VTOL flight is set using the :ref:`RTL_RADIUS<RTL_RADIUS>` parameter, or
 if that is not set then the :ref:`WP_LOITER_RAD<WP_LOITER_RAD>` parameter is used. The
+switch happens earlier if the aircraft's VTOL stopping distance (calculated from
+:ref:`Q_TRANS_DECEL<Q_TRANS_DECEL>` and its groundspeed) is larger than that radius.
+In 4.8 and later, the stopping distance is only used while the aircraft is moving
+toward the return point, so an aircraft that enters RTL close to the return point but
+flying away from it completes its fixed wing turn before switching to QRTL. The
 aircraft will then slow down as it approaches the return point, aiming
 for an altitude set by :ref:`Q_RTL_ALT <Q_RTL_ALT>`.
 
