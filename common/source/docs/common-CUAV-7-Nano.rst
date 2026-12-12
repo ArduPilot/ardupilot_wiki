@@ -138,4 +138,4 @@ The board comes pre-installed with an ArduPilot compatible bootloader, allowing 
 
 CUAV docs
 =========
-`CUAV 7-Nano <https://doc.cuav.net/en/controller/7-nano/>`__
+`CUAV 7-Nano <https://doc.cuav.net/en/controller/7-nano-v2/7-nano.html>`__
