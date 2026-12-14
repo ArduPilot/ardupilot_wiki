@@ -16,11 +16,14 @@ instructions will not run natively on Windows or a Mac.
 
 **Step #1:** Ensure you have the latest ArduPilot code installed. Also,
 check mavproxy. Mavproxy can be updated by running this command in a
-Terminal window:
+Terminal window, in the same Python environment you use for ArduPilot
+(``Tools/environment_install/install-prereqs-ubuntu.sh`` creates a venv on
+recent Ubuntu releases, where ``sudo pip install`` is refused with
+``externally-managed-environment``):
 
 ::
 
-    sudo pip install --upgrade mavproxy
+    python3 -m pip install --upgrade MAVProxy
 
 **Step #2:** Decide what type of message you want to add and how it will
 fit in with the existing `MAVLink messages <https://mavlink.io/en/>`__.
@@ -85,13 +88,17 @@ command (i.e., a trick) the following would be required:
 simplest ways is to use Mavproxy. MavProxy uses pymavlink to define the MAVLink messages,
 so you will need to rebuild pymavlink to include your custom message. 
  
- - Remove the currently installed version of pymavlink. ``pip uninstall pymavlink``
- - Install the updated version. CD to ``ardupilot/modules/mavlink/pymavlink``
-   and run ``python3 setup.py install --user``
+ - Install the updated version over the current one. CD to
+   ``ardupilot/modules/mavlink/pymavlink`` and run ``python3 -m pip install .``
+   in the same Python environment as MAVProxy. This generates pymavlink from
+   the XML files in ``ardupilot/modules/mavlink/message_definitions``, including
+   your edits. (Avoid ``setup.py install --user``: from inside a venv it installs
+   pymavlink outside the venv, where MAVProxy will not find it.)
  - Mavproxy is now capable of sending or receiving the new message. To ask it
    to print out or send your message you need to implement a module. Modules
-   are python plugins that allow you to add functionality to Mavproxy. By default
-   on Ubuntu they are located in ``/usr/local/lib/python2.7/dist-packages/MAVProxy/modules/``.
+   are python plugins that allow you to add functionality to Mavproxy. They are
+   located in the ``MAVProxy/modules`` folder of your MAVProxy install; this
+   command prints it: ``python3 -c "import MAVProxy.modules, os; print(os.path.dirname(MAVProxy.modules.__file__))"``.
    Here is an example of a module that prints the contents of a MY_CUSTOM_PACKET message. Look
    at the other modules for examples on how to trigger sending of messages using the command
    line interface.
@@ -124,7 +131,7 @@ so you will need to rebuild pymavlink to include your custom message.
 
 .. warning::
 
-   If the message you added has an ID greater that 255 you will need to enable MAVLink 2 support. 
+   If the message you added has an ID greater than 255 you will need to enable MAVLink 2 support. 
    This can be done by setting the relevant ``SERIALn_PROTOCOL`` parameters (e.g. :ref:`SERIAL1_PROTOCOL<copter:SERIAL1_PROTOCOL>`) to 2 and starting Mavproxy with the ``--mav20`` argument.
 
 **Step #6:** Consider contributing your code back to the main code base.
