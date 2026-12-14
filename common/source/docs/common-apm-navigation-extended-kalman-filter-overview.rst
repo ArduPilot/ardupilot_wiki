@@ -23,7 +23,7 @@ If the autopilot has two (or more) IMUs available, two EKF "cores" (i.e. two ins
 At any one time, only the output from a single EKF core is ever used, that core being the one that reports the best health which is determined by the consistency of its sensor data.
 
 Most users should not need to modify any EKF parameters, but the information below provides some information on those parameters that are most commonly changed.
-More detailed information can be found on the :ref:`developer EKF wiki page <dev:extended-kalman-filter>`. 
+More detailed information can be found on the :ref:`Extended Kalman Filter Navigation Overview and Tuning <dev:extended-kalman-filter>`.
 
 Should the EKF2 or EKF3 be used?
 ================================
@@ -70,18 +70,11 @@ Commonly modified parameters
 
 EKF sensor sources, see :ref:`common-ekf-sources`.
 
-:ref:`EK3_ALT_M_NSE <dev:extended-kalman-filter_ekf_alt_noise>`: Default is "1.0".  Lower number reduces reliance on accelerometers, increases reliance on barometer.
+:ref:`EK3_ALT_M_NSE <dev:extended-kalman-filter_ekf_alt_noise>`: The default depends on the vehicle (for example 2.0 for Copter, 3.0 for Plane).  Lower number reduces reliance on accelerometers, increases reliance on barometer.
 
-:ref:`EK3_GPS_TYPE <dev:extended-kalman-filter_ekf_gps_type>`:
-Controls how GPS is used.
+:ref:`EK3_SRC1_POSXY <EK3_SRC1_POSXY>`, :ref:`EK3_SRC1_VELXY <EK3_SRC1_VELXY>` and :ref:`EK3_SRC1_VELZ <EK3_SRC1_VELZ>`: Select the source of the horizontal position, horizontal velocity and vertical velocity (optical flow can be selected for horizontal velocity only). See :ref:`common-ekf-sources` for more details.
 
--  0 : use 3D velocity & 2D position from GPS
--  1 : use 2D velocity & 2D position (GPS velocity does not contribute
-   to altitude estimate)
--  2: use 2D position
--  3 : no GPS (will use :ref:`optical flow <copter:common-optical-flow-sensors-landingpage>` only if available)
-
-:ref:`EK3_YAW_M_NSE <EK3_YAW_M_NSE>`: Controls the weighting between GPS and Compass when calculating the heading.  Default is "0.5", lower values will cause the compass to be trusted more (i.e. higher weighting to the compass)
+:ref:`EK3_YAW_M_NSE <EK3_YAW_M_NSE>`: Sets the measurement noise used when the compass heading is fused.  Default is "0.5", lower values will cause the compass to be trusted more (i.e. higher weighting to the compass)
    
 As mentioned above, a more detailed overview of EKF theory and tuning parameters is available on the developer wiki's :ref:`Extended Kalman Filter Navigation Overview and Tuning <dev:extended-kalman-filter>`.
 
