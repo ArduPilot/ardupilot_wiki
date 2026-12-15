@@ -92,8 +92,8 @@ so you will need to rebuild pymavlink to include your custom message.
    ``ardupilot/modules/mavlink/pymavlink`` and run ``python3 -m pip install .``
    in the same Python environment as MAVProxy. This generates pymavlink from
    the XML files in ``ardupilot/modules/mavlink/message_definitions``, including
-   your edits. (Avoid ``setup.py install --user``: from inside a venv it installs
-   pymavlink outside the venv, where MAVProxy will not find it.)
+   your edits. (Avoid ``setup.py install --user``: it installs pymavlink outside
+   the venv, so MAVProxy may keep using an older pymavlink from the venv.)
  - Mavproxy is now capable of sending or receiving the new message. To ask it
    to print out or send your message you need to implement a module. Modules
    are python plugins that allow you to add functionality to Mavproxy. They are
