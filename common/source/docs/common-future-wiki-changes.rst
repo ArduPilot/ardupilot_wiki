@@ -19,7 +19,7 @@ New Board Support
 - CUAV-X25-MEGA, see https://github.com/ArduPilot/ardupilot_wiki/pull/7944
 - Agam MegH7, see https://github.com/ArduPilot/ardupilot_wiki/pull/7974
 - FlyFishRC F405, see https://github.com/ArduPilot/ardupilot_wiki/pull/7985
-- Lectron Pi5, see https://github.com/ArduPilot/ardupilot_wiki/pull/7976
+- Lectron Pi5 Pro, see https://github.com/ArduPilot/ardupilot_wiki/pull/7976
 - HGLRC H743 EVO, see https://github.com/ArduPilot/ardupilot_wiki/pull/8016
 - NWBlue Pro H757, see https://github.com/ArduPilot/ardupilot_wiki/pull/8017
 - Tustin MACH, see https://github.com/ArduPilot/ardupilot_wiki/pull/8029
@@ -39,6 +39,12 @@ New Board Support
 - GEPRC Taker H743 MINI, see https://github.com/ArduPilot/ardupilot_wiki/pull/8393
 - AeroStem AeroH7, see https://github.com/ArduPilot/ardupilot_wiki/pull/8300
 - Lectron H7-Core, see https://github.com/ArduPilot/ardupilot_wiki/pull/8397
+- Lectron H7-FPV, see https://github.com/ArduPilot/ardupilot_wiki/pull/8416
+- Lectron H7-FPV-Pro, see https://github.com/ArduPilot/ardupilot_wiki/pull/8417
+- Lectron H7-Matrix, see https://github.com/ArduPilot/ardupilot_wiki/pull/8418
+- Lectron Pi5, see https://github.com/ArduPilot/ardupilot_wiki/pull/8419
+- AET H743-Basic V2, see https://github.com/ArduPilot/ardupilot_wiki/pull/8421
+- Lumenier LUX H743-NDAA, see https://github.com/ArduPilot/ardupilot_wiki/pull/8422
 
 New Peripheral Support
 ======================
