@@ -181,9 +181,15 @@ class BlogPostsFetcher:
         return Post(item['title'], item['image_url'], has_image, youtube_link, single_post_link.rsplit('.', 1)[0],
                     single_post_text.strip())
 
+    @staticmethod
+    def _is_pinned(topic: Any) -> bool:
+        return bool(topic.get('pinned') or topic.get('pinned_globally'))
+
     def save_posts_to_json(self, url: str, n_posts: int, verbose: bool) -> None:
         content = self.execute_http_request_json(url)
-        data = [self.get_post_data(content, i, verbose) for i in range(1, n_posts + 1)]
+        topics = content['topic_list']['topics']
+        unpinned_indices = [i for i, topic in enumerate(topics) if not self._is_pinned(topic)]
+        data = [self.get_post_data(content, i, verbose) for i in unpinned_indices[:max(0, n_posts)]]
         self.write_to_json(url, data)
 
     def write_to_json(self, url: str, data: List[Post]) -> None:
