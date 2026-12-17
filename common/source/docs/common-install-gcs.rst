@@ -27,5 +27,10 @@ Installation links for some of the more popular GCS systems are provided below:
    -  `Android (Google Play, open beta) <https://play.google.com/store/apps/details?id=com.ardudeck.gcs>`__
    -  `iOS (TestFlight beta) <https://testflight.apple.com/join/FMPtzrAz>`__
 
+-  `CORV GCS <https://xarin94.github.io/Corv-GCS/>`__ (Windows, Mac OS X, Linux): Open source GCS with a 3D view of the terrain.
+
+   -  `Download and Install <https://github.com/Xarin94/Corv-GCS/releases/latest>`__
+   -  `Source Code <https://github.com/Xarin94/Corv-GCS>`__
+
 [copywiki destination="copter,plane,rover,sub,blimp"]
 

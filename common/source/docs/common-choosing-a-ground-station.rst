@@ -22,7 +22,7 @@ often also used to monitor the live video streams from a UAV’s cameras.
 A GCS is also required to setup the configuration of the autopilot prior to its use and to update the autopilot's firmware.
 
 There are at least ten different ground control stations. On desktop there is *Mission
-Planner*, *APM Planner 2*, *MAVProxy*, *QGroundControl*, *UgCS*, *LOGOS*, *FlightZoomer*, and *ArduDeck*. For Tablet/Smartphone there are
+Planner*, *APM Planner 2*, *MAVProxy*, *QGroundControl*, *UgCS*, *LOGOS*, *FlightZoomer*, *ArduDeck*, and *CORV GCS*. For Tablet/Smartphone there are
 *QGroundControl*, *Tower* (DroidPlanner 3), *MAVPilot*, *AndroPilot*, *SidePilot*, *ArduDeck* and *Field Mission Planner* that can be
 used to communicate with ArduPilot.
 
@@ -179,6 +179,24 @@ A mobile app for Android and iOS is described under :ref:`Mobile GCSs <common-ch
 -  `Support Forum <https://discuss.ardupilot.org/t/ardudeck-open-source-cross-platform-gcs/142407>`__
 -  `Issues List <https://github.com/rubenCodeforges/ardudeck/issues>`__
 -  `Source Code <https://github.com/rubenCodeforges/ardudeck>`__
+
+CORV GCS
+--------
+
+Desktop GCS with a 3D view of the terrain. Also connects to INAV and Betaflight boards.
+
+-  **Platform**: Windows, Mac OS X, Linux
+-  **Licence**: `Open source <https://github.com/Xarin94/Corv-GCS/blob/main/LICENSE>`__
+   (Apache 2.0)
+
+.. image:: ../../../images/corv_gcs_3d_view.jpg
+    :target: ../_images/corv_gcs_3d_view.jpg
+
+-  `Download <https://github.com/Xarin94/Corv-GCS/releases/latest>`__
+-  `User Guide <https://xarin94.github.io/Corv-GCS/>`__
+-  `Support Forum <https://discuss.ardupilot.org/t/corv-gcs-open-source-3d-ground-control-station-for-ardupilot/142922>`__
+-  `Issues List <https://github.com/Xarin94/Corv-GCS/issues>`__
+-  `Source Code <https://github.com/Xarin94/Corv-GCS>`__
 
 .. _common-choosing-a-ground-station-mobile:
 
