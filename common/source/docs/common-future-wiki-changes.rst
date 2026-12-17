@@ -86,6 +86,7 @@ New Features
 - u-blox modules configured with key-value messages (e.g. X20P) now report GLONASS, warn when a GPSn_GNSS_MODE constellation selection is rejected instead of retrying forever, and apply GPSn_GNSS_MODE changes without a reboot, see https://github.com/ArduPilot/ardupilot_wiki/pull/8347
 - A return via DO_RETURN_PATH_START now flies to the closest point on the return path and follows the leg from there, instead of flying to the waypoint at the end of the closest leg, see https://github.com/ArduPilot/ardupilot_wiki/pull/8375
 - ARKV6X-bdshot firmware now has Bi-Directional DShot on outputs 1-6 instead of 1-4, see https://github.com/ArduPilot/ardupilot_wiki/pull/8408
+- Read-only TEMPn_DEV_ID parameter identifies each temperature sensor by bus type, bus, address and sensor type, and is zero if the sensor was not detected (analog sensors use the pin number as the address, so are nonzero whenever a valid TEMPn_PIN is set), see https://github.com/ArduPilot/ardupilot_wiki/pull/8426
 
 [site wiki="plane"]
 - Rangefinder engagement distance, see https://github.com/ArduPilot/ardupilot_wiki/pull/7559
