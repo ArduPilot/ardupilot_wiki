@@ -6,7 +6,7 @@
 MUPilot Flight Controller
 =========================
 
-The MUPilot flight controller is sold by `MUGIN UAV <http://https://www.muginuav.com/>`_
+The MUPilot flight controller is sold by `MUGIN UAV <https://www.muginuav.com/>`_
 
 
 .. image:: ../../../images/MUPilot.png
