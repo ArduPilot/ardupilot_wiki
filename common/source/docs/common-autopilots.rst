@@ -135,6 +135,7 @@ Closed Hardware
     DAKEFPVH743Pro <common-dakefpvh743pro>
     DAKEFPVH743-SLIM <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/DAKEFPVH743_SLIM/README.md>
     DAKEFPVF405 <common-dakefpvf405>
+    DCD FC <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/DCD-FC/README.md>
     DroneerF405 <common-DroneerF405>
     DroneerX6 <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/DroneerX6/README.md>
     Emlid NAVIO2 (Linux) <common-navio2-overview>
