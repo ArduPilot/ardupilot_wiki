@@ -46,7 +46,7 @@ master_doc = 'index'
 
 # General information about the project.
 project = 'MAVProxy'
-copyright = '2024, ArduPilot Dev Team'
+copyright = '2026, ArduPilot Dev Team'
 author = 'ArduPilot Dev Team'
 
 # The version info for the project you're documenting, acts as replacement for
