@@ -41,6 +41,8 @@
     <!-- CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet"
+        integrity="sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk" crossorigin="anonymous">
     <link rel="stylesheet" href="css/main.css">
     <script defer data-domain="ardupilot.org"
             src="https://plausible.ardupilot.org/js/script.outbound-links.js"></script>
@@ -637,15 +639,126 @@
 </main>
 
 
-<footer>
-    <div id="footerID">
-        <footer id="sticky-footer" class="py-4 bg-dark text-white-50">
-            <div class="container text-center">
-                © 2024 Copyright: &copy; <a href="https://www.ardupilot.org/"> ArduPilot.org</a>
+<footer class="site-footer bg-dark mt-5" data-bs-theme="dark">
+    <div class="container py-5">
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-12">
+                <a href="https://www.ardupilot.org" class="d-inline-block mb-3">
+                    <picture>
+                        <source type="image/webp" srcset="images/ArduPilot-Motto.webp">
+                        <source type="image/png" srcset="images/ArduPilot-Motto.png">
+                        <img src="images/ArduPilot-Motto.png" alt="ArduPilot" class="img-fluid footer-logo"
+                             loading="lazy">
+                    </picture>
+                </a>
+                <p class="footer-text">
+                    Trusted, versatile and open source autopilot software for multi-copters, helicopters, planes,
+                    boats, submarines, rovers and more. Developed by a global community of professionals and
+                    enthusiasts.
+                </p>
+                <ul class="list-inline footer-social mb-0">
+                    <li class="list-inline-item">
+                        <a href="https://discuss.ardupilot.org" aria-label="Discuss Forums" title="Discuss Forums">
+                            <i class="bi bi-chat-square-text" aria-hidden="true"></i></a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://ardupilot.org/discord" class="social-discord" aria-label="Discord" title="Discord" rel="nofollow">
+                            <i class="bi bi-discord" aria-hidden="true"></i></a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://github.com/ArduPilot" class="social-github" aria-label="GitHub" title="GitHub">
+                            <i class="bi bi-github" aria-hidden="true"></i></a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://www.facebook.com/groups/ArduPilot.org" class="social-facebook" aria-label="Facebook" title="Facebook"
+                           rel="nofollow">
+                            <i class="bi bi-facebook" aria-hidden="true"></i></a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://twitter.com/hashtag/Ardupilot?src=hash" class="social-x" aria-label="X (Twitter)"
+                           title="X (Twitter)">
+                            <i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://www.youtube.com/channel/UCtqkaA8BWDpISGNAfivUSHw" class="social-youtube" aria-label="YouTube"
+                           title="YouTube">
+                            <i class="bi bi-youtube" aria-hidden="true"></i></a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="https://www.instagram.com/explore/tags/ardupilot/?hl=en" class="social-instagram" aria-label="Instagram"
+                           title="Instagram">
+                            <i class="bi bi-instagram" aria-hidden="true"></i></a>
+                    </li>
+                </ul>
             </div>
-        </footer>
+
+            <nav class="col-lg-2 col-md-3 col-6" aria-labelledby="footer-vehicles">
+                <h2 class="footer-heading" id="footer-vehicles">Vehicles</h2>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="https://ardupilot.org/copter/index.html">Copter</a></li>
+                    <li><a href="https://ardupilot.org/plane/index.html">Plane</a></li>
+                    <li><a href="https://ardupilot.org/rover/index.html">Rover</a></li>
+                    <li><a href="https://ardupilot.org/sub/index.html">Sub</a></li>
+                    <li><a href="https://ardupilot.org/blimp/index.html">Blimp</a></li>
+                    <li><a href="https://ardupilot.org/antennatracker/index.html">Antenna Tracker</a></li>
+                </ul>
+            </nav>
+
+            <nav class="col-lg-2 col-md-3 col-6" aria-labelledby="footer-resources">
+                <h2 class="footer-heading" id="footer-resources">Resources</h2>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="https://ardupilot.org/ardupilot">Documentation</a></li>
+                    <li><a href="https://ardupilot.org/dev/index.html">Developers Guide</a></li>
+                    <li><a href="https://ardupilot.org/planner/index.html">Mission Planner</a></li>
+                    <li><a href="https://firmware.ardupilot.org">Firmware</a></li>
+                    <li><a href="https://custom.ardupilot.org">Custom Firmware</a></li>
+                    <li><a href="/ardupilot/docs/common-offline.html">Offline Docs</a></li>
+                </ul>
+            </nav>
+
+            <nav class="col-lg-2 col-md-3 col-6" aria-labelledby="footer-about">
+                <h2 class="footer-heading" id="footer-about">About</h2>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="https://ardupilot.org/ardupilot/docs/common-team.html">Team</a></li>
+                    <li><a href="https://ardupilot.org/ardupilot/docs/common-partners.html">Partners</a></li>
+                    <li><a href="https://ardupilot.org/dev/docs/common-history-of-ardupilot.html">History</a></li>
+                    <li><a href="https://ardupilot.org/dev/docs/events.html">Events</a></li>
+                    <li><a href="https://ardupilot.org/dev/docs/job-openings.html">Volunteer</a></li>
+                    <li><a href="https://ardupilot.org/ardupilot/docs/common-donation.html">Donate</a></li>
+                </ul>
+            </nav>
+
+            <nav class="col-lg-2 col-md-3 col-6" aria-labelledby="footer-support">
+                <h2 class="footer-heading" id="footer-support">Support</h2>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="https://ardupilot.org/ardupilot/docs/common-contact-us.html">Contact Us</a></li>
+                    <li><a href="https://ardupilot.org/ardupilot/docs/common-commercial-support.html">Commercial
+                        Support</a></li>
+                    <li><a href="https://discuss.ardupilot.org">Discuss Forums</a></li>
+                    <li><a href="https://ardupilot.org/dev/docs/ardupilot-discord-server.html">Developer Chat</a></li>
+                    <li><a href="https://ardupilot.org/dev/docs/gsoc.html">GSoC</a></li>
+                    <li><a href="https://ardupilot.org/ardupilot/docs/common-stores.html">Stores</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 py-3">
+            <p class="mb-0 text-center text-md-start">
+                &copy; 2009&ndash;<span id="footer-year">2026</span>
+                <a href="https://www.ardupilot.org/">ArduPilot.org</a>.
+                Released under the <a href="https://ardupilot.org/dev/docs/license-gplv3.html">GPLv3 licence</a>.
+            </p>
+            <a href="#" class="footer-top-link">Back to top <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+        </div>
     </div>
 </footer>
+<script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
