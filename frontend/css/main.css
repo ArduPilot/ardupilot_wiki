@@ -88,3 +88,169 @@ html {
 /* .navbar-nav li:hover .dropdown-menu {
     display: block;
 } */
+
+/* Footer */
+
+.site-footer {
+    --footer-accent: #2980b9;
+    --footer-accent-light: #5dade2;
+    --footer-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.95rem;
+    border-top: 3px solid var(--footer-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+.site-footer a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    transition: color 0.2s var(--footer-ease);
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+    color: var(--footer-accent-light);
+}
+
+.footer-logo {
+    max-height: 60px;
+    height: auto;
+    transition: transform 0.25s var(--footer-ease), filter 0.25s var(--footer-ease);
+}
+
+.site-footer a:hover .footer-logo,
+.site-footer a:focus-visible .footer-logo {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 6px rgba(93, 173, 226, 0.45));
+}
+
+.footer-text {
+    max-width: 26rem;
+}
+
+.footer-heading {
+    position: relative;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.footer-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 1.75rem;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--footer-accent);
+    transition: width 0.3s var(--footer-ease);
+}
+
+.site-footer nav:hover .footer-heading::after,
+.site-footer nav:focus-within .footer-heading::after {
+    width: 3rem;
+}
+
+.footer-links li + li {
+    margin-top: 0.5rem;
+}
+
+.footer-links a {
+    display: inline-block;
+    transition: color 0.2s var(--footer-ease), transform 0.2s var(--footer-ease);
+}
+
+.footer-links a::before {
+    content: "\203A";
+    display: inline-block;
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+    vertical-align: bottom;
+    transition: width 0.2s var(--footer-ease), opacity 0.2s var(--footer-ease);
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+    transform: translateX(2px);
+}
+
+.footer-links a:hover::before,
+.footer-links a:focus-visible::before {
+    width: 0.75em;
+    opacity: 1;
+}
+
+.footer-social .list-inline-item:not(:last-child) {
+    margin-right: 0.35rem;
+}
+
+.footer-social a {
+    --social-color: var(--footer-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 1.05rem;
+    transition: background 0.2s var(--footer-ease), color 0.2s var(--footer-ease),
+                transform 0.2s var(--footer-ease), box-shadow 0.2s var(--footer-ease);
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+    color: #fff;
+    background: var(--social-color);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.footer-social .social-discord   { --social-color: #5865f2; }
+.footer-social .social-github    { --social-color: #6e5494; }
+.footer-social .social-facebook  { --social-color: #1877f2; }
+.footer-social .social-x         { --social-color: #000; }
+.footer-social .social-youtube   { --social-color: #ff0000; }
+.footer-social .social-instagram {
+    --social-color: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(0, 0, 0, 0.2);
+    font-size: 0.875rem;
+}
+
+.footer-bottom .footer-top-link {
+    white-space: nowrap;
+}
+
+.footer-top-link .bi {
+    display: inline-block;
+    transition: transform 0.2s var(--footer-ease);
+}
+
+.footer-top-link:hover .bi,
+.footer-top-link:focus-visible .bi {
+    transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-footer *,
+    .site-footer *::before,
+    .site-footer *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
