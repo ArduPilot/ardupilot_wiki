@@ -22,7 +22,7 @@ BLITZ MINI
 
 BLITZ MINI STACK
 
-*above image and some content courtesy of* `iFlight <http://https://www.iflight.com>`__
+*above image and some content courtesy of* `iFlight <https://www.iflight.com>`__
 
 Where to Buy
 ============
