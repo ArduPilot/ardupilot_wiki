@@ -50,7 +50,7 @@ The :ref:`FS_OPTIONS<FS_OPTIONS>` parameter is a bitmask parameter to select one
 
 - bit 0 set: Continue if in auto mode on :ref:`Radio Failsafe <radio-failsafe>`
 - bit 1 set: Continue if in auto mode on :ref:`Ground Control Station Failsafe<gcs-failsafe>`
-- bit 2 set: Continue if in guided mode :ref:`Radio Failsafe <radio-failsafe>`
+- bit 2 set: Continue if in guided or follow mode on :ref:`Radio Failsafe <radio-failsafe>`
 - bit 3 set: Continue if landing on any failsafe
 - bit 4 set: Continue in pilot control on :ref:`Ground Control Station Failsafe<gcs-failsafe>`
 - bit 5 set: Release gripper during failsafe handling
