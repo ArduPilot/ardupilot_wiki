@@ -9,6 +9,7 @@ Introduction to Sub
    :hidden:
 
    common-use-cases-and-applications
+   water
 
 Sub is an advanced open-source autopilot system for submersible ROVs (Remote Operated Vehicle) that supports multiple vehicle configurations. It offers a variety of operating modes from fully manual to fully autonomous, and is designed to be safe, feature-rich, open-ended, and easy to use even for novice users. 
 
