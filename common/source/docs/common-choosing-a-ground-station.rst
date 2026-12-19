@@ -183,7 +183,7 @@ A mobile app for Android and iOS is described under :ref:`Mobile GCSs <common-ch
 CORV GCS
 --------
 
-Desktop GCS with a 3D view of the terrain. Also connects to INAV and Betaflight boards.
+Desktop GCS for ArduPilot over MAVLink, with a 3D view of the terrain. It also connects to INAV and Betaflight boards over MSP.
 
 -  **Platform**: Windows, Mac OS X, Linux
 -  **Licence**: `Open source <https://github.com/Xarin94/Corv-GCS/blob/main/LICENSE>`__
