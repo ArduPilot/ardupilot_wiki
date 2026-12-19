@@ -1092,7 +1092,7 @@ Move to the next command when the desired altitude is reached.
    :header: "Command Field", "Mission Planner Field", "Description"
    :widths: auto
 
-   **param1**,            TBD, "Climb or Descend (0 = Neutral, command completes when within 5m of this command's altitude, 1 = Climbing, command completes when at or above this command's altitude, 2 = Descending, command completes when at or below this command's altitude."
+   **param1**,            Action, "Climb or Descend (0 = Neutral, command completes when within 5m of this command's altitude, 1 = Climbing, command completes when at or above this command's altitude, 2 = Descending, command completes when at or below this command's altitude."
    :unsupported:`param2`, ,    Empty
    :unsupported:`param3`, ,    Empty
    :unsupported:`param4`, ,    Empty
