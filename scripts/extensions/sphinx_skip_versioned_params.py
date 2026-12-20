@@ -12,6 +12,7 @@ import re
 
 from sphinx.application import Sphinx
 from sphinx.environment import BuildEnvironment
+from sphinx.transforms import SphinxTransform
 
 logger = logging.getLogger(__name__)
 
@@ -28,38 +29,40 @@ def is_versioned_param_file(docname: str) -> bool:
     return bool(VERSIONED_PARAM_PATTERN.search(docname))
 
 
-def skip_versioned_labels(app: Sphinx, env: BuildEnvironment, docname: str) -> None:
+def skip_versioned_labels(app: Sphinx, env: BuildEnvironment, docname: str,
+                          doctree) -> None:
     """
-    Called after a document is read. Removes labels from versioned parameter files
-    to prevent them from being registered in the global label registry.
+    Prevent cross-reference labels in a versioned parameter file from being
+    registered in the standard domain (runs before SphinxDomains at 850).
     """
+    if not is_versioned_param_file(docname):
+        return
+    if logger.isEnabledFor(logging.DEBUG):
+        count = sum(1 for explicit in doctree.nametypes.values() if explicit)
+        if count:
+            logger.debug("Skipped %d labels for versioned file: %s", count, docname)
+    doctree.nametypes.clear()
+
+
+class SkipVersionedLabels(SphinxTransform):
+    """Skip standard-domain label registration for versioned parameter files."""
+
+    # Run just before SphinxDomains (850) so labels are never registered.
+    default_priority = 840
+
+    def apply(self, **kwargs) -> None:
+        if is_versioned_param_file(self.env.docname):
+            skip_versioned_labels(self.app, self.env, self.env.docname, self.document)
+
+
+def skip_versioned_from_search(app: Sphinx, doctree) -> None:
+    """
+    Exclude versioned parameter pages from the Sphinx search index via
+    env.metadata['nosearch'], which StandaloneHTMLBuilder.index_page() checks.
+    """
+    docname = app.env.docname
     if is_versioned_param_file(docname):
-        # Remove all labels registered for this document
-        labels_to_remove = []
-        if hasattr(env, 'domaindata') and 'std' in env.domaindata:
-            std_domain = env.domaindata['std']
-            if 'labels' in std_domain:
-                for label, (doc, _, _) in list(std_domain['labels'].items()):
-                    if doc == docname:
-                        labels_to_remove.append(label)
-
-                for label in labels_to_remove:
-                    del std_domain['labels'][label]
-                    if 'anonlabels' in std_domain and label in std_domain['anonlabels']:
-                        del std_domain['anonlabels'][label]
-
-        if labels_to_remove:
-            logger.debug(f"Skipped {len(labels_to_remove)} labels for versioned file: {docname}")
-
-
-def skip_versioned_from_search(app: Sphinx, pagename: str, templatename: str,
-                               context: dict, doctree) -> None:
-    """
-    Exclude versioned parameter pages from search index to reduce index size.
-    """
-    if is_versioned_param_file(pagename):
-        # Mark page to be excluded from search
-        context['nosearch'] = True
+        app.env.metadata[docname]['nosearch'] = ''
 
 
 def env_get_outdated_handler(app: Sphinx, env: BuildEnvironment,
@@ -78,34 +81,17 @@ def env_get_outdated_handler(app: Sphinx, env: BuildEnvironment,
 
     total_versioned = len(versioned_added) + len(versioned_changed)
     if total_versioned > 0:
-        logger.info(f"Versioned params: {len(versioned_added)} new, {len(versioned_changed)} changed")
+        logger.info("Versioned params: %d new, %d changed", len(versioned_added), len(versioned_changed))
 
     return []  # Don't add any additional outdated docs
 
 
 def setup(app: Sphinx) -> dict:
     """Setup the Sphinx extension."""
-
-    # Hook after document is read to remove labels
-    app.connect('doctree-read', lambda app, doctree: None)  # Placeholder
+    app.add_transform(SkipVersionedLabels)
+    # MetadataCollector runs on doctree-read at default priority 500.
+    app.connect('doctree-read', skip_versioned_from_search, priority=900)
     app.connect('env-get-outdated', env_get_outdated_handler)
-
-    # Hook to skip search indexing for versioned files
-    app.connect('html-page-context', skip_versioned_from_search)
-
-    # Use source-read to track which files are versioned params
-    def mark_versioned_file(app, docname, source):
-        if is_versioned_param_file(docname):
-            if not hasattr(app.env, '_versioned_param_files'):
-                app.env._versioned_param_files = set()
-            app.env._versioned_param_files.add(docname)
-
-    app.connect('source-read', mark_versioned_file)
-
-    # After reading, clean up labels
-    app.connect('doctree-resolved', lambda app, doctree, docname:
-                skip_versioned_labels(app, app.env, docname)
-                if is_versioned_param_file(docname) else None)
 
     return {
         'version': '1.0',
