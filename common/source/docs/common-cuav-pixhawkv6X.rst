@@ -54,7 +54,7 @@ Specifications
 
 -  **Size and Dimensions**
 
-   - Heat disipating aluminum case
+   - Heat dissipating aluminum case
 
 .. image:: ../../../images/pixhawkv6x-size.jpg
 

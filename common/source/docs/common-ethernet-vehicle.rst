@@ -110,7 +110,7 @@ In order to display telemetry and communicate MAVLink commands to/from the GCS a
 
 - :ref:`NET_P2_TYPE<NET_P2_TYPE>` = 1 <-UDP Client
 
-rebooot for the params to show:
+reboot for the params to show:
 
 - :ref:`NET_P2_IP0<NET_P2_IP0>` = 192
 - :ref:`NET_P2_IP1<NET_P2_IP1>` = 168

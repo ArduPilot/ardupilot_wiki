@@ -17,7 +17,7 @@ Where to Buy
 
 XBee radios are available from
 `Sparkfun <https://www.sparkfun.com/categories/111>`__ and many other robotics
-stores globally.  Generally you will need two XBee radiios (one for the ground
+stores globally.  Generally you will need two XBee radios (one for the ground
 station and one for the vehicle) along with two different adapter boards.
 `One with a USB connection <https://www.sparkfun.com/products/11812>`__ for the
 ground station computer and `another with a serial connection

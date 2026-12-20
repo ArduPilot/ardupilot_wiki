@@ -12,7 +12,7 @@ XBStation 4G LTE BVLOS Kit
 Overview
 --------
 
-`XBStation <https://xbstation.com>`__ Kit is a plug and play hardware to transmites drone data and videos to ground stations or monitoring centers for BVLOS remote operations based on real-time 4G LTE connectivity.
+`XBStation <https://xbstation.com>`__ Kit is a plug and play hardware to transmits drone data and videos to ground stations or monitoring centers for BVLOS remote operations based on real-time 4G LTE connectivity.
 
 Features
 --------

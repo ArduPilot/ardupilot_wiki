@@ -13,7 +13,7 @@ Most autopilots include a barometer directly on the autopilot but attaching an e
 
 .. note::
 
-   Copter users can partially reduce the effect of air pressure disurbances by enabling :ref:`Ground Effect Compensation <Copter:ground-effect-compensation>`
+   Copter users can partially reduce the effect of air pressure disturbances by enabling :ref:`Ground Effect Compensation <Copter:ground-effect-compensation>`
 
 Where to Buy
 ------------

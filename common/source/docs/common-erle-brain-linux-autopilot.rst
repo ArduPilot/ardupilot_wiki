@@ -40,7 +40,7 @@ Some *Erle-Brain 2* features include:
 -  MAVProxy can automatically bridge MAVLink packets to your WiFi
    network.
 -  Sensors: Gravity sensor, gyroscope, digital compass, Pressure sensor
-   and tempertature sensor, ADC for battery sensing.
+   and temperature sensor, ADC for battery sensing.
 -  Optional WiFi and Bluetooth.
 -  Optional Camera: MP Fixed focus lens, 2592 x 1944 pixel static
    images, supports 1080p30, 720p60 and 640x480p60/90 video record.

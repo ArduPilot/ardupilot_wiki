@@ -176,7 +176,7 @@ Summary:
 
 -  Euan's highly developed QuadCopter had already delivered excellent
    service as a brushless gimbal stabilized photographic platform with
-   highly developed FPV cpability.
+   highly developed FPV capability.
 -  And now he has added several improvements.
 
    -  The camera mount has been replaced with better gimbals, bearings

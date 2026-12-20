@@ -15,7 +15,7 @@ The most important of these parameters is:
 - :ref:`ATC_ANGLE_MAX<ATC_ANGLE_MAX>`:  maximum lean angle
 
 - :ref:`ATC_ANG_LIM_TC <ATC_ANG_LIM_TC>`: Aircraft smoothing time
-- :ref:`ATC_INPUT_TC <ATC_INPUT_TC>`: Time to achieve 63% seady state pitch and roll attitude. Multiply by 3 to determine time to achieve steady state attitude.
+- :ref:`ATC_INPUT_TC <ATC_INPUT_TC>`: Time to achieve 63% steady state pitch and roll attitude. Multiply by 3 to determine time to achieve steady state attitude.
 - :ref:`PILOT_Y_RATE_TC <PILOT_Y_RATE_TC>`: Time to achieve 63% steady state yaw rate. Multiply by 3 to determine time to achieve steady state rate.
 
 

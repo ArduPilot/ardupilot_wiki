@@ -95,7 +95,7 @@ GPIOs
 
 The 5 AUX outputs can be used as GPIOs (relays, buttons, RPM etc). To use them you need to set the output’s SERVOx_FUNTION to -1. See `GPIOs <https://ardupilot.org/copter/docs/common-gpios.html#common-gpios>`_ page for more information
 
-The numburing of the GPIOs for PIN variables in Ardupilot is:
+The numbering of the GPIOs for PIN variables in Ardupilot is:
 
 - AUX1 50
 - AUX2 51

@@ -32,7 +32,7 @@ Specifications
 
 - **Sensors**
 
-   - 3x Accelerometers, 3x Gyroscopes, 3x Magnetometers, 3x Pressure sensorss
+   - 3x Accelerometers, 3x Gyroscopes, 3x Magnetometers, 3x Pressure sensors
    - GNSS, Rangefinders, Lidars, Optical Flow, Cameras
    - 3x-redundant IMU
    - Vibration dampening

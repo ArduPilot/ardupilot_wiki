@@ -62,5 +62,5 @@ video-stream-information.lua                Populate the VIDEO_STREAM_INFORMATIO
 sport_aerobatics.lua(in Aerobatics subdir)  Autonomous rate based aerobatics
 throttle_kill.lua                           Forces servo channel below min to kill engines like turbines via switch
 winch-control.lua                           Allows the winch to be deployed or retracted using an auxiliary switch
-x-quad-cg-allocation.lua                    Scriptable control allocation matrix to request asymmeterical front and back thrust
+x-quad-cg-allocation.lua                    Scriptable control allocation matrix to request asymmetrical front and back thrust
 ==========================================  ===========
