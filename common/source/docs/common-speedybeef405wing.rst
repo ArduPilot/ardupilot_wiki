@@ -7,7 +7,7 @@ SpeedyBeeF405WING/ Wing Mini
 The SpeedyBeeF405wing/Wing Mini integrates all the highly desired features for a Plane autopilot:
 
 - Sufficient outputs for QuadPlane applications as well as normal complex Fixed Wing applications
-- Full peripheral capabiliy: GPS/Compass/Analog or Digital Airspeed/SBUS,PPM or Serial RC/HD Video/Rangefinders,etc.
+- Full peripheral capability: GPS/Compass/Analog or Digital Airspeed/SBUS,PPM or Serial RC/HD Video/Rangefinders,etc.
 - JST-GH connectors for most peripherals, Dupont connectors for motor/servo and serial RC
 - Integrated current and voltage monitors
 - Integrated OSD or HD Video

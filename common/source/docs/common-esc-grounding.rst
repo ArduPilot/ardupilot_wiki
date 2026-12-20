@@ -49,4 +49,4 @@ So what does all that mean from a practical standpoint…
 ESC BEC Considerations
 ======================
 
-Smaller vehicels often employ autopilots that have integrated power supplies for attached servos. ESCs used in these smaller vehicles often also provide their own BEC for powering servos in receiver only base systems. It is recommended to not attach the ESC's BEC leads to the autopilot's servo supply rail if it provides its own supply.
+Smaller vehicles often employ autopilots that have integrated power supplies for attached servos. ESCs used in these smaller vehicles often also provide their own BEC for powering servos in receiver only base systems. It is recommended to not attach the ESC's BEC leads to the autopilot's servo supply rail if it provides its own supply.

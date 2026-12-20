@@ -65,7 +65,7 @@ the open-ended cable included with the sensor.
 +------------------------+-----------------------+
 
 .. note:: Do not power from autopilot port, unless port is known to have sufficient current capability. If this is the case just connect the SCL/SDA lines from the rangefinder to the autopilot's I2C signals of the same name. 
-.. note:: some of these rangefinders consume over 100ma of current and should NOT be powered from the autopliots's I2C port, but from an external 5V regulated supply source.
+.. note:: some of these rangefinders consume over 100ma of current and should NOT be powered from the autopilot's I2C port, but from an external 5V regulated supply source.
 .. note:: For more information please visit this `link <https://www.terabee.com/connection-to-pixhawk-autopilots-teraranger-evo/>`__ 
 
 Setup in Mission Planner

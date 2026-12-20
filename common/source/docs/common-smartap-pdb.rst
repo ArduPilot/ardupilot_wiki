@@ -21,7 +21,7 @@ Specifications
 
 - Size: 65x65 mm, four 3mm mounting holes
 - Input voltage up to 60 Volts (14S)
-- Capability to handle extremenly high currents (peak current up to 400A)
+- Capability to handle extremely high currents (peak current up to 400A)
 - Power input from the main battery, possibility to connect up to 4 independent batteries
 - 12 pairs of pads (6 on top, 6 on bottom) for powering up to 12 motors (all possible airframe configurations supported)
 - Integrated voltage and current sensors with L/C filters

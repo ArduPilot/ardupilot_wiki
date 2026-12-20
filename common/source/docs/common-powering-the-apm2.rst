@@ -363,7 +363,7 @@ power it with your on board power system, which is usually your LiPo
 battery going through an ESC or the Power Module. In the case of a
 multicopter, this can come through your Power Distribution Board (PDB),
 which will break out the 5V output from the one of the electronic speed
-controls (ESCs) or the Power module which is wored directly to the
+controls (ESCs) or the Power module which is wired directly to the
 battery.
 
 In the picture below, the red and black wires are the 5b    m hV power

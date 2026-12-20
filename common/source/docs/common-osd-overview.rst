@@ -140,7 +140,7 @@ User Programmable Warnings
 Several user defined warnings can be set which will flash the respective osd panel item when warning level is reached or exceeded
 
 - :ref:`OSD_W_BATVOLT<OSD_W_BATVOLT>` - Blinks battery voltage panel if less than this value. 0-100V with up tenth volt precision
-- :ref:`OSD_W_RSSI<OSD_W_RSSI>` - Blinks rssi panel if less than this integet percentage value. 0-99%
+- :ref:`OSD_W_RSSI<OSD_W_RSSI>` - Blinks rssi panel if less than this integer percentage value. 0-99%
 - :ref:`OSD_W_NSAT<OSD_W_NSAT>` - Blinks #Sat panel if less than this number. 0-30
 
 List of OSD Panels

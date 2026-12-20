@@ -135,7 +135,7 @@ Parameter Settings:
 - :ref:`H_SW2_TYPE<H_SW2_TYPE>` - Swashplate type for right rotor head
 - :ref:`H_SW2_COL_DIR<H_SW2_COL_DIR>` - Swashplate collective direction for right rotor head
 - :ref:`H_SW2_LIN_SVO<H_SW2_LIN_SVO>` - Enables linear servo feature for right rotor head
-- :ref:`H_YAW_REV_EXPO<H_YAW_REV_EXPO>` - Yaw revereser smoothing exponent, smoothen transition near zero collective region. Increase this parameter to shink smoothing range. Set to -1 to disable reverser.
+- :ref:`H_YAW_REV_EXPO<H_YAW_REV_EXPO>` - Yaw reverser smoothing exponent, smoothen transition near zero collective region. Increase this parameter to shrink smoothing range. Set to -1 to disable reverser.
 
 These are only needed for the left swashplate if :ref:`H_SW_TYPE<H_SW_TYPE__AP_MotorsHeli_Dual>` is set to H3 Generic.
 
@@ -181,7 +181,7 @@ Parameter Settings:
 - :ref:`H_SW2_TYPE<H_SW2_TYPE>` - Swashplate type for clockwise rotor head
 - :ref:`H_SW2_COL_DIR<H_SW2_COL_DIR>` - Swashplate collective direction for clockwise rotor head
 - :ref:`H_SW2_LIN_SVO<H_SW2_LIN_SVO>` - Enables linear servo feature for clockwise rotor head
-- :ref:`H_YAW_REV_EXPO<H_YAW_REV_EXPO>` - Yaw revereser smoothing exponent, smoothen transition near zero collective region. Increase this parameter to shink smoothing range. Set to -1 to disable reverser.
+- :ref:`H_YAW_REV_EXPO<H_YAW_REV_EXPO>` - Yaw reverser smoothing exponent, smoothen transition near zero collective region. Increase this parameter to shrink smoothing range. Set to -1 to disable reverser.
 
 
 These are only needed for the counter clockwise swashplate if :ref:`H_SW_TYPE<H_SW_TYPE__AP_MotorsHeli_Dual>` is set to H3 Generic.

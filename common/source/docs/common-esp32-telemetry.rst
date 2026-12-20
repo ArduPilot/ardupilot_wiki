@@ -151,7 +151,7 @@ To connect using a USB cable:
 - Connect the ESP32 to the PC using a USB cable
 - Start the GCS (e.g. Mission Planner, QGC) and connect to the COM port
 
-For use with Mission Planner it may be neessary to check the Config, Planner, "Disable RTS reset on ESP32 SerialUSB" checkbox as shown below
+For use with Mission Planner it may be necessary to check the Config, Planner, "Disable RTS reset on ESP32 SerialUSB" checkbox as shown below
 
 .. image:: ../../../images/esp32-dronebridge-mp-option.png
     :target: ../_images/esp32-dronebridge-mp-option.png

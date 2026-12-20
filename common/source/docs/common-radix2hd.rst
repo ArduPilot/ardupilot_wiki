@@ -41,7 +41,7 @@ Specifications
    -  CAN Bus port
    -  7x UARTs/serial for GPS and other peripherals. UART6 RX and TX can be re-tasked as the 9th and 10th PWM outputs
    -  I2C port for external compass, airspeed, etc.
-   -  microSDCard for program firmward, logging, etc.
+   -  microSDCard for program firmware, logging, etc.
    -  USB-C port
    -  Analog Current sense input
    -  Buzzer output

@@ -33,7 +33,7 @@ What will happen when the failsafe triggers?
 Testing
 =======
 
-Follow the instructions below to test in the simulator or on a real vehicle.  If testing on a real vehicle be ready to re-take control in a manul mode (e.g. :ref:`Stabilize <stabilize-mode>` or :ref:`AltHold <altholdmode>`)
+Follow the instructions below to test in the simulator or on a real vehicle.  If testing on a real vehicle be ready to re-take control in a manual mode (e.g. :ref:`Stabilize <stabilize-mode>` or :ref:`AltHold <altholdmode>`)
 
 - Set :ref:`RC9_OPTION <RC9_OPTION>` to 65 to allow disabling the GPS from an :ref:`auxiliary switch <common-auxiliary-functions>` (any RC input channel may be used)
 - Arm and fly the vehicle in any mode that requires GPS (e.g. :ref:`Loiter <loiter-mode>`, :ref:`Guided <ac2_guidedmode>`, :ref:`Auto <auto-mode>`, etc)

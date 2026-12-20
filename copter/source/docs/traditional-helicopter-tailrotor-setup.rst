@@ -53,7 +53,7 @@ There are several parameters that provide the ability to linearize the thrust pr
 - :ref:`H_DDFP_BAT_V_MAX<H_DDFP_BAT_V_MAX>` - Battery voltage compensation maximum voltage (voltage above this will have no additional scaling effect on thrust). Recommend 4.2 * cell count, 0 = Disabled. Default = 0.
 - :ref:`H_DDFP_BAT_V_MIN<H_DDFP_BAT_V_MIN>` - Battery voltage compensation minimum voltage (voltage below this will have no additional scaling effect on thrust). Recommend 3.3 * cell count, 0 = Disabled. Default = 0.
 
-These parameters should be set similarly to how Copter's motor scaling parameterss are setup. See :ref:`Copters Motor Thrust Scaling <motor-thrust-scaling>` document for more information.
+These parameters should be set similarly to how Copter's motor scaling parameters are setup. See :ref:`Copters Motor Thrust Scaling <motor-thrust-scaling>` document for more information.
 
 These Tail Type Connections are summarized below:
 

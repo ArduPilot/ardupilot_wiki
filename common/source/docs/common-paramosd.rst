@@ -136,7 +136,7 @@ where
 - :code:`FAILSAFE_ACTION_2` (plane: long failsafe actions; copter: battery failsafe actions)
 - :code:`NONE`
 
-:code:`MIN` allows to set a lower limit to the setteable range
+:code:`MIN` allows to set a lower limit to the settable range
 
 :code:`MAX` allows to limit the settable range's maximum
 
