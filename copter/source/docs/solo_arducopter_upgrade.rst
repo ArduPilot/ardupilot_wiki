@@ -216,7 +216,7 @@ Value   Meaning
 =====   =======
 
 =====   =======
-:ref:`LOG_DISARMED <LOG_DISARMED>` enables and disables dataflash (\*.bin) logging when the Solo is disarmed.  It is currently enabled by default since it can be very useful for testing and troubleshooting. But it does result in large and often unnecessary logs.  If you are comfortable and confident in your Solo, you disable logging while disarmed.  The dataflash logs will be much cleaner and less voluminous.
+:ref:`LOG_DISARMED <LOG_DISARMED>` enables and disables dataflash (\*.bin) logging when the Solo is disarmed.  It is currently enabled by default since it can be very useful for testing and troubleshooting. But it does result in large and often unnecessary logs.  If you are comfortable and confident in your Solo, you can disable logging while disarmed.  The dataflash logs will be much cleaner and less voluminous.
 ---------------
 Value   Meaning
 =====   =======
