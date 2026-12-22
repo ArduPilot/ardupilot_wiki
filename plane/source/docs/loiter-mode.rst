@@ -13,6 +13,7 @@ navigation tuning. As with :ref:`Return To Launch (RTL) <rtl-mode>` and
 using stick mixing, if enabled.
 
 If :ref:`FLIGHT_OPTIONS<FLIGHT_OPTIONS>` bit 12 is set (+4096 to value) and :ref:`STICK_MIXING<STICK_MIXING>` is set to 1, then altitude of the loiter can be changed using the pitch stick, as in FBWB mode.
+This option can cause a problem with :ref:`LOITER to QLAND mode<loiter-to-qland-mode>` in firmware versions before 4.8. See the warning on that page.
 
 .. warning::
 
