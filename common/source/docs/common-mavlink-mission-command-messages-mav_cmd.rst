@@ -681,7 +681,7 @@ will restart).
 
    :unsupported:`param1`,        ,         Empty
    :unsupported:`param2`,        ,         Empty
-   **param3**,                   Dir 1=CW, "Radius around waypoint, in meters. Specify as a positive value to loiter clockwise, as a negative to move counter-clockwise."
+   **param3**,                   Radius,   "Loiter radius and direction. Radius in meters. Positive values specify clockwise, negative values specify counter-clockwise. A value of zero or ±1 uses :ref:`WP_LOITER_RAD<WP_LOITER_RAD>` for the radius. For zero or +1, a negative :ref:`WP_LOITER_RAD<WP_LOITER_RAD>` gives a counter-clockwise loiter."
    :unsupported-strong:`param4`, ,         Desired yaw angle.
    **param5**,                   Lat,      "Target latitude. If zero, the vehicle will loiter at the current latitude."
    **param6**,                   Lon,      "Target longitude. If zero, the vehicle will loiter at the current longitude."
@@ -763,7 +763,7 @@ and then proceed to the next command upon intersection of the course to it with 
 for the parameter will be used. Fractional turns between 0 and 1 are supported, while turns greater than 1 must be integers.
 
 The radius of the circle is controlled by the
-command parameter. A radius of 0 will result in :ref:`WP_LOITER_RAD<WP_LOITER_RAD>` being used as the radius. Negative radius values result in counter-clockwise turns instead of clockwise turns. Radius values over 255 meters will be rounded down to the nearest 10 meter mark. Once the number of turns is completed, continue to loiter until heading
+command parameter. A radius of 0 or ±1 will result in :ref:`WP_LOITER_RAD<WP_LOITER_RAD>` being used as the radius. Negative radius values result in counter-clockwise turns instead of clockwise turns. Radius values over 255 meters will be rounded down to the nearest 10 meter mark. Once the number of turns is completed, continue to loiter until heading
 points to next nav waypoint. If XTrack Tangent param =1, proceed directly to next waypoint, otherwise, track to
 the path in a line between the waypoint centers. =1.
 
@@ -775,7 +775,7 @@ the path in a line between the waypoint centers. =1.
 
    **param1**,            Turns,          Number of turns (N x 360°)
    :unsupported:`param2`, ,               Empty
-   **param3**,            Radius,         Loiter radius around the waypoint. Units are in meters. Values over 255 will be rounded to units of 10 meters. and values greater than 2550 will be clamped to 2550 m. Negative values indicate counter-clockwise turns. A value of zero will use WP_LOITER_RAD
+   **param3**,            Radius,         "Loiter radius and direction. Radius in meters. Positive values specify clockwise, negative values specify counter-clockwise. A value of zero or ±1 uses :ref:`WP_LOITER_RAD<WP_LOITER_RAD>` for the radius. For zero or +1, a negative :ref:`WP_LOITER_RAD<WP_LOITER_RAD>` gives a counter-clockwise loiter. Magnitudes over 255 are rounded down to a multiple of 10 meters, and limited to 2550 meters."
    **param4**,            XTrack Tangent, "Determines which line the aircraft will track after exiting the loiter. If 0, track the line from the center of the circle to the next waypoint. If 1, track the line tangent to the circle to the next waypoint."
    **param5**,            Lat,            "Target latitude. If zero, the vehicle will loiter at the current latitude."
    **param6**,            Lon,            "Target longitude. If zero, the vehicle will loiter at the current longitude."
@@ -1323,7 +1323,7 @@ the path in a line between the waypoint centers.
    :widths: auto
 
    :unsupported-strong:`param1`, ,               Empty
-   **param2**,                   Radius,         "Radius in meters. If positive loiter clockwise, negative counter-clockwise, 0 means no change to standard loiter."
+   **param2**,                   Radius,         "Loiter radius and direction. Radius in meters. Positive values specify clockwise, negative values specify counter-clockwise. A value of zero or ±1 uses :ref:`WP_LOITER_RAD<WP_LOITER_RAD>` for the radius. For zero or +1, a negative :ref:`WP_LOITER_RAD<WP_LOITER_RAD>` gives a counter-clockwise loiter."
    :unsupported:`param3`,        ,               Empty
    param4,                       XTrack Tangent, "Determines which line the aircraft will track after exiting the loiter. If 0, track the line from the center of the circle to the next waypoint. If 1, track the line tangent to the circle to the next waypoint."
    **param5**,                   Lat,            Latitude.
