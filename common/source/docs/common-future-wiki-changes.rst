@@ -45,6 +45,9 @@ New Board Support
 - Lectron Pi5, see https://github.com/ArduPilot/ardupilot_wiki/pull/8419
 - AET H743-Basic V2, see https://github.com/ArduPilot/ardupilot_wiki/pull/8421
 - Lumenier LUX H743-NDAA, see https://github.com/ArduPilot/ardupilot_wiki/pull/8422
+- ZeroOneX9, see https://github.com/ArduPilot/ardupilot_wiki/pull/8448
+- BBL-Ei-1, see https://github.com/ArduPilot/ardupilot_wiki/pull/8449
+- ZP-MH743, see https://github.com/ArduPilot/ardupilot_wiki/pull/8450
 
 New Peripheral Support
 ======================
@@ -93,6 +96,11 @@ New Features
 - A return via DO_RETURN_PATH_START now flies to the closest point on the return path and follows the leg from there, instead of flying to the waypoint at the end of the closest leg, see https://github.com/ArduPilot/ardupilot_wiki/pull/8375
 - ARKV6X-bdshot firmware now has Bi-Directional DShot on outputs 1-6 instead of 1-4, see https://github.com/ArduPilot/ardupilot_wiki/pull/8408
 - Read-only TEMPn_DEV_ID parameter identifies each temperature sensor by bus type, bus, address and sensor type, and is zero if the sensor was not detected (analog sensors use the pin number as the address, so are nonzero whenever a valid TEMPn_PIN is set), see https://github.com/ArduPilot/ardupilot_wiki/pull/8426
+- An FFT_MINHZ that is not below FFT_MAXHZ, or is too high for the FFT sample rate, is now reported as a pre-arm failure instead of risking a crash on every boot, see https://github.com/ArduPilot/ardupilot_wiki/pull/8452
+- Morakot firmware has new OSD and battery monitor defaults to recheck and new compass orientations that need every compass in use recalibrated after upgrading, DroneCAN enabled by default, a serial LED output, GPIO numbers for all outputs, and BMP581 barometer support, see https://github.com/ArduPilot/ardupilot_wiki/pull/8453
+- Selecting an EKF source set is now refused when EK3_SRC_OPTIONS bit 3 (a source set per core) is set, instead of being accepted with no effect, see https://github.com/ArduPilot/ardupilot_wiki/pull/8454
+- INS_ENABLE_MASK bits now match fixed IMU slots on CubeOrangePlus and fixed IMU parts on AcctonGodwit GA1, so work out any saved value other than 127 again from the new bits instead of re-entering the old number; CubeOrangePlus also supports the LSM6DSK320X in each IMU slot, see https://github.com/ArduPilot/ardupilot_wiki/pull/8456
+- SmartAudio, Tramp and CRSF VTX changes are now resent until the VTX reports them, except that a frequency or power rejected by a SmartAudio or Tramp VTX gives a warning and is not retried until another value is selected or the VTX is unlocked or restarted. Channel or power changes made with the VTX's own button are changed back to match the ``VTX_`` parameters, but SmartAudio may not do this until the next change ArduPilot sends, see https://github.com/ArduPilot/ardupilot_wiki/pull/8460
 
 [site wiki="plane"]
 - Rangefinder engagement distance, see https://github.com/ArduPilot/ardupilot_wiki/pull/7559
@@ -105,6 +113,7 @@ New Features
 - AUTOLAND now limits bank angle to LEVEL_ROLL_LIMIT during the flare, as AUTO mode landings do, see https://github.com/ArduPilot/ardupilot_wiki/pull/8262
 - The Glide failsafe action and emergency landing switch (RCx_OPTION 157) now switch to a dedicated GLIDE mode (27) instead of FBWA at zero throttle, see https://github.com/ArduPilot/ardupilot_wiki/pull/8318
 - planedaa.lua script applet adds Detect-Alert-Avoid steering around geofences and ADS-B/MAVLink traffic, see https://github.com/ArduPilot/ardupilot_wiki/pull/8346
+- LOITER to QLAND now descends to Q_RTL_ALT before switching to QLAND when FLIGHT_OPTIONS bit 12 (loiter altitude control) is set, instead of switching at the entry altitude, see https://github.com/ArduPilot/ardupilot_wiki/pull/8459
 [/site]
 [site wiki="copter"]
 - Ability to abort flip using aux switch low, see https://github.com/ArduPilot/ardupilot_wiki/pull/7759
@@ -124,6 +133,7 @@ New Features
 - Dijkstra's path planning now plans fence entry and exit points when the vehicle or its destination is outside the fence, see https://github.com/ArduPilot/ardupilot_wiki/pull/8349
 - FENCE_ACTION = 9 switches to Auto RTL (DO_RETURN_PATH_START or DO_LAND_START), falling back to RTL and then LAND, see https://github.com/ArduPilot/ardupilot_wiki/pull/8377
 - FENCE_OPTIONS bit 0 (disable mode change until the fence breach is cleared) is no longer used by Copter, so failsafe and pilot mode changes are no longer blocked during fence recovery, see https://github.com/ArduPilot/ardupilot_wiki/pull/8380
+- EK3_MAG_CAL = 8 lets EKF3 do its final in-flight yaw reset after a descent as well as a climb, for vehicles dropped in Throw mode, see https://github.com/ArduPilot/ardupilot_wiki/pull/8455
 [/site]
 [site wiki="rover"]
 - Follow: changing FOLL_SYSID now discards the previous lead vehicle's state, and FOLL_SYSID = 0 no longer adopts the first vehicle seen, see https://github.com/ArduPilot/ardupilot_wiki/pull/8061
