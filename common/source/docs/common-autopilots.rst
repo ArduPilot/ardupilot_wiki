@@ -112,6 +112,7 @@ Closed Hardware
     Atlas-Control <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Atlas-Control/README.md>
     AtomRC F405-NAVI <common-atomrcf405-navi>
     AtomRC F405-NAVI-Deluxe <common-atomrcf405-navi-deluxe>
+    BBL-Ei-1 <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/BBL-Ei-1/README.md>
     BCubeF745v2 <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/BCubeF745v2/README.md>
     BetaFPV F405 family <common-betafpvf405>
     BrahmaF4 <common-brahmaf4>
