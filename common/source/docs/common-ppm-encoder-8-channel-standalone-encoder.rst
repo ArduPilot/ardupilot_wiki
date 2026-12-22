@@ -26,7 +26,7 @@ designed from scratch to enhance performance and robustness, and to
 better accommodate our product needs now and in the future. Firmware for
 Plane (and Rover) can be `downloaded here <https://download.ardupilot.org/downloads/wiki/advanced_user_tools/ArduPPM_v2.3.16_ATMega328p_for_ArduPlane.hex_.zip>`__.
 Firmware for Copter can be `downloaded here <https://download.ardupilot.org/downloads/wiki/advanced_user_tools/ArduPPM_v2.3.16_ATMega328p_for_ArduCopter.hex_.zip>`__.
-(The source code, while not necessary if using the compiled code, \ `can be found here <https://github.com/ArduPilot/ardupilot/blob/master/Tools/ArduPPM/Libraries/PPM_Encoder.h>`__.)
+(The source code, while not necessary if using the compiled code, \ `can be found at the Copter-3.6 tag <https://github.com/ArduPilot/ardupilot/blob/Copter-3.6/Tools/ArduPPM/Libraries/PPM_Encoder.h>`__.)
 
 Setup Manual
 ============
@@ -62,8 +62,10 @@ the old version (before ArduPPM). For most cases, ArduPPM did solve
 them.   ArduPPM is the official name for the newer generation firmwares.
 It has been designed from scratch with reliability as a top priority.
 The official release of the encoder firmware is in the Downloads section
-as ArduPPM_Vx.x.xx_ATMega328p.hex. The official source code is in the
-`Git repository here <https://github.com/ArduPilot/ardupilot/tree/master/Tools/ArduPPM>`__.
+as ArduPPM_Vx.x.xx_ATMega328p.hex. The source code (removed from the
+current ArduPilot repo since this hardware is obsolete) is archived in
+the Git repository at the `Copter-3.6 tag
+<https://github.com/ArduPilot/ardupilot/tree/Copter-3.6/Tools/ArduPPM>`__.
 The standalone PPM Encoder needs the ATMega328p version.   To flash,
 connect the PPM Encoder to an AVR programmer such as the AVRISP mkII:
 

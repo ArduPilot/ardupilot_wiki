@@ -35,9 +35,8 @@ What you need
 -  USB cable
 -  Download and install Flip,
    click \ `**here**. <http://www.atmel.com/tools/FLIP.aspx>`__ - The firmware (HEX file) you want to load can be `downloaded here <https://download.ardupilot.org/downloads/wiki/advanced_user_tools/ArduPPM_v2.3.16_ATMega32U2.hex_.zip>`__.
--  *(The source code, while not necessary if using the compiled code,
-   `**can be found
-   here** <https://github.com/ArduPilot/ardupilot/blob/master/Tools/ArduPPM/Libraries/PPM_Encoder.h>`__.)*
+-  *(The source code, while not necessary if using the compiled code,*
+   `can be found at the Copter-3.6 tag <https://github.com/ArduPilot/ardupilot/blob/Copter-3.6/Tools/ArduPPM/Libraries/PPM_Encoder.h>`__ *.)*
 
 Putting the Atmega32U2 into programming (DFU) mode
 ==================================================
