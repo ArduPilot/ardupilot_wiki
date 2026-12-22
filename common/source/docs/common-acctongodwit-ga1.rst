@@ -57,6 +57,40 @@ Specifications
 * 92.2 (L) x 51.2 (W) x 28.3 (H) mm
 * 77.6g (carrier board with IMU)
 
+Disabling IMUs
+==============
+All IMUs are enabled by default (:ref:`INS_ENABLE_MASK<INS_ENABLE_MASK>` = 127). Each part that can be fitted has one bit in the mask:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Bit
+     - IMU
+   * - 0
+     - SPI2 (heated) ICM-42688-P / ICM-45686 / ICM-56686
+   * - 1
+     - SPI2 (heated) LSM6DSK320X
+   * - 2
+     - BMI088
+   * - 3
+     - SPI1 ICM-42688-P / ICM-45686 / ICM-56686
+   * - 4
+     - SPI1 LSM6DSK320X
+
+To disable one IMU, whichever part is fitted, set :ref:`INS_ENABLE_MASK<INS_ENABLE_MASK>` to:
+
+* 28 to disable the heated SPI2 IMU
+* 123 to disable the BMI088
+* 103 to disable the SPI1 IMU
+
+.. note:: These bits assume no external AHRS is used as an IMU, which standard firmware for this board does not support. On a custom build that uses one, it takes bit 0 and every bit above moves up by one.
+
+After changing the mask, reboot. If the number or order of the IMUs changes, arming is stopped with "3D Accel calibration needed" until you do a full accelerometer calibration and reboot again. Do this after any such change even if the message does not appear, since the check may be turned off. ArduSub skips it by default. Also review the ``INS_TCALn``, ``INS_POSn`` and ``INS_USE``/``INS_USEn`` parameters and :ref:`EK3_IMU_MASK<EK3_IMU_MASK>`, since these are set by IMU number, and check that :ref:`EK3_PRIMARY<EK3_PRIMARY>` still selects the IMU you want from those enabled in :ref:`EK3_IMU_MASK<EK3_IMU_MASK>`.
+
+The IMU heater is controlled by the first onboard IMU detected, normally the heated SPI2 IMU. If that IMU is disabled or not detected, the heater follows the next onboard IMU detected instead.
+
+.. note:: These bits changed in firmware 4.8. If you saved a value other than 127, work it out again from the bits above after upgrading instead of re-entering the old number.
+
 Where to Buy
 ============
 * `Accton-IoT Godwit <https://www.accton-iot.com/godwit/>`_
