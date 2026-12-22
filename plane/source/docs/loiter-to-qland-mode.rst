@@ -14,4 +14,6 @@ This is useful as a Battery Failsafe action to VTOL land the vehicle with as lit
 
 The fixed wing loiter radius is set by :ref:`WP_LOITER_RAD<WP_LOITER_RAD>` and descent rate is :ref:`FBWB_CLIMB_RATE<FBWB_CLIMB_RATE>` until :ref:`Q_RTL_ALT<Q_RTL_ALT>` is reached, and when reached, it will switch to :ref:`QLAND mode <qland-mode>`.
 
+In firmware versions 4.8 and later, this descent is not affected by :ref:`FLIGHT_OPTIONS<FLIGHT_OPTIONS>` bit 12 (loiter altitude control), which applies only to :ref:`LOITER mode <loiter-mode>`.
+
 
