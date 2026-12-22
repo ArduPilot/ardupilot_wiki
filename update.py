@@ -32,6 +32,8 @@ Parameters files are fetched from autotest using requests
 
 """
 
+from __future__ import annotations
+
 import argparse
 import errno
 import filecmp
@@ -51,7 +53,6 @@ import time
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional
 from urllib.parse import urlparse
 
 import requests
@@ -256,7 +257,7 @@ def fetch_and_rename(fetchurl: str, target_file: str, new_name: str) -> None:
     os.replace(new_name, target_file)
 
 
-def fetch_url(fetchurl: str, fpath: Optional[str] = None, verbose: bool = True) -> None:
+def fetch_url(fetchurl: str, fpath: str | None = None, verbose: bool = True) -> None:
     """Fetches content at url and puts it in a file corresponding to the filename in the URL"""
     info(f"Fetching {fetchurl}")
     # For larger files or when cache fails, use streaming download with progress
@@ -307,7 +308,7 @@ def get_request_file_size(url: str) -> int:
     return 0
 
 
-def fetchparameters(site: Optional[str] = None, cache: Optional[str] = None) -> None:
+def fetchparameters(site: str | None = None, cache: str | None = None) -> None:
     dataname = "Parameters"
     fetch_ardupilot_generated_data(
         PARAMETER_SITE,
@@ -319,7 +320,7 @@ def fetchparameters(site: Optional[str] = None, cache: Optional[str] = None) -> 
     )
 
 
-def fetchlogmessages(site: Optional[str] = None, cache: Optional[str] = None) -> None:
+def fetchlogmessages(site: str | None = None, cache: str | None = None) -> None:
     dataname = "LogMessages"
     fetch_ardupilot_generated_data(
         LOGMESSAGE_SITE,
@@ -331,8 +332,8 @@ def fetchlogmessages(site: Optional[str] = None, cache: Optional[str] = None) ->
     )
 
 
-def fetch_ardupilot_generated_data(site_mapping: Dict, base_url: str, sub_url: str, document_name: str,
-                                   site: Optional[str] = None, cache: Optional[str] = None) -> None:
+def fetch_ardupilot_generated_data(site_mapping: dict, base_url: str, sub_url: str, document_name: str,
+                                   site: str | None = None, cache: str | None = None) -> None:
     """Fetches the data for all the sites from the test server and
     copies them to the correct location.
 
@@ -340,9 +341,9 @@ def fetch_ardupilot_generated_data(site_mapping: Dict, base_url: str, sub_url: s
     parameters or logmessage have changed.)
 
     """
-    urls: List[str] = []
-    targetfiles: List[str] = []
-    names: List[str] = []
+    urls: list[str] = []
+    targetfiles: list[str] = []
+    names: list[str] = []
 
     for key, value in site_mapping.items():
         fetchurl = f'{base_url}/{value}/{sub_url}'
@@ -637,19 +638,19 @@ def delete_old_wiki_backups(folder, n_to_keep):
         backup_folders = glob.glob(f"{folder}/*-wiki-bkp/")
         backup_folders.sort()
         if len(backup_folders) > n_to_keep:
-            for i in range(0, len(backup_folders) - n_to_keep):
+            for i in range(len(backup_folders) - n_to_keep):
                 if '-wiki-bkp' in str(backup_folders[i]):
-                    debug(f'Deleting folder {str(backup_folders[i])}')
+                    debug(f'Deleting folder {backup_folders[i]!s}')
                     shutil.rmtree(str(backup_folders[i]))
                 else:
-                    debug(f'Ignoring folder {str(backup_folders[i])} because it does not look like a auto generated wiki backup folder')  # noqa: E501
+                    debug(f'Ignoring folder {backup_folders[i]!s} because it does not look like a auto generated wiki backup folder')  # noqa: E501
         else:
             debug(f'No old backups to delete in {folder}')
     except Exception as e:
         error(f'Error on deleting some previous wiki backup folders: {e}')
 
 
-def copy_common_source_files(start_dir=COMMON_DIR, clean_common=False, site: Optional[str] = None):
+def copy_common_source_files(start_dir=COMMON_DIR, clean_common=False, site: str | None = None):
     """
     copies files common to all Wikis (or a single wiki when `site` is provided) to the
     source directories for each Wiki.
@@ -681,7 +682,7 @@ def copy_common_source_files(start_dir=COMMON_DIR, clean_common=False, site: Opt
         for file in files:
             if file.endswith(".rst"):
                 source_file_path = os.path.join(root, file)
-                with open(source_file_path, 'r', encoding='utf-8') as f:
+                with open(source_file_path, encoding='utf-8') as f:
                     source_content = f.read()
                 targets = get_copy_targets(source_content)
                 # Only record expected files for wikis we're operating on
@@ -841,7 +842,7 @@ def _versioned_param_prefix(site_key: str) -> str:
     return _VERSIONED_PARAM_PREFIX.get(site_key.lower(), site_key.title())
 
 
-def cleanup_versioned_parameters(site: Optional[str] = None) -> None:
+def cleanup_versioned_parameters(site: str | None = None) -> None:
     """
     It removes all versioned parameters files and JSON files in order to
     prepare the wiki for a new build with the new versioned parameters.
@@ -909,17 +910,13 @@ def fetch_versioned_parameters(site=None):
                     shutil.copy2(vehicle_json_file, new_file)
                 except Exception as e:
                     error(e)
-                    pass
 
                 # Copy all parameter files to vehicle folder IFF it is new
                 try:
                     new_parameters_folder = f"{os.getcwd()}/../new_params_mversion/{value}/"
-                    new_parameters_files = [
-                        f for f in glob.glob(f"{new_parameters_folder}*.rst")
-                    ]
+                    new_parameters_files = glob.glob(f"{new_parameters_folder}*.rst")
                 except Exception as e:
                     error(e)
-                    pass
                 for filename in new_parameters_files:
                     # Check possible cached version
                     try:
@@ -945,7 +942,6 @@ def fetch_versioned_parameters(site=None):
 
                     except Exception as e:
                         error(e)
-                        pass
 
 
 def cache_parameters_files(site=None):
@@ -957,32 +953,25 @@ def cache_parameters_files(site=None):
         if (site == key or site is None) and (key != 'AP_Periph'):  # and (key != 'AP_Periph') workaround until create a versioning for AP_Periph in firmware server # noqa: E501
             try:
                 old_parameters_folder = f"{os.getcwd()}/../old_params_mversion/{value}/"
-                old_parameters_files = [
-                    f for f in glob.glob(f"{old_parameters_folder}*.*")
-                ]
+                old_parameters_files = glob.glob(f"{old_parameters_folder}*.*")
                 for file in old_parameters_files:
                     debug(f"Removing {file}")
                     os.remove(file)
 
                 new_parameters_folder = f"{os.getcwd()}/../new_params_mversion/{value}/"
-                new_parameters_files = [
-                    f for f in glob.glob(f"{new_parameters_folder}parameters-*.rst")
-                ]
+                new_parameters_files = glob.glob(f"{new_parameters_folder}parameters-*.rst")
                 for filename in new_parameters_files:
                     debug(f"Copying {filename} to {old_parameters_folder}")
                     shutil.copy2(filename, old_parameters_folder)
 
                 built_folder = f"{os.getcwd()}/{key}/build/html/docs/"
-                built_parameters_files = [
-                    f for f in glob.glob(f"{built_folder}parameters-*.html")
-                ]
+                built_parameters_files = glob.glob(f"{built_folder}parameters-*.html")
                 for built in built_parameters_files:
                     debug(f"Copying {built} to {old_parameters_folder}")
                     shutil.copy2(built, old_parameters_folder)
 
             except Exception as e:
                 error(e)
-                pass
 
 
 def put_cached_parameters_files_in_sites(site=None):
@@ -994,9 +983,7 @@ def put_cached_parameters_files_in_sites(site=None):
         if (site == key or site is None) and (key != 'AP_Periph'): # and (key != 'AP_Periph') workaround until create a versioning for AP_Periph in firmware server # noqa: E501
             try:
                 built_folder = f"{os.getcwd()}/../old_params_mversion/{value}/"
-                built_parameters_files = [
-                    f for f in glob.glob(f"{built_folder}parameters-*.html")
-                ]
+                built_parameters_files = glob.glob(f"{built_folder}parameters-*.html")
                 vehicle_folder = f"{os.getcwd()}/{key}/build/html/docs/"
                 debug(f"Site {site} getting previously built files from {built_folder}")
                 for built in built_parameters_files:
@@ -1028,7 +1015,6 @@ def update_frontend_json():
         get_discourse_posts.main()
     except Exception as e:
         error(e)
-        pass
 
 
 def copy_static_html_sites(site, destdir):
@@ -1046,7 +1032,6 @@ def copy_static_html_sites(site, destdir):
             shutil.copytree(site_folder, targetdir)
         except Exception as e:
             error(e)
-            pass
 
 
 def check_imports():
@@ -1076,7 +1061,7 @@ def check_ref_directives():
     wiki_glob = set(glob.glob("**/*.rst", recursive=True))
     files_to_check = wiki_glob.difference(skipped_files)
     for f in files_to_check:
-        with open(f, "r", encoding='utf-8') as file:
+        with open(f, encoding='utf-8') as file:
             try:
                 for i, line in enumerate(file.readlines()):
                     if character_before_ref_tag.search(line):
@@ -1113,7 +1098,7 @@ def create_features_pages(site):
     features = features_json["features"]
 
     # progress("features: (%s)" % str(features))
-    for wiki in WIKI_NAME_TO_VEHICLE_NAME.keys():
+    for wiki in WIKI_NAME_TO_VEHICLE_NAME:
         debug(wiki)
         if site is not None and site != wiki:
             continue
@@ -1206,9 +1191,10 @@ def create_features_page(features, build_options_by_define, vehicletype):
     for board in sorted(features_by_platform.keys(), key=lambda x : x.lower()):
         index += f'- :ref:`{board}<{reference_for_board(board)}>`\n\n'
 
-    all_features_rows = []
-    for feature in sorted(build_options_by_define.values(), key=lambda x : (x.category + x.label).lower()):
-        all_features_rows.append([feature.category, feature.label, feature.description])
+    all_features_rows = [
+        [feature.category, feature.label, feature.description]
+        for feature in sorted(build_options_by_define.values(), key=lambda x : (x.category + x.label).lower())
+    ]
     all_features = rst_table.tablify(all_features_rows, headings=["Category", "Feature", "Description"])
 
     return f'''
