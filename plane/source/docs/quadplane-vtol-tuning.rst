@@ -58,7 +58,7 @@ Similar to roll and pitch, if either :ref:`Q_A_RAT_YAW_P<Q_A_RAT_YAW_P>` or :ref
 
 The :ref:`Q_A_ANG_YAW_P<Q_A_ANG_YAW_P>` is the gain on the error between the autopilots desired heading and actual heading which is fed into the Rate controller to demand a rotation rate. The :ref:`Q_A_RAT_YAW_P<Q_A_RAT_YAW_P>` is the gain applied to the difference between demanded rotation rate and actual.
 
-The :ref:`Q_YAW_RATE_MAX<Q_YAW_RATE_MAX>` parameter controls how quickly QuadPlane rotates based on a pilot’s yaw input in stabilized modes. 
+The :ref:`Q_PLT_Y_RATE<Q_PLT_Y_RATE>` parameter controls how quickly QuadPlane rotates based on a pilot’s yaw input in stabilized modes. 
 
 Altitude Tuning
 ===============

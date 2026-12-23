@@ -306,7 +306,7 @@ interpreted using the :ref:`Q_TAILSIT_INPUT<Q_TAILSIT_INPUT>` parameter. The cho
   as types 0 and 1, respectively. This is accomplished by splitting the roll and
   yaw command inputs into bodyframe roll and yaw components as a function of Euler pitch.
 
-.. note:: Due to the rotation of the tailsitter body frame with respect to the multicopter body frame, the roll limits are set by parameter :ref:`Q_YAW_RATE_MAX<Q_YAW_RATE_MAX>` (in degrees), and the yaw rate limits are set by parameter :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` (in deg/sec).  The pitch limit is set by parameter :ref:`Q_A_ANGLE_MAX<Q_A_ANGLE_MAX>` (in degrees), and this also serves as the yaw rate limit if :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` is zero. If any rate limit is too high for the airframe, you may experience glitches in attitude control at high rates.
+.. note:: Due to the rotation of the tailsitter body frame with respect to the multicopter body frame, the roll rate limit is set by parameter :ref:`Q_PLT_Y_RATE<Q_PLT_Y_RATE>` (in deg/sec), and the yaw angle limit is set by parameter :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` (in degrees).  The pitch limit is set by parameter :ref:`Q_A_ANGLE_MAX<Q_A_ANGLE_MAX>` (in degrees), and this also serves as the yaw angle limit if :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` is zero. If the rate limit is too high for the airframe, you may experience glitches in attitude control at high rates.
 
 .. note:: :ref:`Q_TAILSIT_INPUT<Q_TAILSIT_INPUT>` is ignored in QACRO modes. All inputs are body-frame referenced.
 
