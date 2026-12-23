@@ -8,7 +8,7 @@ GLIDE mode (mode number 27) is a failsafe mode that holds the wings level with t
 
 The pitch target is nose down by the full :ref:`STAB_PITCH_DOWN<STAB_PITCH_DOWN>` (2 degrees by default) to keep up airspeed, limited by :ref:`PTCH_LIM_MIN_DEG<PTCH_LIM_MIN_DEG>`. It is not applied while a QuadPlane is in VTOL flight (for example, with Q_ASSIST active). The flare switch (:ref:`RCx_OPTION<RC1_OPTION>` = 89) does not change the pitch or throttle in GLIDE mode, but on a QuadPlane its middle or high position still disables Q_ASSIST.
 
-.. note:: GLIDE mode is available in firmware 4.8 and later. In earlier versions, the "Glide" failsafe actions switched to FBWA mode instead (with zero throttle and level attitude only while RC was lost; a GCS failsafe with a working RC link left the sticks active), so the reported mode did not reflect that the plane was in a failsafe glide.
+.. note:: GLIDE mode is available in firmware 4.8 and later. In earlier versions, the "Glide" failsafe actions switched to FBWA mode instead (with minimum throttle and level attitude only while RC was lost; a GCS failsafe with a working RC link left the sticks active), so the reported mode did not reflect that the plane was in a failsafe glide.
 
 GLIDE mode is entered when the following occur, subject to the per-mode failsafe rules in :ref:`apms-failsafe-function` (for example, no short failsafe action is taken in CIRCLE, TAKEOFF or RTL, and a long failsafe in RTL does not switch to GLIDE):
 
