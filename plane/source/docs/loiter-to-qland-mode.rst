@@ -10,6 +10,8 @@ If the previous mode was a fixed wing mode, this mode will perform a descending 
 
 If in a VTOL mode, or below  :ref:`Q_RTL_ALT<Q_RTL_ALT>`, when switching to this mode, it will change immediately to :ref:`QLAND mode <qland-mode>`.
 
+.. warning:: In firmware versions before 4.8, do not use this mode, or select it as a battery failsafe action, if :ref:`FLIGHT_OPTIONS<FLIGHT_OPTIONS>` bit 12 (loiter altitude control) is set. The vehicle can switch to :ref:`QLAND mode <qland-mode>` near the altitude where it entered the mode, without completing the fixed wing descent to :ref:`Q_RTL_ALT<Q_RTL_ALT>`. From cruise altitude, the long VTOL descent could exhaust the battery.
+
 This is useful as a Battery Failsafe action to VTOL land the vehicle with as little battery usage as possible if at higher altitudes than using :ref:`QLAND mode <qland-mode>` by itself.
 
 The fixed wing loiter radius is set by :ref:`WP_LOITER_RAD<WP_LOITER_RAD>` and descent rate is :ref:`FBWB_CLIMB_RATE<FBWB_CLIMB_RATE>` until :ref:`Q_RTL_ALT<Q_RTL_ALT>` is reached, and when reached, it will switch to :ref:`QLAND mode <qland-mode>`.
