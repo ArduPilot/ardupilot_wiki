@@ -33,6 +33,8 @@ popular Companion Computer hardware are listed below.
     Holybro Pixhawk Raspberry Pi CM4/CM5 Baseboard <https://holybro.com/products/pixhawk-rpi-cm4-baseboard>
     Holybro Pixhawk Jetson Baseboard <https://holybro.com/products/pixhawk-jetson-baseboard>
     Raspberry Pi <raspberry-pi-via-mavlink>
+    SkyPulse Helios - Integrated Flight Controller with Raspberry Pi CM5 Companion Computer <https://shop.skypulse.com/products/helios>
+    SkyPulse Helios Pro - Integrated Flight Controller with Raspberry Pi CM5 and 26 TOPS AI Accelerator <https://docs.skypulse.com/technical-specifications/skypulse-helios-pro>
 
 The Companion Computer software refers to the programs and tools that run on the Companion
 Computer. They will take in MAVLink telemetry from the Flight Controller and can route and 
