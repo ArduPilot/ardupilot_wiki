@@ -53,7 +53,7 @@ MAVLink Rangefinders
 Rangefinders that report through the MAVLink ``DISTANCE_SENSOR`` message
 (``RNGFNDx_TYPE`` = 10, MAVLink) are subject to that message's field
 limits, and ``RNGFNDx_MAX`` (7 m by default) also limits the usable
-range. Its ``min_distance``, ``max_distance`` and ``current_distance``
+range. The message's ``min_distance``, ``max_distance`` and ``current_distance``
 fields are unsigned 16-bit integers in centimetres, so the largest value
 that can be encoded is 65,535 cm (655.35 m). A longer-range sensor cannot
 report its full range through this message: for example, a 2,000 m
@@ -62,14 +62,16 @@ reading is 200,000 cm, which does not fit in the field.
 A bridge or companion computer converting readings into
 ``DISTANCE_SENSOR`` messages must handle out-of-range values explicitly
 rather than letting them wrap around to a small, apparently valid
-distance. For example, with ``current_distance`` and ``max_distance``
-both clamped to 65535 and ``RNGFNDx_MAX`` at 655.35 m or more, ArduPilot
-accepts a good 655.35 m reading, while sending a ``current_distance``
-above ``max_distance`` gives OutOfRangeHigh.
+distance. If both ``current_distance`` and ``max_distance`` are clamped
+to 65535 and ``RNGFNDx_MAX`` is 655.35 m or more, ArduPilot accepts a
+false 655.35 m distance as a good reading. Instead, send ``max_distance``
+as 65534 and ``current_distance`` as 65535 when the target is beyond that
+range, so that ArduPilot reports OutOfRangeHigh.
 
 ArduPilot's MAVLink rangefinder driver reports NoData after 500 ms
 without a message, so a steady 1 Hz bridge would drop out between
-samples: send fresh samples more often than that. The driver also ignores
+samples: keep the gap between fresh samples below 500 ms, with some
+margin for delays. The driver also ignores
 the message timestamp, so a repeated old reading still looks healthy; the
 bridge must stop sending when its sensor data stops. Test sensor loss
 separately from link loss on the bench before flight, so that a stopped
