@@ -47,6 +47,28 @@ Connecting and Configuring the Rangefinder
 .. note:: Only downward facing rangefinders are supported in Plane currently.
 [/site]
 
+MAVLink Rangefinders
+====================
+
+Rangefinders that report through the MAVLink ``DISTANCE_SENSOR`` message
+are subject to that message's field limits. Its ``min_distance``,
+``max_distance`` and ``current_distance`` fields are unsigned 16-bit
+integers in centimetres, so the largest value that can be encoded is
+65,535 cm (655.35 m). A longer-range sensor cannot report its full range
+through this message: for example, a 2,000 m reading is 200,000 cm, which
+does not fit in the field.
+
+A bridge or companion computer converting readings into
+``DISTANCE_SENSOR`` messages must handle out-of-range values explicitly
+rather than letting them wrap around to a small, apparently valid
+distance. It should also send fresh samples at a regular interval, and
+the loss-of-data behaviour should be tested on the bench before flight,
+so that a stopped or stale data stream is detected as expected.
+
+See the `DISTANCE_SENSOR message definition
+<https://mavlink.io/en/messages/common.html#DISTANCE_SENSOR>`__ for the
+field types and units.
+
 [site wiki="copter,plane,rover"]
 References
 ==========
