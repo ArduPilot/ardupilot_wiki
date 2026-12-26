@@ -114,6 +114,7 @@ New Features
 - The Glide failsafe action and emergency landing switch (RCx_OPTION 157) now switch to a dedicated GLIDE mode (27) instead of FBWA at zero throttle, see https://github.com/ArduPilot/ardupilot_wiki/pull/8318
 - planedaa.lua script applet adds Detect-Alert-Avoid steering around geofences and ADS-B/MAVLink traffic, see https://github.com/ArduPilot/ardupilot_wiki/pull/8346
 - LOITER to QLAND now descends to Q_RTL_ALT before switching to QLAND when FLIGHT_OPTIONS bit 12 (loiter altitude control) is set, instead of switching at the entry altitude, see https://github.com/ArduPilot/ardupilot_wiki/pull/8459
+- A QuadPlane EKF failsafe in QLAND or QRTL now switches to (or continues) QLAND instead of QHOVER, so a failsafe landing keeps descending, see https://github.com/ArduPilot/ardupilot/pull/35835
 [/site]
 [site wiki="copter"]
 - Ability to abort flip using aux switch low, see https://github.com/ArduPilot/ardupilot_wiki/pull/7759
