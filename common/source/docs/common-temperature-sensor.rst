@@ -70,6 +70,14 @@ Then set (examples shown for first sensor):
 
 - :ref:`TEMP1_TYPE<TEMP1_TYPE>` = 6 (DroneCAN)
 
+Sensor Device ID
+================
+
+In firmware 4.8 and later, each temperature sensor has a read-only :ref:`TEMP1_DEV_ID<TEMP1_DEV_ID>` parameter, similar to the device IDs of compasses and other sensors. It encodes the sensor's bus type, bus, address and sensor type, and lets a ground station identify which sensor is which. It is zero if the sensor has not been detected, so it can be used to check that a sensor has been set up correctly.
+
+- For analog sensors, the analog pin number is used as the address. The ID follows changes to :ref:`TEMP1_PIN<TEMP1_PIN>` without a reboot. It is nonzero once the pin has been accepted, even if nothing is connected, so it cannot be used to check that an analog sensor is present.
+- For DroneCAN sensors, the address is the node ID of the first node heard since boot that sends the ID set in :ref:`TEMP1_MSG_ID<TEMP1_MSG_ID>`, so sensors on the same node share a device ID. Every node sending that ID updates the reading, so give each temperature source its own ID. If you change :ref:`TEMP1_MSG_ID<TEMP1_MSG_ID>`, reboot before using :ref:`TEMP1_DEV_ID<TEMP1_DEV_ID>` to identify the new source.
+
 Logging/OSD
 ===========
 
