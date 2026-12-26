@@ -7,6 +7,14 @@ if [ "$UID" -eq 0 ]; then
      exit 1
 fi
 
+# pip refuses --user installs inside a virtual environment, so only
+# use it when no venv is active (VIRTUAL_ENV is set by activate).
+if [ -n "${VIRTUAL_ENV:-}" ]; then
+    PIP_USER_ARGS=()
+else
+    PIP_USER_ARGS=(--user)
+fi
+
 # Check for lsb_release and set distribution variables safely
 if command -v lsb_release &> /dev/null; then
     DISTRIBUTION_ID=$(lsb_release -i -s)
@@ -38,7 +46,7 @@ if [[ "$(uname)" == "Darwin" ]]; then
         python3 -m ensurepip --upgrade || true
     fi
     SCRIPT_DIR=$(dirname $(realpath ${BASH_SOURCE[0]}))
-    python3 -m pip install --user --upgrade -r "$SCRIPT_DIR"/requirements.txt
+    python3 -m pip install "${PIP_USER_ARGS[@]}" --upgrade -r "$SCRIPT_DIR"/requirements.txt
     echo "Setup completed successfully for macOS!"
     exit 0
 fi
@@ -65,7 +73,7 @@ SCRIPT_DIR=$(dirname $(realpath ${BASH_SOURCE[0]}))
 if [ "${DISTRIBUTION_CODENAME}" = "noble" ]; then
     python3 -m pip install --upgrade -r "$SCRIPT_DIR"/requirements.txt
 else
-    python3 -m pip install --user --upgrade -r "$SCRIPT_DIR"/requirements.txt
+    python3 -m pip install "${PIP_USER_ARGS[@]}" --upgrade -r "$SCRIPT_DIR"/requirements.txt
 fi
 
 # Reset the value of DISPLAY
