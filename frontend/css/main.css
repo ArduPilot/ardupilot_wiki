@@ -88,3 +88,117 @@ html {
 /* .navbar-nav li:hover .dropdown-menu {
     display: block;
 } */
+
+
+
+/* ===========================
+   ArduPilot Footer
+=========================== */
+
+#sticky-footer {
+    background-color: #212529;
+    color: #adb5bd;
+    padding: 50px 0 20px;
+    margin-top: 30px;
+}
+
+.footer-brand {
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.footer-logo {
+    max-width: 220px;
+    max-height: 65px;
+    width: auto;
+    height: auto;
+}
+
+.footer-description {
+    color: #adb5bd;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.footer-heading {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+#sticky-footer a {
+    color: #adb5bd;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+#sticky-footer a:hover,
+#sticky-footer a:focus-visible {
+    color: #ffffff;
+}
+
+#sticky-footer a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-social a {
+    font-size: 1.25rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid #495057;
+    margin-top: 35px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin-bottom: 8px;
+}
+
+.footer-license {
+    font-size: 14px;
+}
+
+.back-to-top {
+    display: inline-block;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.back-to-top:hover {
+    transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+    #sticky-footer {
+        text-align: center;
+        padding: 35px 0 20px;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .footer-logo {
+        max-width: 190px;
+    }
+}
