@@ -20,6 +20,52 @@ Exclusion zones are provided for 360 degree Lidars, since these may have obstruc
 
 A list of supported units is shown on the :ref:`common-rangefinder-landingpage` under "Omnidirectional Proximity Rangefinders"
 
+.. _common-proximity-vl53l7cx:
+
+ST VL53L7CX 8x8 I2C sensor
+---------------------------
+
+The VL53L7CX measures distance in 64 zones at 10 Hz. It covers only the area in front of the sensor, not the full circle around the vehicle. Configure it as a proximity sensor, not as 64 rangefinders.
+
+.. warning::
+
+    This driver has been tested on a Linux bench, not in flight or on a microcontroller-based autopilot. The zone angles are approximate. Check the mounting direction with a known target before using the readings for avoidance.
+
+Connect SDA, SCL, ground and power according to the module's voltage requirements. The module or an external pull-up to its logic supply must hold LPn high. The INT pin is not required. Stop any other software accessing the sensor.
+
+Use an ArduPilot source tree that includes the `VL53L7CX driver <https://github.com/ArduPilot/ardupilot/pull/35772>`__. The driver is disabled by default. Select the I2C bus at build time (default 0).
+
+**Linux bench test**
+
+Use ``i2cdetect -l`` to identify the adapter and replace ``17`` below with its bus number. From the ArduPilot source directory, build the standalone example:
+
+.. code-block:: bash
+
+    ./waf configure --board linux --define=AP_PROXIMITY_VL53L7CX_ENABLED=1 --define=AP_PROXIMITY_VL53L7CX_BUS=17
+    ./waf build --targets examples/VL53L7CX
+
+Install ``pymavlink`` in your Python environment. Stop any running copy of the example and place a target in the centre of the field of view. The account running the script needs read and write access to the bus device, for example ``/dev/i2c-17``. Without it the driver cannot open the bus and stops without an error message. The example keeps running but sends no distances, and the script only reports "no initial distance stream before disable". Run:
+
+.. code-block:: bash
+
+    python3 libraries/AP_Proximity/examples/VL53L7CX/check.py
+
+The script starts the example and checks horizontal ``DISTANCE_SENSOR`` messages over MAVLink. This test needs neither an IMU nor a barometer.
+
+**Copter and Rover**
+
+After the configure step above, use ``./waf build --targets bin/arducopter`` for Copter or ``./waf build --targets bin/ardurover`` for Rover. These are compile examples only. The generic Linux build with just the VL53L7CX is not a working vehicle setup. For the Mission Planner check, use a functioning autopilot with the driver enabled and all required sensors installed.
+
+Set :ref:`PRX1_TYPE <PRX1_TYPE>` = 19 (VL53L7CX) first. Refresh the parameter list to reveal the remaining settings:
+
+-  :ref:`PRX1_ADDR <PRX1_ADDR>` = 0 for the factory 7-bit address 0x29 (41 decimal). A nonzero value selects an existing address; it does not change the sensor's address.
+-  :ref:`PRX1_ORIENT <PRX1_ORIENT>` = 0 for an upright sensor or 1 for an upside-down sensor.
+-  :ref:`PRX1_YAW_CORR <PRX1_YAW_CORR>` = 0 for a forward-facing sensor. For other mounting directions, enter the yaw offset in degrees.
+
+Reboot the autopilot. With the vehicle disarmed, move a target from left to right at sensor height. At each position, hold it still until the previous arcs clear, which can take about 5 seconds. Test with only the VL53L7CX covering those sectors: a nearer return from another proximity sensor hides the VL53L7CX readings. Check the direction and distance in the Mission Planner proximity viewer described below.
+
+The viewer shows sectors, not the raw 8x8 grid. ArduPilot keeps the nearest valid return per 3D sector and accepts only measurements with status 5 between 20 and 3500 mm. It does not fill gaps between readings.
+
 Testing
 =======
 
