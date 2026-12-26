@@ -580,6 +580,9 @@ fusion, which does not:
 -  ``EK3_MAG_CAL = 4``: 3-axis fusion at all times
 -  ``EK3_MAG_CAL = 7``: 3-axis fusion on the ground and after the first
    in-air field and yaw reset has completed
+-  ``EK3_MAG_CAL = 8``: same as 3, but the first in-air field and yaw reset
+   can also happen after descending more than 2.5m below the takeoff height,
+   for vehicles dropped in :ref:`Throw mode<copter:throw-mode>`
 
 3-axis fusion is only suitable when the external magnetic field
 environment is stable. The default is 3 for Copter, 0 for Plane and 2 for Rover.
