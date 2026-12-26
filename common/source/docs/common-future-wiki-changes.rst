@@ -114,6 +114,7 @@ New Features
 - The Glide failsafe action and emergency landing switch (RCx_OPTION 157) now switch to a dedicated GLIDE mode (27) instead of FBWA at zero throttle, see https://github.com/ArduPilot/ardupilot_wiki/pull/8318
 - planedaa.lua script applet adds Detect-Alert-Avoid steering around geofences and ADS-B/MAVLink traffic, see https://github.com/ArduPilot/ardupilot_wiki/pull/8346
 - LOITER to QLAND now descends to Q_RTL_ALT before switching to QLAND when FLIGHT_OPTIONS bit 12 (loiter altitude control) is set, instead of switching at the entry altitude, see https://github.com/ArduPilot/ardupilot_wiki/pull/8459
+- A fence breach with FENCE_ACTION 6 or 7 while already in GUIDED now cancels offboard GUIDED_CHANGE_HEADING, _ALTITUDE and _SPEED targets and flies to the return point, see https://github.com/ArduPilot/ardupilot/pull/35836
 [/site]
 [site wiki="copter"]
 - Ability to abort flip using aux switch low, see https://github.com/ArduPilot/ardupilot_wiki/pull/7759
