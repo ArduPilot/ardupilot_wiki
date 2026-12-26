@@ -59,3 +59,43 @@ logfile.
 
     mavflightmodes.py flight.tlog
 
+mavlogdump.py
+=============
+
+Dumps the messages in a logfile to the console. It accepts telemetry
+logs (``.tlog``) as well as DataFlash logs (``.bin`` and ``.log``).
+
+.. code:: bash
+
+    mavlogdump.py flight.tlog
+
+Useful options include:
+
+- ``--types`` to only show messages of the given types (comma
+  separated, wildcards allowed), and ``--nottypes`` to exclude types:
+
+  .. code:: bash
+
+      mavlogdump.py --types GPS,ATT flight.bin
+
+  Note that message type names differ between log types: ``GPS`` and
+  ``ATT`` above are DataFlash names. For a telemetry log use MAVLink
+  names instead, for example
+  ``mavlogdump.py --types GPS_RAW_INT,ATTITUDE flight.tlog``.
+
+- ``--condition`` to only show messages matching a condition. The
+  condition uses the message and field names of the log type, for
+  example ``--condition "GPS.Alt>100"`` for a DataFlash log. Combine
+  with ``--types`` to limit the output, and include the type used in
+  the condition, for example ``--types GPS,ATT``
+- ``--format`` to change the output format between ``standard``,
+  ``json``, ``csv`` and ``mat``. CSV output requires ``--types`` to
+  select the columns, using full type names without wildcards (and
+  exactly one type for DataFlash logs), and MAT output requires
+  ``--mat_file``
+- ``--no-bad-data`` to not output corrupted messages
+- ``--show-types`` to list the message types present in the log
+- ``--source-system`` and ``--source-component`` to filter by source
+  system and component ID (telemetry logs only)
+
+Run ``mavlogdump.py --help`` for the full list of options.
