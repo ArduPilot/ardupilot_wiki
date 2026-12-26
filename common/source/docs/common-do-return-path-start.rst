@@ -15,11 +15,31 @@ Imagine above that the vehicle takes off, flies to WP2 and 3, and if one were to
 
 Multiple DO_RETURN_PATH_START items can be placed in the mission sequence to tailor the return. It is not necessary that the sequence include a :ref:`DO_LAND_START <common-do-land-start>`, but if it does, the return to the mission will occur after the DO_RETURN_PATH_START mission command but before the :ref:`DO_LAND_START <common-do-land-start>`.
 
+Rejoining the Return Path
+=========================
+
+The return path is made up of the legs between the navigation commands that follow a DO_RETURN_PATH_START. Other commands with a location, such as DO_SET_ROI_LOCATION or DO_LAND_START, are not corners of the path.
+
+The vehicle finds the closest point on any leg of the return path. If that point is part way along a leg, the vehicle flies straight to it and then follows the rest of the leg, including any DO commands within it. If it is a waypoint, the vehicle flies straight to that waypoint and the DO commands before it are skipped. Until a part way rejoin point is reached, the ground station shows the waypoint at the start of the leg as the current mission item. The altitude of the rejoin point is interpolated along the leg, using the altitude frame of the waypoint at the end of the leg.
+
+.. note:: In firmware before 4.8, the vehicle flew straight to the waypoint at the end of the closest leg, so it could fly well off the planned track, and the DO commands in that leg were skipped.
+
+The vehicle flies directly to the waypoint at the end of the leg instead if:
+
+- the leg ends in a spline waypoint, arc waypoint or landing
+- the leg crosses a DO_JUMP
+- either end of the leg has an altitude of 0, or the leg end has a latitude and longitude of 0
+- the rejoin altitude cannot be calculated, for example a leg that mixes terrain and non-terrain altitude frames when no terrain data is available
+
+If the vehicle leaves AUTO before reaching the rejoin point, the mission resumes at the waypoint at the end of the leg, or restarts from the beginning if [site wiki="plane,copter"]:ref:`MIS_RESTART<MIS_RESTART>`\ [/site][site wiki="planner"]:ref:`MIS_RESTART<copter:MIS_RESTART>`\ [/site] is 1.
+
+A return path that has no navigation command with a location is not used. If no other return path exists, a DO_RETURN_PATH_START command sent from the ground station is refused. If AUTO is already flying a landing sequence or return path, the command is accepted and the vehicle continues with it.
+
 [site wiki="plane"]
-In Plane, set :ref:`RTL_AUTOLAND<RTL_AUTOLAND>` to 4 to use this.
+In Plane, set :ref:`RTL_AUTOLAND<RTL_AUTOLAND>` to 4 to use this. If no usable return path exists, the vehicle stays in RTL.
 [/site]
 [site wiki="copter"]
-In Copter, set any failsafe action to DO_LAND_START, whether or not one exists in the mission.
+In Copter, set the action for the throttle (:ref:`FS_THR_ENABLE<FS_THR_ENABLE>`), GCS (:ref:`FS_GCS_ENABLE<FS_GCS_ENABLE>`), dead reckoning (:ref:`FS_DR_ENABLE<FS_DR_ENABLE>`) or battery (:ref:`BATT_FS_LOW_ACT<BATT_FS_LOW_ACT>`, :ref:`BATT_FS_CRT_ACT<BATT_FS_CRT_ACT>`) failsafe to 6 (Auto DO_RETURN_PATH_START/DO_LAND_START or RTL), whether or not the mission has a DO_LAND_START. In firmware 4.8 and later, :ref:`FENCE_ACTION<FENCE_ACTION>` can also be set to 9 to do the same after a fence breach. If no usable return path exists, Auto RTL uses the DO_LAND_START landing sequence instead.
 
 .. note:: if a DO_LAND_START or DO_RETURN_PATH_START does not exist in the mission, RTL will occur.
 [/site]
