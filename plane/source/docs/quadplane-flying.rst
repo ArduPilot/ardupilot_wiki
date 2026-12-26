@@ -124,7 +124,7 @@ If closer than 1.5X the larger of either :ref:`RTL_RADIUS<RTL_RADIUS>` or :ref:`
 I have an EKF Failsafe
 ----------------------
 
-ArduPilot provides a failsafe mechanism to protect VTOL operation in case the EKF becomes unhealthy. In normal fixed wing operation, ArduPilot "falls back" to another inertial guidance filter, DCM, if the EKF becomes unhealthy. However, if operating in AUTO mode in a VTOL mode when an EKF failure occurs, QuadPlanes will switch modes to QLAND, and to QHOVER in all other position control VTOL modes (QLOITER, QRTL, QLAND, QAUTOTUNE).
+ArduPilot provides a failsafe mechanism to protect VTOL operation in case the EKF becomes unhealthy. In normal fixed wing operation, ArduPilot "falls back" to another inertial guidance filter, DCM, if the EKF becomes unhealthy. However, if operating in AUTO mode in a VTOL mode when an EKF failure occurs, QuadPlanes will switch modes to QLAND, as they also will in QRTL. In QLAND the landing continues. In all other position control VTOL modes (QLOITER, QAUTOTUNE) they switch to QHOVER.
 
 Typical Flight
 ==============

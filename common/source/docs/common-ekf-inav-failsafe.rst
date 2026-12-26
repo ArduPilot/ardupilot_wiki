@@ -73,8 +73,9 @@ After an EKF failsafe occurs, the pilot can re-take control (using the flight mo
 
 [site wiki="plane"]
 
-- If the QuadPlane is flying a VTOL part of an AUTO mission the vehicle will switch to :ref:`QLAND <qland-mode>` mode, since the pilot is not controlling the vehicle with the sticks
-- In any other VTOL mode requiring position (QLOITER, QRTL, QLAND, QAUTOTUNE) the vehicle will switch to :ref:`QHOVER <qhover-mode>` mode, which holds altitude and gives the pilot control of roll and pitch so the vehicle can be flown home manually
+- If the QuadPlane is flying a VTOL part of an AUTO mission, or is in :ref:`QRTL <qrtl-mode>`, the vehicle will switch to :ref:`QLAND <qland-mode>` mode, since the pilot is not controlling the vehicle with the sticks
+- If the QuadPlane is already in :ref:`QLAND <qland-mode>` (including a QLAND started by a battery or other failsafe), it stays in QLAND and the landing continues
+- In any other VTOL mode requiring position (QLOITER, QAUTOTUNE, and GUIDED with VTOL navigation) the vehicle will switch to :ref:`QHOVER <qhover-mode>` mode, which holds altitude and gives the pilot control of roll and pitch so the vehicle can be flown home manually
 
 There is no ``FS_EKF_ACTION`` parameter on Plane, these actions are fixed. After an EKF failsafe occurs, the pilot can re-take control using the flight mode switch, either in QHOVER/QSTABILIZE or by transitioning back to fixed wing flight.
 
