@@ -143,6 +143,17 @@ Several user defined warnings can be set which will flash the respective osd pan
 - :ref:`OSD_W_RSSI<OSD_W_RSSI>` - Blinks rssi panel if less than this integer percentage value. 0-99%
 - :ref:`OSD_W_NSAT<OSD_W_NSAT>` - Blinks #Sat panel if less than this number. 0-30
 
+Lua Script Control of the OSD
+=============================
+
+In firmware 4.8 and later, a :ref:`Lua script <common-lua-scripts>` can write its own text and symbols to the OSD using the ``osd`` scripting binding. This works with MAX7456 type OSDs, MSP DisplayPort OSDs and the SITL OSD.
+
+While a script is using the OSD, the normal OSD screen is not drawn. The script can draw the normal screen itself with ``osd:draw_screen()`` and then write its own items over it. The script must call ``osd:flush()`` to show what it has drawn, including the normal screen. The normal OSD display returns once no script has used the ``osd`` binding for about 2 seconds.
+
+Script output only goes to the first OSD, normally the one set by :ref:`OSD_TYPE<OSD_TYPE>`. While a script is using the OSD, a second OSD (:ref:`OSD_TYPE2<OSD_TYPE2>`) is only updated when the script calls ``osd:draw_screen()``. This does not apply to an MSP telemetry OSD (:ref:`OSD_TYPE2<OSD_TYPE2>` = 3), which draws its own panels and keeps updating.
+
+The available functions are listed in the scripting `docs.lua <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/docs/docs.lua>`__ file. An example script, `osd.lua <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/examples/osd.lua>`__, demonstrates drawing text and symbols, such as the distance to the next waypoint or home, for both MAX7456 and DisplayPort symbol tables. The script always uses its DisplayPort table when :ref:`OSD_TYPE<OSD_TYPE>` = 5, but that table is only for Betaflight fonts (:ref:`MSP_OPTIONS<MSP_OPTIONS>` bit 2 set). If the goggles use ArduPilot or INAV fonts, change the script to use the MAX7456 table instead. In AUTO on Copter and Plane it shows the distance and direction to the next waypoint, and otherwise to home. On Rover and Sub it always shows home, because scripts cannot get the waypoint location on those vehicles. Use ``vehicle:get_wp_distance_m()`` and ``vehicle:get_wp_bearing_deg()`` there instead.
+
 List of OSD Panels
 ==================
 
