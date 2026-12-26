@@ -169,6 +169,8 @@ The return (and loiter) point, unless :ref:`FENCE_RET_RALLY<FENCE_RET_RALLY>` is
 
 The return point can also be replaced by the nearest rally point (See: :ref:`common-rally-points`) as a destination, if :ref:`FENCE_RET_RALLY<FENCE_RET_RALLY>` is enabled.
 
+If the vehicle is already in GUIDED mode when the fence is breached with :ref:`FENCE_ACTION<FENCE_ACTION>` set to 6 or 7, GUIDED is re-entered. Any heading, altitude or airspeed targets sent by a GCS or companion computer (MAV_CMD_GUIDED_CHANGE_HEADING, MAV_CMD_GUIDED_CHANGE_ALTITUDE, MAV_CMD_GUIDED_CHANGE_SPEED) are cancelled and the vehicle flies to the return point. When the fence is later disabled, the vehicle stays in GUIDED.
+
 .. note:: while executing any action that requires a mode change (ie. all except Report Only), any additional fence breaches are recorded but ignored. For example, RTL that has an AutoLand will breach a MIN_ALT fence, if enabled, but take no action and finish the landing.
 
 Modes changes cannot be executed after the fence breach unless the :ref:`FENCE_OPTIONS<FENCE_OPTIONS>` bit 0 is set to "0". By default it is set to "1" to prevent mode changes. When set, the vehicle must return to within the fence boundary in order to change modes. If mode changes are allowed, you can also return to the mode that was active upon breach by using an RC auxiliary switch set to option "96" (Re-read mode switch).
