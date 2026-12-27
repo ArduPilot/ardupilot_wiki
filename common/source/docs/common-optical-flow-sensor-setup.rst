@@ -158,6 +158,7 @@ To calibrate the sensor using Log file data please follow these steps:
    the :ref:`FLOW_ORIENT_YAW <copter:FLOW_ORIENT_YAW>` parameter is probably set incorrectly or
    you do not have the flow sensor pointing downwards
 
+[site wiki="plane,copter"]
 First Flight
 ============
 
