@@ -17,20 +17,20 @@ ArduPilot supports a wide variety of communication protocols including:
 -  I2C
 -  SPI
 -  Serial / UART
--  :ref:`DroneCAN <common-uavcan-setup-advanced>`
+-  :ref:`DroneCAN <copter:common-uavcan-setup-advanced>`
 
 Common Driver Architecture
 ==========================
 
 Sensors that are common across vehicles (such as the range finder) are implemented as libraries which follow a "front-end / back-end" architecture.
 
--  The **front-end** is the main interface to the rest of the code and typically handles parameter storage, scheduling updates, smoothing and/or averaging values and logging.  The front-end is named after the library (i.e. :ref:`AP_RangeFinder <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder.cpp>`__).
--  The **back-end** handles the low-level communication with the sensor.  There is normally a single back-end class for each type of sensor (i.e. :ref:`AP_RangeFinder_MaxsonarI2CXL.cpp <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder_MaxsonarI2CXL.cpp>`__).
+-  The **front-end** is the main interface to the rest of the code and typically handles parameter storage, scheduling updates, smoothing and/or averaging values and logging.  The front-end is named after the library (i.e. `AP_RangeFinder <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder.cpp>`__).
+-  The **back-end** handles the low-level communication with the sensor.  There is normally a single back-end class for each type of sensor (i.e. `AP_RangeFinder_MaxsonarI2CXL.cpp <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder_MaxsonarI2CXL.cpp>`__).
 
 How sensors are integrated into the vehicles
 ============================================
 
-The vehicles read from the sensor libraries' front-end by calling their ``read()`` or ``update()`` methods from the :ref:`main loop's scheduler <code-overview-adding-a-new-task>`.
+The vehicles read from the sensor libraries' front-end by calling their ``read()`` or ``update()`` methods from the :ref:`main loop's scheduler <code-overview-scheduling-your-new-code-to-run-intermittently>`.
 For example in Copter, the `read_rangefinder() <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/sensors.cpp>`__ method is scheduled to run at 50Hz.
 
 .. note::
