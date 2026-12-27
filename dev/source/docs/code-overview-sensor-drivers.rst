@@ -31,16 +31,16 @@ How sensors are integrated into the vehicles
 ============================================
 
 The vehicles read from the sensor libraries' front-end by calling their ``read()`` or ``update()`` methods from the :ref:`main loop's scheduler <code-overview-scheduling-your-new-code-to-run-intermittently>`.
-For example in Copter, the `read_rangefinder() <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/sensors.cpp>`__ method is scheduled to run at 50Hz.
+For example in Copter, the `read_rangefinder() <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/sensors.cpp>`__ method is scheduled to run at 20Hz.
 
 .. note::
 
-   Some very important sensors (like the :ref:`AP_InertialSensor <code-overview-sensor-drivers>` aka IMU/accelerometers/gyros) are read by the individual HAL's scheduler at 1kHz or higher and the vehicle's main loop just consumes the latest values.
+   Some very important sensors (like the `AP_InertialSensor <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_InertialSensor/AP_InertialSensor.cpp>`__ aka IMU/accelerometers/gyros) are read by backend callbacks scheduled by the HAL. The vehicle's main loop waits for a new IMU sample before running its next set of scheduled tasks, rather than just consuming the latest value. Sampling rates vary by sensor: for example, the L3G4200D is polled at 800Hz.
 
 Example: RangeFinder
 ====================
 
-Most range finders (i.e. sonars, lidars) are read from the vehicle's main loop at 50Hz in Copter's ``read_rangefinder`` function.
+Most range finders (i.e. sonars, lidars) are read from the vehicle's main loop at 20Hz in Copter's ``read_rangefinder`` function.
 
 .. code-block:: cpp
 
@@ -88,6 +88,8 @@ Reading from the Sensor
 
 How the back-end actually reads from the sensor depends upon the protocol used to communicate with the sensor.
 
+I2C and SPI drivers typically read sensor data from periodic callbacks, often in a background thread, so high-rate communication does not delay the vehicle's main loop. Serial drivers can be updated in the main loop because the UART driver reads incoming bytes asynchronously and buffers them. Avoid waiting or sleeping in a driver's runtime path, since that blocks the main loop or callback that runs it. See :ref:`Understanding ArduPilot threading <learning-ardupilot-threading>` for more information.
+
 Serial / UART Drivers
 ---------------------
 
@@ -98,7 +100,7 @@ Normally the serial driver's parent class (`AP_RangeFinder_Backend_Serial <https
 
     void AP_RangeFinder_Backend_Serial::init_serial(uint8_t serial_instance)
     {
-        uart = AP::serialmanager().find_serial(AP_SerialManager::SerialProtocol_RangeFinder, serial_instance);
+        uart = AP::serialmanager().find_serial(AP_SerialManager::SerialProtocol_Rangefinder, serial_instance);
         if (uart != nullptr) {
             uart->begin(initial_baudrate(serial_instance), rx_bufsize(), tx_bufsize());
         }
@@ -177,7 +179,7 @@ In this case, the front-end gets the I2C bus and passes it to the back-end durin
         }
     }
 
-The back-end's init method then registers its "timer" method to be called at 20hz.  Within the timer method (not shown) the ``legacy_get_reading()`` method is called which reads bytes from the sensor and converts them into a distance reading.
+If the native SF20 protocol is not detected, ``legacy_init()`` registers ``legacy_timer()`` to run at 20Hz. The timer calls ``legacy_get_reading()``, which reads the distance from the sensor.
 
 SPI Back-End Example
 ====================
@@ -232,6 +234,9 @@ It uses semaphores to ensure no interference with other SPI devices on the same 
         _dev->set_speed(AP_HAL::Device::SPEED_LOW);
 
         // ...
+
+        periodic_handle = _dev->register_periodic_callback(1000000UL / _gyro_backend_rate_hz,
+                                                            FUNCTOR_BIND_MEMBER(&AP_InertialSensor_Invensense::_poll_data, void));
     }
 
-The ``_read_sample`` method is registered so that it is called at 1000Hz.  Note there is no need to take/give semaphores within the ``_read_sample`` method because that is done as part of the periodic callback code.
+The ``_poll_data()`` callback reads sensor data at the configured backend rate, which is 1000Hz by default and can be faster when fast sampling is enabled.
