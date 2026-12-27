@@ -27,6 +27,8 @@ Sensors that are common across vehicles (such as the range finder) are implement
 -  The **front-end** is the main interface to the rest of the code and typically handles parameter storage, scheduling updates, smoothing and/or averaging values and logging.  The front-end is named after the library (i.e. `AP_RangeFinder <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder.cpp>`__).
 -  The **back-end** handles the low-level communication with the sensor.  There is normally a single back-end class for each type of sensor (i.e. `AP_RangeFinder_MaxsonarI2CXL.cpp <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder_MaxsonarI2CXL.cpp>`__).
 
+The front-end selects a rangefinder back-end using the ``RNGFNDx_TYPE`` parameter. A serial back-end also requires a UART configured with ``SERIALx_PROTOCOL=Rangefinder``.
+
 How sensors are integrated into the vehicles
 ============================================
 
@@ -44,7 +46,6 @@ Most range finders (i.e. sonars, lidars) are read from the vehicle's main loop a
 
 .. code-block:: cpp
 
-    // return rangefinder altitude in centimeters
     void Copter::read_rangefinder(void)
     {
         rangefinder.update();
@@ -136,7 +137,21 @@ Each specific serial driver then implements its own ``get_reading()`` method to 
         // max distance the sensor can reliably measure - read from parameters
         const auto distance_cm_max = max_distance()*100;
 
-        // ...
+        // Read buffered bytes and parse legacy text or binary distance samples.
+        for (auto i=0; i<8192; i++) {
+            uint8_t c;
+            if (!uart->read(c)) {
+                break;
+            }
+            // Parse the byte and accumulate valid distances in sum.
+        }
+
+        if (valid_count > 0) {
+            reading_m = sum / valid_count;
+            return true;
+        }
+
+        return false;
     }
 
 I2C Back-End Example
@@ -180,6 +195,7 @@ In this case, the front-end gets the I2C bus and passes it to the back-end durin
     }
 
 If the native SF20 protocol is not detected, ``legacy_init()`` registers ``legacy_timer()`` to run at 20Hz. The timer calls ``legacy_get_reading()``, which reads the distance from the sensor.
+When a periodic callback shares a sample with the main loop, protect the shared data with a semaphore, as the `Maxsonar I2C driver <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder_MaxsonarI2CXL.cpp>`__ does.
 
 SPI Back-End Example
 ====================
@@ -239,4 +255,4 @@ It uses semaphores to ensure no interference with other SPI devices on the same 
                                                             FUNCTOR_BIND_MEMBER(&AP_InertialSensor_Invensense::_poll_data, void));
     }
 
-The ``_poll_data()`` callback reads sensor data at the configured backend rate, which is 1000Hz by default and can be faster when fast sampling is enabled.
+The ``start()`` method registers ``_poll_data()`` at the configured backend rate. This is 1000Hz by default, or faster on IMUs with fast sampling, depending on the board and ``INS_GYRO_RATE``. The callback runs on the bus thread with the device semaphore held, so it must not acquire that semaphore again.
