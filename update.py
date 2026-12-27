@@ -1025,7 +1025,7 @@ def update_frontend_json():
     """
     debug('Running script to get last posts from forum server.')
     try:
-        get_discourse_posts.main()
+        get_discourse_posts.main([])
     except Exception as e:
         error(e)
         pass
