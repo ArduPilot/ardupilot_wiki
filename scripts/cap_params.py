@@ -8,30 +8,58 @@ from __future__ import annotations
 import re
 from argparse import ArgumentParser
 
-PARAM_RE = re.compile(r'([,.\s])([A-Z][A-Z0-9]*_[A-Z0-9_]+)([,.\s])')
+PARAM_RE = re.compile(r'([,.\s])([A-Z][A-Z0-9]*_[A-Z0-9_]+)(?=[,.\s])')
+DIRECTIVE_RE = re.compile(r'^(\s*)\.\.\s+')
+
+
+def _indent_of(line: str) -> int:
+    return len(line) - len(line.lstrip())
 
 
 def process_file(filepath: str, change: bool = False) -> list[str]:
     """Find (and optionally wrap) uppercase parameter references in *filepath*."""
     print(f"Processing {filepath}")
     with open(filepath, encoding='utf-8') as f:
-        txt = f.read()
+        lines = f.readlines()
 
-    matches = list(dict.fromkeys(PARAM_RE.findall(txt)))
+    found: list[str] = []
+    out_lines: list[str] = []
     changed = False
-    for lead, param, trail in matches:
-        raw = f"{lead}{param}{trail}"
-        wrapped = f"{lead}:ref:`{param}<{param}>`{trail}"
-        if change:
-            txt = txt.replace(raw, wrapped)
-            changed = True
-            print(f"Replaced [{raw}] with [{wrapped}]")
-        else:
-            print(f"Found [{raw}]")
+    skip_indent: int | None = None
+
+    for line in lines:
+        stripped = line.strip()
+        if skip_indent is not None:
+            if not stripped or _indent_of(line) > skip_indent:
+                out_lines.append(line)
+                continue
+            skip_indent = None
+
+        if DIRECTIVE_RE.match(line) or stripped.endswith('::'):
+            skip_indent = _indent_of(line)
+            out_lines.append(line)
+            continue
+
+        def _replace(match: re.Match[str]) -> str:
+            nonlocal changed
+            lead, param = match.group(1), match.group(2)
+            raw = f"{lead}{param}"
+            if raw not in found:
+                found.append(raw)
+            if change:
+                wrapped = f"{lead}:ref:`{param}<{param}>`"
+                print(f"Replaced [{param}] with [:ref:`{param}<{param}>`]")
+                changed = True
+                return wrapped
+            print(f"Found [{param}]")
+            return raw
+
+        out_lines.append(PARAM_RE.sub(_replace, line))
+
     if changed:
         with open(filepath, 'w', encoding='utf-8') as f:
-            f.write(txt)
-    return [f"{lead}{param}{trail}" for lead, param, trail in matches]
+            f.writelines(out_lines)
+    return found
 
 
 def main():
