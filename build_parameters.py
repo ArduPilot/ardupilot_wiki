@@ -546,13 +546,16 @@ def get_commit_dict(releases_parsed):
 
             content = fetch_url_with_cache(url)
             html_parser.feed(content)
-        except Exception as e:
-            error(f"Board folders list download error: {e}")
-        finally:
+            if not html_parser.links:
+                error(f"No board folders found at {url}")
+                return None
             last_folder = html_parser.links.pop()
             board_name = os.path.basename(last_folder)
             debug(f"Returning link of the last board folder ({board_name})")
             return board_name
+        except Exception as e:
+            error(f"Board folders list download error: {e}")
+            return None
     ####################################################################################################
 
     def fetch_commit_hash(version_link, board, file):
@@ -625,6 +628,8 @@ def get_commit_dict(releases_parsed):
 
     def fetch_commits_and_codes(release_link):
         board_folder = get_last_board_folder(release_link)
+        if board_folder is None:
+            return "error", "error", "error"
         return fetch_commit_hash(release_link, board_folder, COMMITFILE)
 
     with ThreadPoolExecutor() as executor:
@@ -648,32 +653,31 @@ def generate_rst_files(commits_to_checkout_and_parse):
         For each parameter file generate by param_parse.py, it inserts a version tag in anchors
         to do not make confusing in sphinx toctrees.
         """
-        file_in = open(source_file, "r")
-        file_out = open(dest_file, "w")
         found_original_title = False
-        if "latest" not in version_tag:
-            file_out.write(':orphan:\n\n')
+        with open(source_file, encoding="utf-8") as file_in, open(dest_file, "w", encoding="utf-8") as file_out:
+            if "latest" not in version_tag:
+                file_out.write(':orphan:\n\n')
 
-        for line in file_in:
-            if (re.match("(^.. _)(.*):$", line)) and ("latest" not in version_tag):
-                file_out.write(f"{line[0:-2]}{version_tag}:\n")  # renames the anchors, but leave latest anchors "as-is" to maintain compatibility with all links across the wiki  # noqa: E501
+            for line in file_in:
+                if (re.match("(^.. _)(.*):$", line)) and ("latest" not in version_tag):
+                    file_out.write(f"{line[0:-2]}{version_tag}:\n")  # renames the anchors, but leave latest anchors "as-is" to maintain compatibility with all links across the wiki  # noqa: E501
 
-            elif "Complete Parameter List" in line:
-                # Adjusting the page title
-                out_line = "Complete Parameter List\n=======================\n\n"
-                out_line += "See :ref:`common-param-name-changes` for a history of parameter renames across releases.\n\n"  # noqa: E501
-                out_line += "\n.. raw:: html\n\n"
-                out_line += f"   <h2>Full Parameter List of {version_tag[1:].replace('-', ' ')}</h2>\n\n"  # rename the page identifier to insert the version  # noqa: E501
+                elif "Complete Parameter List" in line:
+                    # Adjusting the page title
+                    out_line = "Complete Parameter List\n=======================\n\n"
+                    out_line += "See :ref:`common-param-name-changes` for a history of parameter renames across releases.\n\n"  # noqa: E501
+                    out_line += "\n.. raw:: html\n\n"
+                    out_line += f"   <h2>Full Parameter List of {version_tag[1:].replace('-', ' ')}</h2>\n\n"  # rename the page identifier to insert the version  # noqa: E501
 
-                # Pigbacking and inserting the javascript selector
-                out_line += "\n.. raw:: html\n   :file: ../_static/parameters_versioning_script.inc\n\n"
-                file_out.write(out_line)
+                    # Pigbacking and inserting the javascript selector
+                    out_line += "\n.. raw:: html\n   :file: ../_static/parameters_versioning_script.inc\n\n"
+                    file_out.write(out_line)
 
-            elif ("=======================" in line) and (not found_original_title): # Ignores the original mark
-                found_original_title = True
+                elif ("=======================" in line) and (not found_original_title):  # Ignores the original mark
+                    found_original_title = True
 
-            else:
-                file_out.write(line)
+                else:
+                    file_out.write(line)
 
     for i in commits_to_checkout_and_parse:
         vehicle = str(commits_to_checkout_and_parse[i][0])
@@ -856,29 +860,35 @@ def print_versions(commits_to_checkout_and_parse):
     debug("")
 
 
-# Step 1 - Select the versions for generate parameters
-start_time = time.time()
-progress("=== Step 1: Setup and fetch release information ===")
-setup()                                                             # Reset the ArduPilot folder/repo
-feteched_releases = fetch_releases(BASEURL, VEHICLES)               # All folders/releases.
-commits_to_checkout_and_parse = get_commit_dict(feteched_releases)  # Parse names, and git hashes.
-print_versions(commits_to_checkout_and_parse)                       # Present work dict.
+def main():
+    """Run the full parameter build pipeline."""
+    # Step 1 - Select the versions for generate parameters
+    start_time = time.time()
+    progress("=== Step 1: Setup and fetch release information ===")
+    setup()                                                             # Reset the ArduPilot folder/repo
+    feteched_releases = fetch_releases(BASEURL, VEHICLES)               # All folders/releases.
+    commits_to_checkout_and_parse = get_commit_dict(feteched_releases)  # Parse names, and git hashes.
+    print_versions(commits_to_checkout_and_parse)                       # Present work dict.
 
-# Step 2 - Generates them in ArdupilotRepoFolder/Tools/autotest/param_metadata
-progress("=== Step 2: Generate parameter files ===")
-progress(f"Time elapsed so far: {time.time() - start_time:.2f} seconds")
-total_commits = len(commits_to_checkout_and_parse)
-progress(f"Processing {total_commits} commit(s)...")
-generate_rst_files(commits_to_checkout_and_parse)
+    # Step 2 - Generates them in ArdupilotRepoFolder/Tools/autotest/param_metadata
+    progress("=== Step 2: Generate parameter files ===")
+    progress(f"Time elapsed so far: {time.time() - start_time:.2f} seconds")
+    total_commits = len(commits_to_checkout_and_parse)
+    progress(f"Processing {total_commits} commit(s)...")
+    generate_rst_files(commits_to_checkout_and_parse)
 
-# Step 3 - Generates a JSON file for each vehicle and move files to folder new_params_mversion
-progress("=== Step 3: Generate JSON files and move results ===")
-progress(f"Time elapsed so far: {time.time() - start_time:.2f} seconds")
-generate_json(VEHICLES)
-move_results(VEHICLES)
+    # Step 3 - Generates a JSON file for each vehicle and move files to folder new_params_mversion
+    progress("=== Step 3: Generate JSON files and move results ===")
+    progress(f"Time elapsed so far: {time.time() - start_time:.2f} seconds")
+    generate_json(VEHICLES)
+    move_results(VEHICLES)
 
-progress("=== Build completed ===")
-total_time = time.time() - start_time
-progress(f"Total execution time: {total_time:.2f} seconds ({total_time/60:.1f} minutes)")
-progress(f"Total errors encountered: {error_count}")
-sys.exit(error_count)
+    progress("=== Build completed ===")
+    total_time = time.time() - start_time
+    progress(f"Total execution time: {total_time:.2f} seconds ({total_time/60:.1f} minutes)")
+    progress(f"Total errors encountered: {error_count}")
+    sys.exit(1 if error_count else 0)
+
+
+if __name__ == "__main__":
+    main()
