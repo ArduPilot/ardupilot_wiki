@@ -6,8 +6,7 @@
     - DO NOT use the wiki issues for support questions - they will be immediately closed
         - Instead, chat on [Discord](https://ardupilot.org/dev/docs/ardupilot-discord-server.html) or post on the [Discuss](https://discuss.ardupilot.org/) forum
 3. See [the Pull Requests](https://github.com/ArduPilot/ardupilot_wiki/pulls) for in-progress improvements
-    - See in-progress improvements
-        - Review existing pull requests if you're familiar with the topic(s) being documented
+    - Review existing pull requests if you're familiar with the topic(s) being documented
     - Submit new pull requests for [quick fixes](https://ardupilot.org/dev/docs/common-wiki-editing-quick-edit.html) and/or to resolve Issues
         - See [the wiki editing guide](https://ardupilot.org/dev/docs/common-wiki_editing_guide.html) for how to make changes, including environment setup
         - Include `Resolves #ISSUE_NUMBER` in the pull request description if you're fixing a listed Issue
