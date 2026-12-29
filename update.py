@@ -1042,8 +1042,18 @@ def copy_static_html_sites(site, destdir):
         try:
             site_folder = f"{os.getcwd()}/{folder}"
             targetdir = os.path.join(destdir, folder)
+            # Keep previously deployed feeds if refresh/write did not produce them.
+            saved_feeds = {}
+            for feed in ('blog_posts.json', 'news_posts.json'):
+                deployed = os.path.join(targetdir, feed)
+                if not os.path.isfile(os.path.join(site_folder, feed)) and os.path.isfile(deployed):
+                    with open(deployed, 'rb') as f:
+                        saved_feeds[feed] = f.read()
             shutil.rmtree(targetdir, ignore_errors=True)
             shutil.copytree(site_folder, targetdir)
+            for feed, data in saved_feeds.items():
+                with open(os.path.join(targetdir, feed), 'wb') as f:
+                    f.write(data)
         except Exception as e:
             error(e)
             pass

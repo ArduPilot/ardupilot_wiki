@@ -57,6 +57,7 @@ class BlogPostsFetcher:
         # Add retry logic for 429 and other errors
         retries = Retry(
             total=5,
+            read=1,
             backoff_factor=2,
             status_forcelist=[429, 500, 502, 503, 504],
             allowed_methods=["HEAD", "GET", "OPTIONS"]
@@ -197,8 +198,15 @@ class BlogPostsFetcher:
             if url not in self.files_names:
                 raise ValueError(f"No filename associated with url: {url}")
             post_data = [post.__dict__ for post in data]
-            with open(self.files_names[url], 'w', encoding='utf-8') as f:
-                json.dump(post_data, f, ensure_ascii=False, indent=4)
+            target = self.files_names[url]
+            tmp_path = target.with_name(f".{target.name}.tmp")
+            try:
+                with open(tmp_path, 'w', encoding='utf-8') as f:
+                    json.dump(post_data, f, ensure_ascii=False, indent=4)
+                os.replace(tmp_path, target)
+            except Exception:
+                tmp_path.unlink(missing_ok=True)
+                raise
         except Exception as e:
             raise WriteToFileError(f"Exception occurred while writing to file with message {e}")
 
