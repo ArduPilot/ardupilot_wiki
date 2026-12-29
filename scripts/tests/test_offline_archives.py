@@ -290,16 +290,10 @@ def check_no_dangling_assets():
             if not target.exists():
                 missing.setdefault(url, page.relative_to(REPO).as_posix())
 
-    # Known upstream faults (KNOWN_UPSTREAM_ISSUES.md), allowed but reported.
-    known = {u for u in missing if u.endswith("useralerts.js")}   # issue 9
-    ours = {u: p for u, p in missing.items() if u not in known}
-
     check("no built page references a script or stylesheet that is missing",
-          not ours,
-          "; ".join(f"{u} (e.g. {p})" for u, p in list(ours.items())[:3]) or
-          f"{checked} references resolve" +
-          (f", plus {len(known)} known upstream "
-           f"(KNOWN_UPSTREAM_ISSUES.md)" if known else ""))
+          not missing,
+          "; ".join(f"{u} (e.g. {p})" for u, p in list(missing.items())[:3]) or
+          f"{checked} references resolve")
 
 
 def main():

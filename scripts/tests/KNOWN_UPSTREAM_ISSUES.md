@@ -340,6 +340,9 @@ any genuinely new warning in the same build.
 
 ## 9. Sub and Blimp load a user-alerts script for a page they do not have
 
+**Status: fixed.** Sub and Blimp no longer load the script. The offline
+archive test no longer ignores missing `useralerts.js` files.
+
 **Where:** `sub/source/conf.py` and `blimp/source/conf.py` (`html_js_files`),
 against `common/source/_static/useralerts.js` and
 `common/source/docs/common-user-alerts.rst` (their `copywiki` markers).
