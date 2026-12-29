@@ -62,8 +62,15 @@ telemetry stream onwards to other ground stations.
 #. On the local network/wifi you will need to ensure there is no
    firewall on the client PC stopping the incoming stream to your ground
    station software.
-#. Add - -out *destination IP address*:14550 to the end of the MAVProxy command.
-   You can add as many separate - -out parameters as you want depending
-   on how many extra ground stations you are running.
+#. The commands above already forward telemetry to the local ground
+   station. Add one ``--out`` option for each remote ground station.
+   For example, on Linux:
+
+   .. code-block:: bash
+
+       mavproxy.py --out 127.0.0.1:14550 --out 192.0.2.10:14550
+
+   Replace ``192.0.2.10`` with the IP address of the remote ground station
+   as seen from the computer running MAVProxy.
 #. Set each ground station to listen for UDP packets on port 14550 and, again, make sure its firewall is not blocking incoming traffic on UDP port 14550.
 
