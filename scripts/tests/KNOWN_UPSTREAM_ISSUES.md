@@ -340,15 +340,17 @@ any genuinely new warning in the same build.
 
 ## 9. Sub and Blimp load a user-alerts script for a page they do not have
 
-**Status: fixed.** Sub and Blimp no longer load the script. The offline
-archive test no longer ignores missing `useralerts.js` files.
+**Status: fixed.** Both wikis include the shared alerts page and script.
+Each wiki supplies its firmware name through the script tag. Only pages
+with an alerts table fetch the manifest. The offline archive test now
+reports any missing `useralerts.js` file.
 
 **Where:** `sub/source/conf.py` and `blimp/source/conf.py` (`html_js_files`),
 against `common/source/_static/useralerts.js` and
 `common/source/docs/common-user-alerts.rst` (their `copywiki` markers).
 
-**Symptom:** every page of the Sub and Blimp wikis requests
-`_static/useralerts.js` and receives 404. Live on ardupilot.org today:
+**Original symptom:** every page of the Sub and Blimp wikis requested
+`_static/useralerts.js` and received 404.
 
 ```
 ardupilot.org/copter/_static/useralerts.js  ->  200
@@ -356,39 +358,11 @@ ardupilot.org/sub/_static/useralerts.js     ->  404
 ardupilot.org/blimp/_static/useralerts.js   ->  404
 ```
 
-**Cause:** six wikis declare `./useralerts.js` in `html_js_files`; four are
-listed in that file's `copywiki` marker. Ordinary template drift, all on master:
-`988225988` added user alerts, `1437da11a` set the marker to the four vehicles
-that then existed, `15bc5face` initialised Blimp from Copter and `dfeeba78b`
-initialised Sub from Blimp, each inheriting the `conf.py` line. Nobody widened
-the marker.
-
-**The fix is to remove the declaration, NOT to widen the marker.** Widening it
-looks like the obvious repair and is a regression. The script writes its table
-into `$('.useralerts-list tbody')`, an element that exists only on the
-`common-user-alerts` page, and that page's own marker is
-`copter,plane,rover,antennatracker` - so Sub and Blimp do not have it. The
-script also branches on the URL for copter, plane, rover and tracker only, so
-`vehicle` would be `undefined` on those two wikis in any case.
-
-Shipping the file to them therefore renders nothing, and replaces a cheap local
-404 with a successful load that then calls
-`$.getScript('https://firmware.ardupilot.org/useralerts/manifest.js')` on every
-page view, cross-origin, to populate a selector matching nothing. Measured that
-way round before it was reverted.
-
-**Consequence as it stands:** one failed request per page on two wikis. Nothing
-is broken for readers, because there is no alerts page on those wikis to break.
-
-**Worth deciding separately:** whether Sub and Blimp should have user alerts at
-all. Making that work is three changes, not one - the page's marker, the
-script's marker, and `sub`/`blimp` branches in the script's vehicle detection -
-and it is a product question rather than a build bug.
-
-**Also visible from here:** the script is loaded on every page of all four
-wikis that have it, and fetches the external manifest on each one, while doing
-anything only on the single alerts page. Roughly 860 requests' worth of that on
-Copter alone per full crawl.
+**Cause:** six wikis declared `./useralerts.js` in `html_js_files`, but the
+script and page only went to four. `988225988` added user alerts and `1437da11a`
+set the marker to the four vehicles that then existed.
+`15bc5face` initialised Blimp from Copter and `dfeeba78b` initialised Sub
+from Blimp. Both inherited the script reference without the files.
 
 **How it was found:** `test_offline_archives.py`, `check_no_dangling_assets()`,
 which resolves every local `.js` and `.css` reference in every built page

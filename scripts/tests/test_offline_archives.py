@@ -266,7 +266,7 @@ def check_archives_carry_current_static():
 
 def check_no_dangling_assets():
     """No built page references a local script or stylesheet that is not there."""
-    ref = re.compile(rb'(?:src|href)="([^"]+\.(?:js|css))"')
+    ref = re.compile(rb'(?:src|href)="([^"?#]+\.(?:js|css))(?:[?#][^"]*)?"')
     # No browser loads the theme's IE conditional comments.
     ie_only = re.compile(rb"<!--\[if[^>]*>.*?<!\[endif\]-->", re.DOTALL)
     missing, checked = {}, 0
@@ -281,7 +281,7 @@ def check_no_dangling_assets():
                 # Local references only.
                 if url.startswith(("http://", "https://", "//", "data:")):
                     continue
-                seen.add((url.split("?")[0], page))
+                seen.add((url, page))
         for url, page in seen:
             # Root-relative URLs resolve against frontend/, the deployed webroot.
             base = (REPO / "frontend") if url.startswith("/") else page.parent
