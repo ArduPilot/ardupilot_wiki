@@ -146,11 +146,13 @@ Each specific serial driver then implements its own ``get_reading()`` method to 
             // Parse the byte and accumulate valid distances in sum.
         }
 
+        // ... request the next reading from the sensor
         if (valid_count > 0) {
             reading_m = sum / valid_count;
             return true;
         }
 
+        // ... if all readings were invalid, return an out-of-range distance
         return false;
     }
 
@@ -255,4 +257,4 @@ It uses semaphores to ensure no interference with other SPI devices on the same 
                                                             FUNCTOR_BIND_MEMBER(&AP_InertialSensor_Invensense::_poll_data, void));
     }
 
-The ``start()`` method registers ``_poll_data()`` at the configured backend rate. This is 1000Hz by default, or faster on IMUs with fast sampling, depending on the board and ``INS_GYRO_RATE``. The callback runs on the bus thread with the device semaphore held, so it must not acquire that semaphore again.
+The ``start()`` method registers ``_poll_data()`` at the configured backend rate. This is 1000Hz by default, or faster on IMUs with fast sampling, depending on the board and ``INS_GYRO_RATE``. The callback runs on the bus thread with the device semaphore held, so it does not need to take that semaphore itself.
