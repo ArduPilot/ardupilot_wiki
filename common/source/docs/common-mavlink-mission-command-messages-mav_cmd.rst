@@ -10,7 +10,7 @@ Mission Commands
 
 This article describes the mission commands that are supported by Copter, Plane, Sub and Rover when switched into Auto mode.
 
-.. note:: there are many other MAVLink commands that a GCS or other device can send to the autopilot. See the ArduPilot/navlink repository, or the documentation for your GCS.
+.. note:: there are many other MAVLink commands that a GCS or other device can send to the autopilot. See the `ArduPilot/mavlink repository <https://github.com/ArduPilot/mavlink>`__, or the documentation for your GCS.
 
 [site wiki="copter"]
 A simpler list just for :ref:`Copter can be found here <copter:mission-command-list>`
@@ -20,7 +20,7 @@ Overview
 ========
 
 The MAVLink protocol defines a large number of
-`MAV_CMD <https://github.com/ArduPilot/mavlink/blob/master/message_definitions/v1.0/common.xml#L1008>`__
+`MAV_CMD <https://mavlink.io/en/messages/common.html#mav_commands>`__
 waypoint command types (sent in a ``MAVLink_mission_item_message``).
 ArduPilot implements handling for the subset of these commands and
 command parameters that are *most relevant* and meaningful for each of
@@ -31,7 +31,7 @@ This article lists and describes the commands and command-parameters
 that are supported on each of the vehicle types. Any parameter that is
 "grey" is not supported by the autopilot and will be ignored. They are
 still documented to make it clear which properties are supported by
-the `MAV_CMD protocol <https://github.com/ArduPilot/mavlink/blob/master/message_definitions/v1.0/common.xml#L1008>`__
+the `MAV_CMD protocol <https://mavlink.io/en/messages/common.html#mav_commands>`__
 are not implemented by the vehicle.
 
 Some commands and command parameters are not implemented because they
@@ -104,7 +104,7 @@ defined in a terrain database).
 .. note::
 
    The other frame types are defined in the MAVLink protocol (see
-   `MAV_FRAME <https://github.com/ArduPilot/mavlink/blob/master/message_definitions/v1.0/common.xml#L795>`__)
+   `MAV_FRAME <https://mavlink.io/en/messages/common.html#MAV_FRAME>`__)
    are not supported for mission commands.
 
 How accurate is the information?
@@ -118,13 +118,15 @@ extremely likely that it is not supported on ArduPilot.
 The reason for this is that the information was predominantly inferred
 by inspecting the command handlers for messages:
 
--  The switch statement in `AP_Mission::mavlink_to_mission_cmd <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Mission/AP_Mission.cpp#L466>`__
-   was inspected to determine which commands are handled by *all*
-   vehicle platforms, and which parameters from the message are stored.
--  The command handler switch for each vehicle type
-   (`Plane <https://github.com/ArduPilot/ardupilot/blob/master/ArduPlane/commands_logic.cpp#L33>`__,
-   `Copter <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/commands_logic.cpp#L49>`__,
-   `Rover <https://github.com/ArduPilot/ardupilot/blob/master/Rover/commands_logic.cpp#L25>`__)
+-  `AP_Mission::mavlink_int_to_mission_cmd <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Mission/AP_Mission.cpp>`__
+   shows how ArduPilot converts mission items and which parameters it stores.
+-  `AP_Mission::start_command <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Mission/AP_Mission.cpp>`__
+   handles shared commands and passes other commands to the vehicle.
+-  The switch in ``start_command()`` for each vehicle type
+   (`Plane <https://github.com/ArduPilot/ardupilot/blob/master/ArduPlane/commands_logic.cpp>`__,
+   `Copter <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/mode_auto.cpp>`__,
+   `Rover <https://github.com/ArduPilot/ardupilot/blob/master/Rover/mode_auto.cpp>`__,
+   `Sub <https://github.com/ArduPilot/ardupilot/blob/master/ArduSub/commands_logic.cpp>`__)
    tells us which commands are likely to be supported in each vehicle
    and which parameters are passed to the handler.
 
@@ -169,8 +171,8 @@ cases, the mapping should be obvious.
 Commands supported by Copter
 ============================
 
-This list of commands was inferred from the command handler in
-`/ArduCopter/mode_auto.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/mode_auto.cpp#L388>`__.
+For vehicle-specific handling, see ``ModeAuto::start_command()`` in
+`/ArduCopter/mode_auto.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/mode_auto.cpp>`__.
 
 - :ref:`MAV_CMD_NAV_WAYPOINT <mav_cmd_nav_waypoint>`
 - :ref:`MAV_CMD_NAV_RETURN_TO_LAUNCH <mav_cmd_nav_return_to_launch>`
@@ -220,8 +222,8 @@ This list of commands was inferred from the command handler in
 Commands supported by Sub
 =========================
 
-This list of commands was inferred from the command handler in
-`/ArduSub/commands_logic.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduSub/commands_logic.cpp#L7>`__.
+For vehicle-specific handling, see ``Sub::start_command()`` in
+`/ArduSub/commands_logic.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduSub/commands_logic.cpp>`__.
 
 - :ref:`MAV_CMD_NAV_WAYPOINT <mav_cmd_nav_waypoint>`
 - :ref:`MAV_CMD_NAV_RETURN_TO_LAUNCH <mav_cmd_nav_return_to_launch>`
@@ -267,8 +269,8 @@ This list of commands was inferred from the command handler in
 Commands supported by Plane
 ===========================
 
-This list of commands was inferred from the command handler in
-`/ArduPlane/commands_logic.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduPlane/commands_logic.cpp#L33>`__.
+For vehicle-specific handling, see ``Plane::start_command()`` in
+`/ArduPlane/commands_logic.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduPlane/commands_logic.cpp>`__.
 
 - :ref:`MAV_CMD_NAV_WAYPOINT <mav_cmd_nav_waypoint>`
 - :ref:`MAV_CMD_NAV_RETURN_TO_LAUNCH <mav_cmd_nav_return_to_launch>`
@@ -323,7 +325,7 @@ This list of commands was inferred from the command handler in
 Commands supported by Rover
 ===========================
 
-This list of commands was inferred from the command handler in
+For vehicle-specific handling, see ``ModeAuto::start_command()`` in
 `/Rover/mode_auto.cpp <https://github.com/ArduPilot/ardupilot/blob/master/Rover/mode_auto.cpp>`__.
 
 - :ref:`MAV_CMD_NAV_WAYPOINT <mav_cmd_nav_waypoint>`
