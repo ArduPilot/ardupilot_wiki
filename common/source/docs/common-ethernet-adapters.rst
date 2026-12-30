@@ -21,6 +21,7 @@ Hardware
 - :ref:`CubePilot CubeNode ETH <common-cubepilot-cubenodeeth>`: serial to ethernet adapter to allow non-ethernet autopilots to work over ethernet using PPP
 - `CubePilot CubeLAN 8-Port Switch <https://docs.cubepilot.org/user-guides/switch/cubelan-8-port-switch>`__ : ethernet switch using the CubePilot preferred 5-pin connector
 - `SkyPulse Communication Hub <https://shop.skypulse.com/products/communication-hub>`__ : Compact 4-port 10/100 Mbps Ethernet switch with an optional SFP cage for fiber-optic connectivity, 6–36 V input, and locking connectors.
+- `OPTYRON Fiber Optic Spools with Ethernet Converters <https://www.fiberopticlinks.com/products/disposable-fiber-optic-spools/>`__ : matched pair of 100 Mbps Ethernet to single-mode fiber converters (5-27 V input, 35 g vehicle board) and a single-use fiber spool of 1 to 40 km that pays out from the vehicle, for places where radio does not reach (not yet tested with ArduPilot by the supplier)
 
 .. toctree::
     :hidden:
