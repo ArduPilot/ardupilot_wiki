@@ -16,7 +16,7 @@ The EKF failsafe monitors the health of EKF (the position and attitude estimatio
 
 The EKF failsafe monitors the health of EKF (the position and attitude estimation system) to catch problems with the vehicle's position estimate (often caused by GPS glitches or compass errors).
 
-In fixed wing flight a bad EKF solution is handled by falling back to the DCM attitude estimator, so no failsafe action is taken. The EKF failsafe described on this page therefore only applies to QuadPlanes, and only while flying in a VTOL mode that requires a position estimate (QLOITER, QRTL, QLAND, QAUTOTUNE and VTOL AUTO). It is not active in QSTABILIZE, QHOVER or QACRO, nor in any fixed wing mode.
+In fixed wing flight a bad EKF solution is handled by falling back to the DCM attitude estimator, so no failsafe action is taken. The EKF failsafe described on this page therefore only applies to QuadPlanes, and only while flying in a VTOL mode that requires a position estimate (QLOITER, QRTL, QLAND, QAUTOTUNE, VTOL AUTO and GUIDED with VTOL navigation). QRTL counts for its whole return, including its fixed wing approach, and so does the default fixed wing approach of a VTOL landing in AUTO. With the spiral approach (:ref:`Q_OPTIONS<Q_OPTIONS>` bit 4) only the VTOL stage of the landing is covered. It is not active in QSTABILIZE, QHOVER or QACRO, nor in any other fixed wing mode.
 
 [/site]
 
@@ -73,8 +73,13 @@ After an EKF failsafe occurs, the pilot can re-take control (using the flight mo
 
 [site wiki="plane"]
 
-- If the QuadPlane is flying a VTOL part of an AUTO mission the vehicle will switch to :ref:`QLAND <qland-mode>` mode, since the pilot is not controlling the vehicle with the sticks
-- In any other VTOL mode requiring position (QLOITER, QRTL, QLAND, QAUTOTUNE) the vehicle will switch to :ref:`QHOVER <qhover-mode>` mode, which holds altitude and gives the pilot control of roll and pitch so the vehicle can be flown home manually
+- If the QuadPlane is flying a VTOL part of an AUTO mission (including the default fixed wing approach of a VTOL landing), or is in :ref:`QRTL <qrtl-mode>`, the vehicle will switch to :ref:`QLAND <qland-mode>` mode. In QRTL the switch to QLAND ends the return, including if the vehicle is still on the fixed wing approach
+- This QLAND does not use the position estimate: it holds zero roll and pitch and descends at the landing rate, so it drifts with the wind rather than holding position. It does not brake first, so if the failsafe happens at fixed wing speed the vehicle may travel several hundred metres before touching down. Switch to :ref:`QHOVER <qhover-mode>` to take control
+- In this QLAND the roll and pitch sticks are ignored and yaw still works. It stays this way until the mode is changed, and selecting QLAND again does not bring back position control. With :ref:`Q_OPTIONS<Q_OPTIONS>` bit 15 set, raising the throttle above 70% stops the descent or climbs, as in a normal QLAND
+- If the QuadPlane is already in :ref:`QLAND <qland-mode>` (including a QLAND started by a battery or other failsafe), it stays in QLAND and the landing continues, without the position estimate as above
+- In any other VTOL mode requiring position (QLOITER, QAUTOTUNE, and GUIDED with VTOL navigation) the vehicle will switch to :ref:`QHOVER <qhover-mode>` mode, which holds altitude with the throttle stick centred and gives the pilot control of roll and pitch so the vehicle can be flown home manually. Without valid RC input QHOVER descends at 0.5 m/s
+
+.. note:: If the mode was entered by a fence breach and :ref:`FENCE_OPTIONS<FENCE_OPTIONS>` bit 0 (the default on Plane) is set, mode changes are refused while the breach lasts, so the EKF failsafe cannot change mode and the vehicle stays in the fence action's mode (for example QRTL). The refused change is not tried again when the breach clears.
 
 There is no ``FS_EKF_ACTION`` parameter on Plane, these actions are fixed. After an EKF failsafe occurs, the pilot can re-take control using the flight mode switch, either in QHOVER/QSTABILIZE or by transitioning back to fixed wing flight.
 
