@@ -78,7 +78,7 @@ For DDFP tails using V4.5 or later
 If no :ref:`collective-to-tailrotor-compensation` is used, then it is recommended that the :ref:`H_YAW_TRIM<H_YAW_TRIM>` parameter is set to minimize the yaw I term in the hover.  To determine this:
 
 - Ensure PID logging is switched on in the :ref:`LOG_BITMASK<LOG_BITMASK>` parameter.
-- Hover the aircraft, maintaining altitude.  For best results, this is preferentially done on a light wind day. If possible, leave the aircraft drift with the wind and mintain a fixed height (ALT HOLD is very useful for this).
+- Hover the aircraft, maintaining altitude.  For best results, this is preferentially done on a light wind day. If possible, let the aircraft drift with the wind and maintain a fixed height (ALT HOLD is very useful for this).
 - After the flight, download the log and find the ``PIDY.I`` message.  Zoom in the on that portion of the flight with the hovering (should be a relatively flat line). Determine the average value of the I term. Enter this average value in the :ref:`H_YAW_TRIM<H_YAW_TRIM>` parameter.
 - To confirm this has been done correctly repeat the flight.  Now, in the hovering portion of the flight, the yaw I Term should be close to zero.
 

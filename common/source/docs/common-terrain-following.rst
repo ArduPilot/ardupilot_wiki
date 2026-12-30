@@ -95,7 +95,7 @@ the terrain may vary significantly. Key uses are:
    photos
 -  **FPV flying.** When flying FPV in CRUISE mode it is useful to
    maintain constant height above the ground so you can spend more time
-   enjoying the scenary and less time avoiding hills
+   enjoying the scenery and less time avoiding hills
 -  **Regulatory Compliance.** Many countries have restrictions on the
    altitude drones must fly at or below, often 400' (about 120m). With
    terrain following enabled, missions items and other limits can be specified in AGL (terrain) 

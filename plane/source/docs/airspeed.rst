@@ -103,7 +103,7 @@ Calibration
 ===========
 
 The airspeed sensor reading is automatically zeroed by the autopilot during
-initialization and value set in the :ref:`ARSPD_OFFSET<ARSPD_OFFSET>` automatically, so it is good practice during windy conditions to placea loose fitting cover over the pitot tube that shields the front hole
+initialization and value set in the :ref:`ARSPD_OFFSET<ARSPD_OFFSET>` automatically, so it is good practice during windy conditions to place a loose fitting cover over the pitot tube that shields the front hole
 and the four small side holes from the wind. This cover should be fitted
 prior to power on and removed before flight. If you forget to do this,
 you can always place the cover and repeat the airspeed auto-zero using

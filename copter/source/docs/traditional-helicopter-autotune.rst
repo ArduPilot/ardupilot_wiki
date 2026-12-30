@@ -52,7 +52,7 @@ User can specify the tuning desired using the :ref:`AUTOTUNE_SEQ<AUTOTUNE_SEQ>` 
 |                                                     | +---------+----------------------------------------+|
 +-----------------------------------------------------+-----------------------------------------------------+
 
-** Max gain determination is always done before tuning Rate D and Rate P gains. This test determines the maximum allow values of ``ATC_RAT_xxx_D`` & ``ATC_RAT_xxx_P`` so that the helicopter never experiences servere oscillations due to raising these gains too high.  Since the maximum allowable values of ``ATC_RAT_xxx_D`` & ``ATC_RAT_xxx_P`` are found, tuning is done by incrementing these gains by 5% of their maximum allowable value.
+** Max gain determination is always done before tuning Rate D and Rate P gains. This test determines the maximum allowable values of ``ATC_RAT_xxx_D`` & ``ATC_RAT_xxx_P`` so that the helicopter never experiences severe oscillations due to raising these gains too high.  Since the maximum allowable values of ``ATC_RAT_xxx_D`` & ``ATC_RAT_xxx_P`` are found, tuning is done by incrementing these gains by 5% of their maximum allowable value.
 
 :ref:`Axes Bitmask<AUTOTUNE_AXES__AC_AutoTune_Heli>`
 -----------------------------------------------------------

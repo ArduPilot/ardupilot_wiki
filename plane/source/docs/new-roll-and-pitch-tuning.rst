@@ -9,7 +9,7 @@ Except for very heavy, slow, or extremely nimble vehicles, Autotune should produ
 
    The default values for the roll and pitch controllers in Plane prior to Autotuning are quite deliberately a bit small for most aircraft. This is because small values may cause ArduPilot to not navigate as well and be sluggish, but are less likely to cause the aircraft to crash.
 
-.. note:: There is a new YAW controller which can be used in ACRO mode (previous versions had no YAW rate stabilization in ACRO mode). This controller can be AutoTuned just like roll and pitch during an AutoTuning session using AUTOTUNE mode or RCx_OPTION = 107 on a switch. This is independent of the yaw dampner and side-slip controller used in other angle stabilized modes such as CRUISE or AUTO (see :ref:`yaw-controller-tuning`) below.
+.. note:: There is a new YAW controller which can be used in ACRO mode (previous versions had no YAW rate stabilization in ACRO mode). This controller can be AutoTuned just like roll and pitch during an AutoTuning session using AUTOTUNE mode or RCx_OPTION = 107 on a switch. This is independent of the yaw damper and side-slip controller used in other angle stabilized modes such as CRUISE or AUTO (see :ref:`yaw-controller-tuning`) below.
 
 
 Preconditions

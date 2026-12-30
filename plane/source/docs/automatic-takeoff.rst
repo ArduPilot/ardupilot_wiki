@@ -88,7 +88,7 @@ motor starts. A value of at least 2 (which is 0.2 seconds and the default for th
 recommended for a hand launch. More may be needed.
 
 The :ref:`TKOFF_THR_MINSPD <TKOFF_THR_MINSPD>` parameter is a minimum ground speed (as measured
-by the GPS) before the motor starts after the above dealy. This is an additional safety
+by the GPS) before the motor starts after the above delay. This is an additional safety
 measure to ensure the aircraft is out of your hand before the motor
 starts. A value of 4m/s is a good starting point if you wish this safety feature to be active. The default is 0, which would allow the motor to start immediately after the above delay with most GPSes since their velocity estimate is usually a bit noisy.
 

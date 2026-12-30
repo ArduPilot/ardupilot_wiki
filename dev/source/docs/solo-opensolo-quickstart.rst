@@ -20,7 +20,7 @@ Prerequisites (get these first, and install them to your PC):
    
 .. note::  
 
-   If you are running windows, then you also need to nsure that git is set to leave line endings untouched. This command should fix that: 
+   If you are running windows, then you also need to ensure that git is set to leave line endings untouched. This command should fix that: 
 
 ::
 
@@ -85,7 +85,7 @@ Update Solo :
 
 note/s:
 
-   If you have not SSH'd into your Solo before and changed things, you may be propted for a ssh password when doing 'ssh' or 'scp' commands. 
+   If you have not SSH'd into your Solo before and changed things, you may be prompted for an ssh password when doing 'ssh' or 'scp' commands. 
    The 'root' password to use is 'TjSDBkAu'.  more details here: https://dev.3dr.com/starting-network.html
    Two reboots of Solo may be required
    Your LED colours will be different that you are used to. Red cycling during first reboot, rainbow cycling during second reboot. maybe.  

@@ -33,7 +33,7 @@ The most common type of ESC calibration for small electric aircraft is
 the max-throttle/min-throttle method.
 
 To perform this type of calibration you will need to be able to power to your motor/escs separately from power to the autopilot. Normally this is easily accomplished
-by not conneectting the avehicle's main battery and just powering the autopilot via its USB connection.
+by not connecting the vehicle's main battery and just powering the autopilot via its USB connection.
 The steps for calibration are:
 
 - start with the autopilot powered via USB, but with the ESC unpowered (normally just by leaving the flight battery disconnected) and

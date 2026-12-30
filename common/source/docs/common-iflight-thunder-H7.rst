@@ -109,7 +109,7 @@ to use DShot. Channels 1-8 support bi-directional dshot.
 Battery Monitoring
 ==================
 
-The board has a built-in voltage senso and a current sensor input. The voltage sensor can handle up to 6S
+The board has a built-in voltage sensor and a current sensor input. The voltage sensor can handle up to 6S
 LiPo batteries.
 
 The correct battery setting parameters are:

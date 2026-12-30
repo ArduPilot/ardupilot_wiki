@@ -290,7 +290,7 @@ and vice versa. The goal is to use the feed-forward gain to reduce the required
 changes in this integrator value to trim the aircraft to a new airspeed. If the
 TECS.iph value becomes more negative when the demanded airspeed increases, make the
 :ref:`TECS_PTCH_FF_K <TECS_PTCH_FF_K>` more negative. If the TECS.iph value becomes 
-more positive when the demanded aispeed increases, make the :ref:`TECS_PTCH_FF_K <TECS_PTCH_FF_K>`
+more positive when the demanded airspeed increases, make the :ref:`TECS_PTCH_FF_K <TECS_PTCH_FF_K>`
 value more positive. When this process in complete and the feed-forward gain is providing 
 most of the pitch attitude change needed, the TECS.iph value doesn't need to change much.
 This gives better tracking of changes in demanded airspeed.

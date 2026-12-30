@@ -5,7 +5,7 @@
 Battery Voltage Compensation
 ============================
 
-As a flight progresses the battery voltage will gradually lower as power is consumed. This affects the maximum climb rate, and the cruising speed in systems with no airpeed sensor. Plane provides two mechanisms to cope with this, one for forward motor(s) and another for VTOL motors.
+As a flight progresses the battery voltage will gradually lower as power is consumed. This affects the maximum climb rate, and the cruising speed in systems with no airspeed sensor. Plane provides two mechanisms to cope with this, one for forward motor(s) and another for VTOL motors.
 
 Forward Motor Compensation
 ==========================

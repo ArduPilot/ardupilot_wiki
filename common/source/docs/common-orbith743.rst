@@ -107,7 +107,7 @@ All motor outputs (M1–M8) support:
 * PWM
 * Mixing DShot and PWM within the same timer group is **not allowed**. Groups must be uniformly configured. Output timer groups are:
    1/2, 3/4, 5/6, 7/8.
-* Servo outputs (Outputs 9-12, marked S1–S4) on PA15, PB3, PD12, and PD13 (TIM2 and TIM4 timers) are PWM only. Output 13 (marked LED) is in a separate group and supports PWM/DShot or serial LED operation and is configured for serail LED operation by default.
+* Servo outputs (Outputs 9-12, marked S1–S4) on PA15, PB3, PD12, and PD13 (TIM2 and TIM4 timers) are PWM only. Output 13 (marked LED) is in a separate group and supports PWM/DShot or serial LED operation and is configured for serial LED operation by default.
 
 GPIOs
 =====

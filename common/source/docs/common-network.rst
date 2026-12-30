@@ -164,7 +164,7 @@ Connecting to Webserver via Network Attached Autopilot
 In order to connect an autopilot running the webserver to the local network to allow other PCs to access the server:
 
 - connect autopilot to the local network (directly or via Ethernet switch)
-- make sure ``NET_IPADDR`` is an address within the local network range or use the network DHCP server to set it if using the Ethernet interface. For PPP configurations the connected PPP access peripheral should be already setup for network operation as required, and its PPP daemon should have an arp proxy runniing.
+- make sure ``NET_IPADDR`` is an address within the local network range or use the network DHCP server to set it if using the Ethernet interface. For PPP configurations the connected PPP access peripheral should be already setup for network operation as required, and its PPP daemon should have an arp proxy running.
 - connect local webrowser to "http://<NET_IPADDR>:8080" (note: type exactly as shown... "https://" will not work)
 
 Cable Adapters, Cabling, and Wiring

@@ -137,7 +137,7 @@ Displaying  rxssi  alongside with the respective RC channel's input value in you
 At strongest reception, Ch5 shows a PWM value of 1904 us. With the transmitter switched off, it will drop to 1093 us. Setting  :ref:`RSSI_CHAN_HIGH<RSSI_CHAN_HIGH>`  and  :ref:`RSSI_CHAN_LOW<RSSI_CHAN_LOW>`  respectively allows to scale the used PWM range to 0 - 100 % with optimal resolution.
 
 .. note::
-    Certain sBus protocol variances may lead to channel values not being updated during receiver failsafe conditions. In this case, you will see the last valid RSSI value displayed during a failsafe. As the received signal strength usually gradually decreases under flight conditions, this will likely not have any negative effects. However, during setup and testing it might be confusing to see RSSI freezed at a compareably high value while your RC transmitter is actually switched off.
+    Certain sBus protocol variances may lead to channel values not being updated during receiver failsafe conditions. In this case, you will see the last valid RSSI value displayed during a failsafe. As the received signal strength usually gradually decreases under flight conditions, this will likely not have any negative effects. However, during setup and testing it might be confusing to see RSSI frozen at a comparably high value while your RC transmitter is actually switched off.
 
 
 

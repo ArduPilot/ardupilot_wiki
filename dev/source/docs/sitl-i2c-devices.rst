@@ -16,7 +16,7 @@ The SITL (software in the loop) simulates many different i2c devices, including:
 Overview
 ========
 
-``SITL/SIM_I2C.cpp`` contains the instantitions and initialisation of the buses and drivers.  It also contains the hook used by the SITL HAL to make simulated i2c bus transactions with the device, ``I2C::ioctl``
+``SITL/SIM_I2C.cpp`` contains the instantiations and initialisation of the buses and drivers.  It also contains the hook used by the SITL HAL to make simulated i2c bus transactions with the device, ``I2C::ioctl``
 
 ``SITL/SIM/I2CDevice.h`` declares the I2CDevice class from which all simulated I2C drivers inherit from.  The general structure of an I2CDevice is:
 

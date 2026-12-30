@@ -4,7 +4,7 @@
 Academic Works Involving ArduPilot
 ==================================
 
-This is a curated list of links for academic dissertaions, theses, papers and the like which heavily reference ArduPilot.
+This is a curated list of links for academic dissertations, theses, papers and the like which heavily reference ArduPilot.
 
 Using ArduPlane in a tethered setup for generating electricity: `Modeling, Simulation, Hardware Development, and Testing of a Lab-Scale AirborneWind Energy System <https://www.uvic.ca/research/centres/iesvic/assets/docs/dissertations/thesis-klein-miloslavich-2020.pdf>`__
 

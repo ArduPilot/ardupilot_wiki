@@ -12,7 +12,7 @@ With ArduPilot (AP) it is possible to use a fully functional, powerful autonomou
 integrated autopilot boards, including onboard battery monitoring and an onboard OSD. Due to ArduPilot's 
 multitude of options and parameters, a first time setup may seem daunting. 
 This guide attempts to provide the necessary instructions to get airborne on a typical ArduPlane setup with autonomous 
-flight fleatures and is intentionally focussing only a small part of what ArduPilot has to offer. 
+flight features and is intentionally focussing on only a small part of what ArduPilot has to offer. 
 For a more in-depth explanation of flight features see the `full setup guide <arduplane-setup.html>`__.
 ArduPilot's additional features and options (terrain following, airspeed use, autoland features, logging,
 compass setup etc.) are left for you to pursue in the future. The goal in here is to get you in the air,
@@ -96,7 +96,7 @@ use the RCMAP_n parameters. You CAN change the direction of each input (ie rever
 box in MP, if you cannot change it in your TX. Adjust your TX subtrims to 1500uS for neutral as close as possible, perfection is not required. The next step will compensate for residual offsets. However, set the throttle trim such that
 at low throttle, it is 50-75uS GREATER than its lowest value possible. This will be used to
 allow you to setup a throttle failsafe value lower than your throttle stick's low position. After this, NEVER adjust your
-TX trims or subtrims again, all further trim procederes will be performed on your FC exclusively!
+TX trims or subtrims again, all further trim procedures will be performed on your FC exclusively!
 
 Follow the RC Calibration steps as prompted.
 
@@ -152,7 +152,7 @@ output range in this tab. Default is 1100 to 1900uS. Depending on your individua
 can be adjusted. Values of 1000/2000uS usually provide full throws.
 
 Now check that the servos move in the correct directions to level the plane when moved around while in STAB or FBWA mode. 
-Reverse the sevos with the reverse box for a servo if needed. If you have correctly adjusted the TX channel directions in part B above, then they will move in the correct directions also in MANUAL mode. 
+Reverse the servos with the reverse box for a servo if needed. If you have correctly adjusted the TX channel directions in part B above, then they will move in the correct directions also in MANUAL mode. 
 
 -  OSD
 

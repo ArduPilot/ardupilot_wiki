@@ -13,7 +13,7 @@ Features
 • STM32F103C8T6 IOMCU microcontroller
 • 3x IMUs, 2- ICM-42652(SPI), one ICM42688-P(SPI)
    • internal heater for IMUs temperature control
-   • internal Soft Rubber Damping Ball isolation for All interna IMUs
+   • internal Soft Rubber Damping Ball isolation for All internal IMUs
 • 2x barometers, BMP388(SPI)
 • Built-in RAMTRON(SPI)
 • microSD card slot

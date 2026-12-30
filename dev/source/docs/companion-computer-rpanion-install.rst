@@ -114,7 +114,7 @@ After the above installation is complete, perform the initial setup of Rpanion S
   - MAVLink Version: 2.0
   - Push the "Start Telemetry" button but note that no packets will be received until the autopilot is configured as described below
 
-- Connect the autopilot to your PC with a USB cable and then connect with any GCS (e.g. Mission Planner, QGC) and set the following parameters.  Please note these assume Serial1 (aka Telem1) is physicall connected to the RPI:
+- Connect the autopilot to your PC with a USB cable and then connect with any GCS (e.g. Mission Planner, QGC) and set the following parameters.  Please note these assume Serial1 (aka Telem1) is physically connected to the RPI:
 
   - SERIAL1_BAUD = 921 (921600 bps)
   - SERIAL1_PROTOCOL = 2 (MAVLink2)

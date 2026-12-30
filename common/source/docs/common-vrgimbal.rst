@@ -56,7 +56,7 @@ to MOT1, MOT2 and MOT3 respectively.
 The "RC2" pin (label on the underside of the board) should be connected
 to the Pixhawk's AUX OUT 1 signal pin (see image above).
 
-The gound pin which is on the edge of the board near "RC2" should be
+The ground pin which is on the edge of the board near "RC2" should be
 connected to the Pixhawk's AUX OUT 1 "-" pin (see image above).
 
 Operation
