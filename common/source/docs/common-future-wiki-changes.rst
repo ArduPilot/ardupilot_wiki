@@ -48,6 +48,7 @@ New Board Support
 - ZeroOneX9, see https://github.com/ArduPilot/ardupilot_wiki/pull/8448
 - BBL-Ei-1, see https://github.com/ArduPilot/ardupilot_wiki/pull/8449
 - ZP-MH743, see https://github.com/ArduPilot/ardupilot_wiki/pull/8450
+- YARIV6S, see https://github.com/ArduPilot/ardupilot_wiki/pull/8503
 
 New Peripheral Support
 ======================
