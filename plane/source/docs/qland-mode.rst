@@ -23,6 +23,11 @@ QLAND Mode attempts to bring the QuadPlane straight down at the position the veh
 -  If the vehicle does not have GPS lock the horizontal control will be
    as in QSTABILIZE mode so the pilot can control the roll and pitch lean
    angle of the QuadPlane.
+-  After an :ref:`EKF failsafe <ekf-inav-failsafe>` QLAND holds zero roll
+   and pitch and ignores the roll and pitch sticks (yaw still works). It
+   does not brake, so from fixed wing speed it may travel several hundred
+   metres before touching down. Selecting QLAND again does not bring back
+   position control; switch to QHOVER to take control.
 
 
 .. warning::
