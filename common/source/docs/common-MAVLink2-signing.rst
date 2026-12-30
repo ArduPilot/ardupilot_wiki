@@ -12,6 +12,12 @@ Telemetry downlink data is unaffected.
 
 USB connections are unaffected, allowing full connection to an autopilot using an unknown passkey and allowing the user to erase (disable signing) or change the passkey it uses.
 
+.. warning::
+
+   Dataflash logs and crash dumps can contain the signing key. The ground station's telemetry log (tlog) can contain it too, if the key was set during that session, even over USB. Anyone who has the key, and can reach the vehicle's MAVLink connection, can send it signed commands.
+
+   Do not share dataflash logs or crash dumps made while a signing key was configured, or at any time after that. Do not share telemetry logs from a session in which you set the key, or downloaded such a log or crash dump over MAVLink. If you have already shared one, set a new signing key over USB, not over a radio link, because the key is sent unencrypted.
+
 Configuration
 =============
 

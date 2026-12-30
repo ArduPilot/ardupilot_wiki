@@ -31,7 +31,9 @@ If the dataflash log cannot be found, find the git-hash of the firmware.  This a
 .. image:: ../../../images/git-hash.png
    :target: ../_images/git-hash.png
 
-Open a `new issue <https://github.com/ArduPilot/ardupilot/issues/new/choose>`__ on the ArduPilot GitHub repository, include "watchdog" in the title, state the autopilot board and firmware version, and attach the crash_dump.bin file, log file and/or git-hash as described above.  If the files cannot be uploaded directly, please include a link to where they can be downloaded from.
+.. warning:: If :ref:`MAVLink signing <common-MAVLink2-signing>` is, or ever was, set up on the autopilot, or on another one that used the same SD card, crash dumps and logs can contain the signing key. Do not attach them to a public issue or forum post, or post a public link to them. Instead, say in the issue or post that signing was set up.
+
+Open a `new issue <https://github.com/ArduPilot/ardupilot/issues/new/choose>`__ on the ArduPilot GitHub repository, include "watchdog" in the title, state the autopilot board and firmware version, include the git-hash if you have it, and, unless the warning above applies, attach the crash dump file and/or log file as described above.  If you are attaching files and they cannot be uploaded directly, please include a link to where they can be downloaded from.
 
 Determining that a Watchdog Reset Occurred
 ==========================================
