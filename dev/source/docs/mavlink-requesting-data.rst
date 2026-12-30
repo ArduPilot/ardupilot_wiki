@@ -53,10 +53,10 @@ Before ArduPilot 4.7 these were the ``SRx_`` parameters, numbered from 0 instead
     - MAVn_EXTRA1
 
       - `ATTITUDE <https://mavlink.io/en/messages/common.html#ATTITUDE>`__
-      - `SIMSTATE <https://mavlink.io/en/messages/common.html#SIMSTATE>`__
-      - `AHRS2 <https://mavlink.io/en/messages/common.html#AHRS2>`__
-      - `AHRS3 <https://mavlink.io/en/messages/common.html#AHRS3>`__
-      - `PID_TUNING <https://mavlink.io/en/messages/common.html#PID_TUNING>`__
+      - `SIMSTATE <https://mavlink.io/en/messages/ardupilotmega.html#SIMSTATE>`__
+      - `AHRS2 <https://mavlink.io/en/messages/ardupilotmega.html#AHRS2>`__
+      - `AHRS3 <https://mavlink.io/en/messages/ardupilotmega.html#AHRS3>`__
+      - `PID_TUNING <https://mavlink.io/en/messages/ardupilotmega.html#PID_TUNING>`__
 
     - MAVn_EXTRA2
 
@@ -64,21 +64,21 @@ Before ArduPilot 4.7 these were the ``SRx_`` parameters, numbered from 0 instead
 
     - MAVn_EXTRA3
 
-      - `AHRS <https://mavlink.io/en/messages/common.html#AHRS>`__
+      - `AHRS <https://mavlink.io/en/messages/ardupilotmega.html#AHRS>`__
       - `HWSTATUS <https://mavlink.io/en/messages/ardupilotmega.html#HWSTATUS>`__
       - `SYSTEM_TIME <https://mavlink.io/en/messages/common.html#SYSTEM_TIME>`__
       - `RANGEFINDER <https://mavlink.io/en/messages/ardupilotmega.html#RANGEFINDER>`__
       - `DISTANCE_SENSOR <https://mavlink.io/en/messages/common.html#DISTANCE_SENSOR>`__
-      - `TERRAIN_REQUEST <https://mavlink.io/en/messages/common.html#TERRAIN>`__
+      - `TERRAIN_REQUEST <https://mavlink.io/en/messages/common.html#TERRAIN_REQUEST>`__
       - `BATTERY2 <https://mavlink.io/en/messages/ardupilotmega.html#BATTERY2>`__ (deprecated, use BATTERY_STATUS)
       - `BATTERY_STATUS <https://mavlink.io/en/messages/common.html#BATTERY_STATUS>`__
       - `MOUNT_STATUS <https://mavlink.io/en/messages/ardupilotmega.html#MOUNT_STATUS>`__
       - `OPTICAL_FLOW <https://mavlink.io/en/messages/common.html#OPTICAL_FLOW>`__
       - `GIMBAL_REPORT <https://mavlink.io/en/messages/ardupilotmega.html#GIMBAL_REPORT>`__
-      - `MAG_CAL_REPORT <https://mavlink.io/en/messages/ardupilotmega.html#MAG_CAL_REPORT>`__
+      - `MAG_CAL_REPORT <https://mavlink.io/en/messages/common.html#MAG_CAL_REPORT>`__
       - `MAG_CAL_PROGRESS <https://mavlink.io/en/messages/ardupilotmega.html#MAG_CAL_PROGRESS>`__
       - `EKF_STATUS_REPORT <https://mavlink.io/en/messages/ardupilotmega.html#EKF_STATUS_REPORT>`__
-      - `VIBRATION <https://mavlink.io/en/messages/ardupilotmega.html#VIBRATION>`__
+      - `VIBRATION <https://mavlink.io/en/messages/common.html#VIBRATION>`__
       - `RPM <https://mavlink.io/en/messages/ardupilotmega.html#RPM>`__
       - `ESC_TELEMETRY_1_TO_4 <https://mavlink.io/en/messages/ardupilotmega.html#ESC_TELEMETRY_1_TO_4>`__
       - `ESC_TELEMETRY_5_TO_8 <https://mavlink.io/en/messages/ardupilotmega.html#ESC_TELEMETRY_5_TO_8>`__
