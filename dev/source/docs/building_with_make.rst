@@ -183,7 +183,7 @@ correct installation of the AVR tools.
 
 (Linux and Windows only)The GNU awk utility is required, but it has not
 been installed or cannot be found. Check that \`gawk --version\` works
-at the command promp. You may need to specify its location explicitly
+at the command prompt. You may need to specify its location explicitly
 with the AWK option.
 
 .. toctree::

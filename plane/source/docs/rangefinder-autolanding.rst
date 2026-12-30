@@ -23,7 +23,7 @@ follow the glide slope and to flare at the right time.
    rangefinder is working correctly.
 
 Also note that if you have a longer range rangefinder then it is a very
-good idea to set the minimum range of the rangerfinder well above zero.
+good idea to set the minimum range of the rangefinder well above zero.
 For example, the PulsedLight Lidar has a typical range of over 40
 meters, and when it gets false readings it tends to read ranges of less
 than 1 meter. And setting :ref:`RNGFND1_MIN <RNGFND1_MIN>` to 1.5 , if its the first system rangefinder, will discard any rangefinder readings below 1.5 meters, and will
@@ -37,7 +37,7 @@ A value for :ref:`LAND_FLARE_SEC<LAND_FLARE_SEC>` of 1.5 and :ref:`LAND_FLARE_AL
 Impact of Glide Slope Terrain variation
 =======================================
 
-If using rangefinder during landing, the rangefinder readings, once engaged (ie when getting good readings below the :ref:`RNGFND1_MAX<RNGFND1_MAX>` altitude on approach), will continuously adjust the glide slope target altitudes as it approaches. If the terrain is irregular, or there is a deep ditch before the runway threshold, using the rangefinder can actually be worse than just using the barometeric altitude.
+If using rangefinder during landing, the rangefinder readings, once engaged (ie when getting good readings below the :ref:`RNGFND1_MAX<RNGFND1_MAX>` altitude on approach), will continuously adjust the glide slope target altitudes as it approaches. If the terrain is irregular, or there is a deep ditch before the runway threshold, using the rangefinder can actually be worse than just using the barometric altitude.
 
 In these cases, you may wish to lower the :ref:`RNGFND1_MAX<RNGFND1_MAX>` altitude to a value closer to the expected vehicle altitude at the end of the runway so that it engages and is used shortly before the flare.
 

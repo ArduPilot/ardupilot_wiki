@@ -31,7 +31,7 @@ Installing the Edison in The Cube
 
 To install the Edison into The Cube Carrier board:
 
--   Remove the four side screews from The Cube
+-   Remove the four side screws from The Cube
 
    .. image:: ../images/intel-edison-pixhawk2-remove-screws.png
        :width: 50%

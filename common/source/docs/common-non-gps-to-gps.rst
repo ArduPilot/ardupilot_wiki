@@ -40,7 +40,7 @@ The fusing of all velocities should be disabled by unchecking the :ref:`EK3_SRC_
 
 - :ref:`EK3_SRC_OPTIONS <EK3_SRC_OPTIONS>` = 0
 
-The pilot can manually switch between the source sets using a 3-position [site wiki="plane,copter,rover,sub"]:ref:`auxiliary switch <common-auxiliary-functions>`\ [/site][site wiki="blimp"]:ref:`auxiliary switch <copter:common-auxiliary-functions>`\ [/site] configured for "EKF Pos Source" (90).  When the switch is pulled low, the primary source set will be used.  Middle position is for the secondary source set and High is for the tiertiary source set.  If the transmitter's channel 8 switch is to be used set:
+The pilot can manually switch between the source sets using a 3-position [site wiki="plane,copter,rover,sub"]:ref:`auxiliary switch <common-auxiliary-functions>`\ [/site][site wiki="blimp"]:ref:`auxiliary switch <copter:common-auxiliary-functions>`\ [/site] configured for "EKF Pos Source" (90).  When the switch is pulled low, the primary source set will be used.  Middle position is for the secondary source set and High is for the tertiary source set.  If the transmitter's channel 8 switch is to be used set:
 
 - :ref:`RC8_OPTION <RC8_OPTION>` = 90 (EKF Pos Source)
 

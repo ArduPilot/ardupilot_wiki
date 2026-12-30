@@ -52,7 +52,7 @@ CAN bus with UAVCAN
 - packet based protocol for very long distances
 - high speed, typically 1 Mb (however only 50% of the bus bitrate can really be used without major collisions)
 - at least 3 pins required (GND, CAN HI, CAN LO). Optionally VCC can be used to power nodes
-- point-to-point topology. Star or stubs topolgy is not advised
+- point-to-point topology. Star or stubs topology is not advised
 - termination is required at each end of the bus
 
 .. image:: ../images/code-overview-can-bus.png

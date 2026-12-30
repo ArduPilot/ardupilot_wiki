@@ -75,7 +75,7 @@ ALT 1           RX1(PPM)/TX1
 RC Input
 ========
 
-RC input is configured on the SBUS pin which drives the UART1 RX pin via an inverter. It supports all RC unidirectional protocols (ie Not PPM, FPORT or other bidirectional protocols with telemetry). :ref:`BRD_ALT_CONFIG<BRD_ALT_CONFIG>` = 1 enables the RX1 pin for use with bidrectional RX like CRSF.
+RC input is configured on the SBUS pin which drives the UART1 RX pin via an inverter. It supports all RC unidirectional protocols (ie Not PPM, FPORT or other bidirectional protocols with telemetry). :ref:`BRD_ALT_CONFIG<BRD_ALT_CONFIG>` = 1 enables the RX1 pin for use with bidirectional RX like CRSF.
 
 OSD Support
 ===========

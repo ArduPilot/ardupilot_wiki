@@ -30,7 +30,7 @@ Gear backlash is a problem with many geared dc motors and this can negatively af
 ESCs/Motor Drivers
 ==================
 
-A list of verified ESCs/motor drivers can be fouind on the :ref:`brushed motors<common-brushed-motors>` page.
+A list of verified ESCs/motor drivers can be found on the :ref:`brushed motors<common-brushed-motors>` page.
 
 GPS + Compass
 =============

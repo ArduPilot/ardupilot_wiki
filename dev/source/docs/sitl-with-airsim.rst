@@ -455,7 +455,7 @@ For increasing the number of simulated vehicles, just modify the ``NCOPTERS`` va
 ROS with Multi-Vehicle Simulation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Using ROS for multi-vehicle tasks is a common usecase and Mavros is used for working with Mavlink-based vehicles. There are some example scripts demonstrating how to use Mavros with multiple vehciles in ArduPilot.
+Using ROS for multi-vehicle tasks is a common usecase and Mavros is used for working with Mavlink-based vehicles. There are some example scripts demonstrating how to use Mavros with multiple vehicles in ArduPilot.
 
 First is the `multi_vehicle.sh script <https://github.com/ArduPilot/ardupilot/tree/master/libraries/SITL/examples/Airsim/multi_vehicle.sh>`__ which launches multiple ArduCopter binaries with different SYSIDs and ports for each vehicle. Usage is similar to the above script -
 

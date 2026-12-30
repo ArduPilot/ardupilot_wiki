@@ -107,7 +107,7 @@ Notes
    landing in manual mode with flaps set to full on your transmitter,
    and you flip the mode to RTL or some other mode to abort the landing
    and go back to an auto mode, flaps will stay full. You need to
-   retract them on your transimitter.
+   retract them on your transmitter.
 -  ``SERVOx_MIN`` and ``SERVOx_MAX`` for Flaperon output channels limit
    deflection of Flaperons and you can use the TRIM value to move the
    neutral position in case you want more down travel than up travel.

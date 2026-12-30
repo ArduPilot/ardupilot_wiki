@@ -12,7 +12,7 @@ Balancing
 
 .. image:: /images/balance_bot-balancing.png
 
-A Balance Bot is inherently unstable about its pitch axis. If the vehicle is not perfectly verticle (e.g. pitch angle of zero), gravity applies a torque that causes the vehicle to fall over in the direction of pitch. To counteract this, the motors must apply a reverse torque which causes the vehicle to accelerate in the direction of pitch.
+A Balance Bot is inherently unstable about its pitch axis. If the vehicle is not perfectly vertical (e.g. pitch angle of zero), gravity applies a torque that causes the vehicle to fall over in the direction of pitch. To counteract this, the motors must apply a reverse torque which causes the vehicle to accelerate in the direction of pitch.
 
 .. image:: /images/balance_bot-control.png
 

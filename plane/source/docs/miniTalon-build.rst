@@ -17,11 +17,11 @@ Overview
 
 Among hobbyists, the X-UAV MiniTalon has become one of the most popular FPV Plane platforms due to its excellent flying characteristics and high efficiency flight. Durations of greater than 1 hour are easily obtained, with durations exceeding 2X that possible with easily obtained components.
 
-It is capable a relatively high load capacity, allowing it to carry HD video cameras, on fully stabilized gimbles for long duration flights. And configured as a basic FPV plane it is also very manuerable and sporty.
+It is capable of a relatively high load capacity, allowing it to carry HD video cameras, on fully stabilized gimbals for long duration flights. And configured as a basic FPV plane it is also very maneuverable and sporty.
 
 This guide illustrates some general building tips, as well as a basic ArduPlane configuration for an FPV plane.
 
-Many of the photos and descriptions are borrowed from Mark QVale's `website <https://itsqv.com>`_. which shows many other configurations, tips, and 3D printed parts, including many gimbles, for the MiniTalon. An `RCG thread <https://www.rcgroups.com/forums/showthread.php?2043439-Talon-MINI-FPV-plane-official-thread>`_ also has extensive information on variations.
+Many of the photos and descriptions are borrowed from Mark QVale's `website <https://itsqv.com>`_. which shows many other configurations, tips, and 3D printed parts, including many gimbals, for the MiniTalon. An `RCG thread <https://www.rcgroups.com/forums/showthread.php?2043439-Talon-MINI-FPV-plane-official-thread>`_ also has extensive information on variations.
 
 The MiniTalon also leads itself well to `QuadPlane applications <https://mozzie.readthedocs.io/en/latest/Overview.html>`__.
 
@@ -198,10 +198,12 @@ Compass
 Similarly, a compass can be added by attaching to the autopilot's CL1/DA1 or CL2/DA2 pins. This is also optional and provides marginally better navigation tracking in CRUISE and AUTO modes.
 
 
-Gimbles
+.. _gimbles:
+
+Gimbals
 -------
 
-Many options exist for mounting either an HD recording camera and/or the flight video camera to a pan/tilt controllable mount. In addition, these gimble mounts can even be stabilized in one or more axis. to provide cinema-like stability. Mark Qvale's `website <https://itsqv.com>`_ has many examples and versions.
+Many options exist for mounting either an HD recording camera and/or the flight video camera to a pan/tilt controllable mount. In addition, these gimbal mounts can even be stabilized in one or more axis. to provide cinema-like stability. Mark Qvale's `website <https://itsqv.com>`_ has many examples and versions.
 
  .. tip:: It is usually not a good idea to have the flight camera mounted on a stabilized mount since the operator will lose the feedback of the plane's attitude while flying.
 

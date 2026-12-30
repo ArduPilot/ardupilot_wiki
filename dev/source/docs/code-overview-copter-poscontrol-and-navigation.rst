@@ -24,7 +24,7 @@ At the highest level, AC_WPNav, AC_Circle and AC_Loiter libraries are peers and 
 - AC_WPNav is made up of three independent controllers (these may be separated into individual libraries in the future):
 
   - Waypoint attempts to fly the vehicle in a straight line to a target waypoints.  This interface accepts a 3D target destination specified as a latitude, longitude and altitude or as an offset from the EKF origin
-  - Spline flies the vehile in a smooth curved path to a 3D target waypoint with a final velocity that will allow it to continue smoothly towards a subsequent waypoint.  Its interface is very similar to the Waypoint controller above
+  - Spline flies the vehicle in a smooth curved path to a 3D target waypoint with a final velocity that will allow it to continue smoothly towards a subsequent waypoint.  Its interface is very similar to the Waypoint controller above
   - Brake tries to slow the vehicle to a stop as quickly as possible
   - Waypoint, Spline and Brake controllers do not use PIDs directly.  Instead they update target positions or velocities which are then passed to the Position Controller
 

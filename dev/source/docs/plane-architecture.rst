@@ -4,7 +4,7 @@
 Plane Architecture Overview
 ============================
 
-This page attempts to roughly show the ArduPlane architecture.  Please note it was not written by Plane experts so there may be some inaccuraies.
+This page attempts to roughly show the ArduPlane architecture.  Please note it was not written by Plane experts so there may be some inaccuracies.
 
 .. image:: ../images/plane_architecture.png
     :target: ../_images/plane_architecture.png
