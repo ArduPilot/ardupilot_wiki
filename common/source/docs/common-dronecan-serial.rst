@@ -14,7 +14,7 @@ Up to three ports can be mapped into the vehicle from the peripheral and their b
 - Second, the driver's ``CAN_Dx_UC_SER_EN`` must be set to "1"  to enable this feature. A reboot may be required to allow the following parameters to be shown and set. Note that up to 3 serial ports may be enabled per driver. For the following only the first port (1) parameters will be listed:
 
 - :ref:`CAN_D1_UC_S1_NOD<CAN_D1_UC_S1_NOD>`: CAN remote node number for serial port. See "Setting the Node Number" section below.
-- :ref:`CAN_D1_UC_S1_IDX<CAN_D1_UC_S1_IDX>`: The peripheral' Serial Port index that the following parameters apply. This selects the SERIALx of the peripheral and its corresponding UART. Consult the peripherals specifications or its "hwdef.dat" file `here <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_HAL_ChibiOS/hwdef>`__ to determine its index.
+- :ref:`CAN_D1_UC_S1_IDX<CAN_D1_UC_S1_IDX>`: The peripheral' Serial Port index that the following parameters apply. This selects the SERIALx of the peripheral and its corresponding UART. Consult the peripherals specifications or its "hwdef.dat" file `here <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_HAL_ChibiOS/hwdef>`__ to determine its index. If the peripheral has Ethernet and AP_Periph 4.8 or later, 11 to 14 select its network ports ``NET_P1`` to ``NET_P4`` instead, see :ref:`common-mavlink-over-can-ethernet`.
 - :ref:`CAN_D1_UC_S1_BD<CAN_D1_UC_S1_BD>`: The baud rate for the port
 - :ref:`CAN_D1_UC_S1_PRO<CAN_D1_UC_S1_PRO>`: The ports protocol for the device/connection to its UART.
 
