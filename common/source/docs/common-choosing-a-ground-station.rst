@@ -21,8 +21,8 @@ often also used to monitor the live video streams from a UAV’s cameras.
 
 A GCS is also required to setup the configuration of the autopilot prior to its use and to update the autopilot's firmware.
 
-There are at least ten different ground control stations. On desktop there is *Mission
-Planner*, *APM Planner 2*, *MAVProxy*, *QGroundControl*, *UgCS*, *LOGOS*, *FlightZoomer*, *ArduDeck*, and *CORV GCS*. For Tablet/Smartphone there are
+There are at least ten different ground control stations. On desktop the most commonly used are *Mission
+Planner*, *APM Planner 2*, *MAVProxy* and *QGroundControl*. Less often used are *UgCS*, *LOGOS*, *FlightZoomer*, *ArduDeck* and *CORV GCS*. For Tablet/Smartphone there are
 *QGroundControl*, *Tower* (DroidPlanner 3), *MAVPilot*, *AndroPilot*, *SidePilot*, *ArduDeck* and *Field Mission Planner* that can be
 used to communicate with ArduPilot.
 
@@ -80,11 +80,11 @@ user base and a reduced feature set when compared with others.
 MAVProxy
 --------
 
-Linux GCS often used by code developers. Primarily a command line
+A GCS often used by code developers. Primarily a command line
 interface with graphical modules for map and mission editing. Written in
 Python, and extensible via python modules.
 
--  **Platform**: Linux
+-  **Platform**: Linux, Windows, Mac OS X
 -  **Licence**: `Open source <https://github.com/tridge/MAVProxy/blob/master/COPYING.txt>`__
    (GPLv3)
 
@@ -110,6 +110,9 @@ It's unique among the GCS offerings as it runs on all platforms desktop and mobi
 
 -  `Website <http://qgroundcontrol.com/>`__
 -  `Support Forum <https://discuss.px4.io/c/qgroundcontrol/15>`__
+
+Less Often Used Desktop GCSs
+============================
 
 UgCS - Universal Ground Control Station
 ---------------------------------------
