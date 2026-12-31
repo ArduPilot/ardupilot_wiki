@@ -5,15 +5,13 @@
 
 
 ========================
-
 ADTi Cameras and Gimbals
-
 ========================
 
 
 `ADTi <https://www.adti.camera/>`__ manufactures high-resolution mapping
-cameras for survey drones. Documentation, specifications,
-flight-controller connection guides and firmware for each model are
+cameras for survey drones, often paired with Gremsy gimbals. Documentation, specifications,
+flight-controller connection guides for each model are
 maintained on GitHub at https://github.com/adti-camera
 
 .. image:: ../../../images/adti-title-image.png
@@ -52,22 +50,26 @@ Where to Buy
 ------------
 
 Cameras can be purchased directly from
-`ADTi <https://www.adti.camera/contact>`__
+`ADTi <https://www.adti.camera/pages/contact>`__
 
 
 Connecting to the Autopilot
 ---------------------------
 
-Connect the camera's SHUTTER pin to one of the autopilot's PWM outputs
-(e.g. AUXOUT 5). The port location may be different for each camera
-type; refer to the model documentation linked above, or the
-`ADTi support site <https://www.adti.camera/support>`__, for the
+For PWM or relay triggering, connect the camera's SHUTTER pin to one
+of the autopilot's PWM outputs (e.g. AUXOUT 5), and set the camera's
+trigger mode switch to match the wiring (PWM or GPIO). MAVLink
+triggering needs no trigger pin. The wiring diagram below is for the
+ADTi 24S V3 and shows a 12-28 V supply; check your camera's own
+voltage range before wiring power (for example 12-24 V for the
+26S V3, 10-25 V for the 24L V2, 10-18 V for the ILX-LR1 PRO). The
+port location may be different for each camera type; refer to the
+model documentation linked above, or the
+`ADTi support site <https://www.adti.camera/tools/docs>`__, for the
 SHUTTER pin location of your camera.
 
 .. image:: ../../../images/adti-autopilot-wiring.png
-
     :target: ../_images/adti-autopilot-wiring.png
-
     :width: 450px
 
 To control the camera shutter using PWM set the following parameters.
@@ -96,6 +98,10 @@ AUXOUT 5 is connected to the camera's shutter trigger
 - :ref:`CAM1_RELAY_ON <CAM1_RELAY_ON>` = 0 (Low)
 
 - :ref:`RELAY1_PIN <RELAY1_PIN>` = 54 (AUXOUT5)
+
+- :ref:`RELAY1_FUNCTION <RELAY1_FUNCTION>` = 4 (Camera)
+
+Reboot the autopilot after changing the relay pin.
 
 - :ref:`SERVO13_FUNCTION <SERVO13_FUNCTION>` = -1 (GPIO)
 
@@ -186,8 +192,8 @@ https://github.com/adti-camera/adti-ilx-lr1-pro
 Firmware and Software
 ---------------------
 
-- Firmware releases and flashing instructions are published in each
-  model repository, for example the 26S V3:
+- Firmware releases and flashing instructions are currently published
+  for the 26S V3:
   https://github.com/adti-camera/adti-26s-v3/tree/main/firmware
 - ADTi Camera Assistant (Windows 64) is used for camera connection,
   parameter adjustment and firmware upgrade on supported models; see
