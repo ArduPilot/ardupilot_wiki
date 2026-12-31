@@ -47,14 +47,12 @@ Roll Tuning
 
 This should allow you to get a reasonable tune for Pitch and Yaw. Roll is tuned like STEP 10 for Roll in :ref:`QuadPlane<quadplane-vtol-tuning>`. Roll axis can even be AutoTuned using QAUTOTUNE, if restricted to only the roll axis using :ref:`Q_AUTOTUNE_AXES<Q_AUTOTUNE_AXES>`.
 
-Using the Quick Tune LUA Applet
-===============================
+Using QUICKTUNE
+===============
 
-For systems using an autopilot with sufficient memory to run :ref:`LUA scripts <common-lua-scripts>`, such as F7 and H7 based controllers, this process has been automated via a LUA Applet for non-Tailsitter class QuadPlanes, which do not use FF PID terms in their tuning. However, it still can be used for Tailsitters on those types of axes.
+:ref:`QUICKTUNE<quicktune>` automates VTOL rate tuning. It is intended for axes which do not use FF PID terms, as is usual for non-Tailsitter QuadPlanes, but it can still be used for Tailsitters on those types of axes. Use :ref:`QWIK_AXES<QWIK_AXES>` to select which axes are tuned.
 
-See the `Quick VTOL Tune LUA script <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/applets/VTOL-quicktune.md>`__.
-
-For each FF dominated axis, proceed as above to determine the FF term and set the I term equal to it. Then the applet can be run since it will not change the I term during the process if the FF term is non-zero.
+For each FF dominated axis, proceed as above to determine the FF term and set the I term equal to it. Then QUICKTUNE can be run, since it will not change the I term during the process if the FF term is non-zero.
 
 VTOL Gain Scaling for Redundant Actuators
 =========================================

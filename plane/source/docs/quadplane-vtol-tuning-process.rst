@@ -392,16 +392,12 @@ have sufficient battery to last through an autotuning session then you can autot
 - :ref:`QUICKTUNE <quicktune>`
 - QAUTOTUNE Mode (no longer the recommended method, and is not compiled into most firmware).
 
-Using the Quick VTOL Tune LUA Applet to Automate Tuning
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.. note:: As of ArduPlane 4.6, this is now integrated into the firmware as code, directly.
+Using QUICKTUNE to Automate Tuning
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-For systems using an autopilot with sufficient memory to run :ref:`LUA scripts <common-lua-scripts>`, such as F7 and H7 based controllers, this process has been automated via a LUA Applet.
+Follow the instructions in the :ref:`QUICKTUNE<quicktune>` page. It is built into ArduPlane firmware 4.6 and later, so no script is needed.
 
-Be sure that scripting has been setup and sufficient memory has been allocated, as explained in :ref:`LUA scripts <common-lua-scripts>`.
-
-See the `Quick VTOL Tune LUA script <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/applets/VTOL-quicktune.md>`__.
-
+.. note:: For firmware versions before 4.6, use the `VTOL-quicktune.lua applet <https://github.com/ArduPilot/ardupilot/blob/Plane-4.5/libraries/AP_Scripting/applets/VTOL-quicktune.md>`__ instead. This requires an autopilot capable of running :ref:`LUA scripts <common-lua-scripts>`. For versions 4.2 to 4.4, use the applet from that version's branch.
 
 Using the QAUTOTUNE mode to Automate Tuning
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -459,7 +455,7 @@ The most important of these parameters is:
 
 QAUTOTUNE mode tuning will set the :ref:`Q_A_ACC_P_MAX<Q_A_ACC_P_MAX>`, :ref:`Q_A_ACC_R_MAX<Q_A_ACC_R_MAX>` and :ref:`Q_A_ACC_Y_MAX<Q_A_ACC_Y_MAX>` parameters to their maximum based on measurements done during the QAUTOTUNE tests. These values should not be increased beyond what QAUTOTUNE suggests without careful testing. In most cases pilots will want to reduce these values significantly.
 
-The Quick VTOL Tune LUA Applet will not adjust these from defaults and you may adjust them to get the feel you desire.
+QUICKTUNE will not adjust these from defaults and you may adjust them to get the feel you desire.
 
 For aircraft designed to carry large directly mounted payloads, the maximum values of :ref:`Q_A_ACC_P_MAX<Q_A_ACC_P_MAX>`, :ref:`Q_A_ACC_R_MAX<Q_A_ACC_R_MAX>` and :ref:`Q_A_ACC_Y_MAX<Q_A_ACC_Y_MAX>` should be reduced based on the minimum and maximum takeoff weight (TOW):
 

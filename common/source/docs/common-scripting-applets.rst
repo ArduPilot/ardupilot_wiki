@@ -28,7 +28,7 @@ RockBlock-9704.lua                          Send and receive MAVLink messages vi
 Script_Controller.lua                       Allows selection of multiple scripts and missions on SD Card
 SmartAudio.lua                              Smart Audio control
 UniversalAutoLand.lua                       Allow easy, unpre-planned operation at any location with the protection of a do-land-start autoland sequence
-VTOL-quicktune.lua                          VTOL-quicktuning applet
+VTOL-quicktune.lua                          VTOL-quicktuning applet for multicopters. QuadPlanes should use the built-in QUICKTUNE feature in Plane 4.6 and later
 advance-wp.lua                              Advance the current mission waypoint via an RC switch
 ahrs-set-origin.lua                         Sets the AHRS/EKF origin to a specified Location
 ahrs-source-extnav-optflow.lua              Help vehicles automatically switch between ExternalNav and optical flow
