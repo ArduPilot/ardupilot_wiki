@@ -9,6 +9,8 @@ QuikTune
 
 The `VTOL QuikTune <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/applets/VTOL-quicktune.md>`__ Lua script simplifies the process of finding a good tune for a multicopter's attitude control parameters.
 
+.. note:: Copter requires the Lua script. The built-in QUICKTUNE feature (``QWIK_`` parameters and ``RCx_OPTION`` = 181) is only available in Plane, for QuadPlanes.
+
 The script slowly increases the relevant gains until it detects an oscillation.  It then reduces the gains by 60% and moves onto the next gain.
 Once all the gains have been tuned the tune completes and the user can decide to save or discard the new gains.
 
@@ -53,7 +55,7 @@ Running QuikTune
 - Arm and takeoff in Loiter mode and climb to a height of about 3m
 - Begin the tune by moving the RC switch to the middle position OR push MP's Aux Function's "Mid" button
 - Monitor the progress of the tune using the GCS's Messages tab
-- If necessary reposition the vehicle using the RC transmitter.  This will temporarily pause tuning and restore the original gains.  Tuning will resume a few seconds after the RC sticks are returned to their center position
+- If necessary reposition the vehicle using the RC transmitter.  This will temporarily pause tuning.  Tuning will resume a few seconds after the RC sticks are returned to their center position
 - If the vehicle begins oscillating violently cancel the tune by moving the RC switch to the low position OR push MP's Aux Function's "Low" button
 - Once the tune has completed accept the new gains by moving the RC aux switch to the high position OR push MP's Aux Function's "High" button
 - Land and disarm the vehicle

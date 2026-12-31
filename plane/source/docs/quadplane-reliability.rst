@@ -9,7 +9,7 @@ Large commercial QuadPlanes not only represent significant investments, but also
 - Utilize an autopilot with redundant IMUs and sensors
 - Utilize a quality airspeed sensor, compass, and GPS. Redundant sensors are suggested, if possible.
 - Read and follow the Wiki's :ref:`plane-configuration-landing-page` and :ref:`quadplane-setup` instructions. Be sure to setup the :ref:`Q_M_BAT_VOLT_MAX<Q_M_BAT_VOLT_MAX>` and :ref:`Q_M_BAT_VOLT_MIN<Q_M_BAT_VOLT_MIN>` parameters.
-- Follow the Wiki's :ref:`quadplane-vtol-tuning-process` instructions before the first hovers. In step 10, using the QuickTune LUA script is preferable to manual TX tuning, or using the AUTOTUNE mode. Be sure to :ref:`autocal the airspeed sensor<calibrating-an-airspeed-sensor>` in the first Fixed Wing flight and follow the :ref:`Fixed Wing Tuning<tuning-quickstart>` and subsequent tuning pages' instructions.
+- Follow the Wiki's :ref:`quadplane-vtol-tuning-process` instructions before the first hovers. Using :ref:`QUICKTUNE<quicktune>` (Step 12) is preferable to manual TX tuning, or using the QAUTOTUNE mode. Be sure to :ref:`autocal the airspeed sensor<calibrating-an-airspeed-sensor>` in the first Fixed Wing flight and follow the :ref:`Fixed Wing Tuning<tuning-quickstart>` and subsequent tuning pages' instructions.
 - After the first VTOL/FW/VTOL flights, use MAVExplorer's MAGFIT utility to refine the :ref:`compass calibration <common-magfit>`.
 
 Suggested Parameters (differing from defaults)
