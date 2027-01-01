@@ -103,6 +103,7 @@ Vehicles from Non-Partners
 * `MotoDoro Farm Mapper (Plane) <https://motodoro.com/blog/detail/00005-farm-mapper-vtol.html>`__
 * `UAV Mapper from TuffWing <http://www.tuffwing.com/products/drone_mapper.html>`__
 * `LP Mini Orca HVTOL Drone <https://www.aidronix.com/?product=lp-mini-orca-hvtol-drone>`__
+* `XFly X1200 VTOL <https://www.xfly-model.com/productinfo/3717378.html>`__
 [/site]
 [site wiki="rover"]
 * `BathyDrone mapping boats <https://www.bathydrone-usv.com>`__
