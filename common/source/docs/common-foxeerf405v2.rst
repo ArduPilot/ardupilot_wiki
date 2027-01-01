@@ -171,7 +171,7 @@ RC Input
 
 RC input is configured on the R2 (UART2_RX) pin. It supports all RC protocols except PPM and SBUS. See :ref:`common-rc-systems` for details for a specific RC system. :ref:`SERIAL2_PROTOCOL<SERIAL2_PROTOCOL>` is set to "23", by default, to enable this.
 
-- SBUS connects to the SBUS pad which inverts the input and applies it to to R2 input.
+- SBUS connects to the SBUS pad which inverts the input and applies it to R2 input.
 
 - FPort requires connection to T2 and :ref:`SERIAL2_OPTIONS<SERIAL2_OPTIONS>` be set to "7".
 

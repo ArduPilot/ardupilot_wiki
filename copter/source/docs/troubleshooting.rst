@@ -91,7 +91,7 @@ Check the following:
    weren't tightened down enough. If one can, despite its prop being
    tightened, that may mean that its motor shaft has been pushed down
    into the motor too far for the prop mount to get a grip. Take off the
-   prop and and use a small allen wrench to loosen the little set screw
+   prop and use a small allen wrench to loosen the little set screw
    that holds the shaft onto the motor. Then with pliers pull the shaft
    out until it's the same height as those of the other motors. Then
    tighten the set screw, and put the prop back and tighten it up again.

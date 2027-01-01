@@ -7,7 +7,7 @@ SkyRocket Throw Mode
 ..  youtube:: L8xTlBnlu9E
     :width: 100%
 
-The SkyViper is such a small frame that is is great for :ref:`Throw Mode <throw-mode>`.
+The SkyViper is such a small frame that it is great for :ref:`Throw Mode <throw-mode>`.
 If you want to try throw mode then first read the :ref:`throw mode documentation <throw-mode>`.
 
 Here are some extra tips for throw mode on the SkyViper:

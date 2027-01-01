@@ -76,7 +76,7 @@ PWM Output
 ==========
 The SkySakura H743 has 13 PWM outputs. M1-M8 are linked to sh1.0 8 pin connectors. The first 8 outputs support bi-directional DShot and DShot. Output 9-13 only support non-DShot protocols and 13 is configured as NEOPIXEL LED by default.
 
-The PWM are in in two groups:
+The PWM are in two groups:
 
 * PWM 1-2 in group1
 * PWM 3-4 in group2
