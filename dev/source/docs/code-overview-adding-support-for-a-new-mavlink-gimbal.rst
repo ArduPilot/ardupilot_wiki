@@ -93,7 +93,6 @@ Testing
 =======
 
 To test the system, you should be able to connect the gimbal to a
-Pixhawk as if it's a SToRM32 gimbal. In particular check the `"Set-up
-through the Mission Planner (MALVink
-protocol)" <http://copter.ardupilot.com/wiki/common-storm32-gimbal/#set-up_through_the_mission_planner_mavlink_protocol>`__
+Pixhawk as if it's a SToRM32 gimbal. In particular check the
+:ref:`"Setup if using MAVLink protocol" <copter:common-storm32-gimbal_configuring_the_gimbal>`
 section.
