@@ -10,91 +10,41 @@ This page attempts to explain how sensor drivers are written and integrated into
 Supported Protocols
 ===================
 
-`I2C <https://en.wikipedia.org/wiki/I%C2%B2C>`__, `SPI <https://en.wikipedia.org/wiki/Serial_Peripheral_Interface_Bus>`__,
-`UART (aka Serial) <https://en.wikipedia.org/wiki/Universal_asynchronous_receiver/transmitter>`__ and `CANBUS <https://en.wikipedia.org/wiki/CAN_bus>`__ (in particular UAVCAN/DroneCAN) protocols are supported.
+ArduPilot supports a wide variety of communication protocols including:
 
-If you plan to write a new driver, you will likely need to refer to the sensor's datasheet in order to determine which protocol it uses. Alternatively, you could utilize an intermediary node to move the necessary data back to the autopilot. 
+-  Analog / ADC
+-  PWM / Pulse Width
+-  I2C
+-  SPI
+-  Serial / UART
+-  :ref:`DroneCAN <copter:common-uavcan-setup-advanced>`
 
-I2C
----
+Common Driver Architecture
+==========================
 
-- one master, many slaves possible
-- a relatively simple protocol which is good for communicating over short-distances (i.e. less than 1m).
-- bus runs at 100kHz or 400kHz but the data rate is relatively low compared to other protocols.
-- only 4 pins are required (VCC, GND, SDA, SCL)
+Sensors that are common across vehicles (such as the range finder) are implemented as libraries which follow a "front-end / back-end" architecture.
 
-.. image:: ../images/code-overview-sensor-driver-i2c1.png
-.. image:: ../images/code-overview-sensor-driver-i2c2.png
+-  The **front-end** is the main interface to the rest of the code and typically handles parameter storage, scheduling updates, smoothing and/or averaging values and logging.  The front-end is named after the library (i.e. `AP_RangeFinder <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder.cpp>`__).
+-  The **back-end** handles the low-level communication with the sensor.  There is normally a single back-end class for each type of sensor (i.e. `AP_RangeFinder_MaxsonarI2CXL.cpp <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder_MaxsonarI2CXL.cpp>`__).
 
-SPI
----
+The front-end selects a rangefinder back-end using the ``RNGFNDx_TYPE`` parameter. A serial back-end also requires a UART configured with ``SERIALx_PROTOCOL=Rangefinder``.
 
-- one master, one slave
-- 20Mhz+ speed meaning it is very fast especially compared to I2C
-- only works over short distances (10cm)
-- requires at least 5 pins (VCC, GND, SCLK, Master-Out-Slave-In, Master-In-Slave-Out) + 1 slave select pin per slave
+How sensors are integrated into the vehicles
+============================================
 
-.. image:: ../images/code-overview-sensor-driver-spi1.png
-.. image:: ../images/code-overview-sensor-driver-spi2.png
+The vehicles read from the sensor libraries' front-end by calling their ``read()`` or ``update()`` methods from the :ref:`main loop's scheduler <code-overview-scheduling-your-new-code-to-run-intermittently>`.
+For example in Copter, the `read_rangefinder() <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/sensors.cpp>`__ method is scheduled to run at 20Hz.
 
-Serial / UART
--------------
+.. note::
 
-- one master, one slave
-- character based protocol good for communicating over longer distances compared to I2C and SPI (i.e. 1m)
-- relatively fast at 57Kbps ~ 1.5Mbps
-- at least 4 pins required (VCC, GND, TX, RX), plus 2 optional pins (Clear-To-Send, Clear-To-Receive)
+   Some very important sensors (like the `AP_InertialSensor <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_InertialSensor/AP_InertialSensor.cpp>`__ aka IMU/accelerometers/gyros) are read by backend callbacks scheduled by the HAL. The vehicle's main loop waits for a new IMU sample before running its next set of scheduled tasks, rather than just consuming the latest value. Sampling rates vary by sensor: for example, the L3G4200D is polled at 800Hz.
 
-CAN bus with UAVCAN
--------------------
+Example: RangeFinder
+====================
 
-- multimaster bus, any node can initiate transmission of data when they need to
-- packet based protocol for very long distances
-- high speed, typically 1 Mb (however only 50% of the bus bitrate can really be used without major collisions)
-- at least 3 pins required (GND, CAN HI, CAN LO). Optionally VCC can be used to power nodes
-- point-to-point topology. Star or stubs topolgy is not advised
-- termination is required at each end of the bus
+Most range finders (i.e. sonars, lidars) are read from the vehicle's main loop at 20Hz in Copter's ``read_rangefinder`` function.
 
-.. image:: ../images/code-overview-can-bus.png
-
-FrontEnd / BackEnd Split
-========================
-
-An important concept within the sensor driver architecture is the front-end / back-end split.
-
-.. image:: ../images/code-overview-sensor-drivers-febesplit.png
-
-The vehicle code only ever calls into the Library's (aka sensor driver's) front-end.
-
-On start-up the front-end creates one or more back-ends based either on automatic detection of the sensor (i.e. probing for a response on a known I2C address)
-or by using the user defined _TYPE params (i.e. RNGFND_TYPE, RNGFND_TYPE2).  The front-end maintains pointers to each back-end which are normally held within an array named _drivers[].
-
-User settable parameters are always held within the front-end.
-
-How and When the driver code is run
-===================================
-
-.. image:: ../images/copter-code-overview-architecture2.png
-
-The image above shows a zoomed in view of the ardupilot architecture.  The top-left blue box illustrates how the sensor driver's back-ends are run in a background thread.
-Raw data from the sensors is collected, converted into standard units and then held within buffers within the driver.
-
-The vehicle code's main thread runs regularly (i.e. 400hz for copter) and accesses the latest data available through methods in the driver's front-end.
-For example in order to calculate the latest attitude estimate, the AHRS/EKF would pull the latest accelerometer, gyro and compass information from the sensor drivers' front-ends.
-
-The image is a slight generalization, for drivers using I2C or SPI, they must run in the background thread so that the highrate communication with the sensor does not affect
-the main loop's performance but for driver's using a serial (aka UART) interface, it is safe to run in the main thread because the underlying serial driver itself collects data
-in the background and includes a buffer.
-
-Vehicle Code and Front-End Example
-==================================
-
-The example below shows how the Copter vehicle code pulls data from range finder (aka sonar, lidar) drivers.
-The Copter code's `scheduler <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/Copter.cpp#L170>`__ calls the vehicle's read_rangefinder() method at 20Hz.
-Below is this method, the latest version can be seen in the `sensors.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/sensors.cpp#L25>`__ file.
-The rangefinder.update() method is a call into the driver's front-end.
-
-.. code:: cpp
+.. code-block:: cpp
 
     void Copter::read_rangefinder(void)
     {
@@ -102,21 +52,24 @@ The rangefinder.update() method is a call into the driver's front-end.
 
         rangefinder_state.update();
         rangefinder_up_state.update();
-        // ...
+
+    #if HAL_PROXIMITY_ENABLED
+        if (rangefinder_state.enabled_and_healthy() || rangefinder_state.data_stale()) {
+            g2.proximity.set_rangefinder_alt(rangefinder_state.enabled, rangefinder_state.alt_healthy, rangefinder_state.alt_m_filt.get() * 100.0);
+        }
+    #endif
     }
 
 Below is the range finder driver's front-end `update method <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder.cpp#L253>`__.
-This gives the driver a chance to do any general processing it might want to within the main thread.
-Each back-end's update method is called in turn.
 
-.. code:: cpp
+.. code-block:: cpp
 
     void RangeFinder::update(void)
     {
         for (uint8_t i=0; i<num_instances; i++) {
             if (drivers[i] != nullptr) {
                 if ((Type)params[i].type.get() == Type::NONE) {
-                    // allow user to disable a rangefinder at runtime
+                    // allow user to disable a rangefinder at runtime by setting to none
                     state[i].status = Status::NotConnected;
                     state[i].range_valid_count = 0;
                     continue;
@@ -124,28 +77,84 @@ Each back-end's update method is called in turn.
                 drivers[i]->update();
             }
         }
-        // ...
+    #if HAL_LOGGING_ENABLED
+        Log_RFND();
+    #endif
     }
 
-UART/Serial Back-End Example
-============================
+The front-end iterates through each of the connected back-end drivers and calls their ``update()`` method.
 
-Next is the update method of the `LightWare back-end <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder_LightWareSerial.cpp>`__ using the serial protocol.
-As described on the `user wiki <https://ardupilot.org/copter/docs/common-lightware-sf10-lidar.html#serial-connection>`__ the serial range finder can be connected to any of the flight controller's serial ports but the user must specify which serial port, and what baud rate is used by setting the SERIALX_BAUD and SERIALX_PROTOCOL parameters.
+Reading from the Sensor
+=======================
 
-.. image:: ../images/code-overview-sensor-driver-uart1.png
+How the back-end actually reads from the sensor depends upon the protocol used to communicate with the sensor.
 
-Within the serial driver's `backend code <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder_Backend_Serial.cpp>`__, it first finds which UART the user would like to use via the serial_manager class which looks for the parameters settings described above.
+I2C and SPI drivers typically read sensor data from periodic callbacks, often in a background thread, so high-rate communication does not delay the vehicle's main loop. Serial drivers can be updated in the main loop because the UART driver reads incoming bytes asynchronously and buffers them. Avoid waiting or sleeping in a driver's runtime path, since that blocks the main loop or callback that runs it. See :ref:`Understanding ArduPilot threading <learning-ardupilot-threading>` for more information.
 
-.. image:: ../images/code-overview-sensor-driver8.png
+Serial / UART Drivers
+---------------------
 
-Each time the driver's back-end update() method is called it calls the get_reading method which checks if new characters have arrived from the sensor and then decodes them.
+Serial drivers use :ref:`AP_HAL::UARTDriver <learning-ardupilot-uarts-and-the-console>` to read and write bytes to and from the sensor.
+Normally the serial driver's parent class (`AP_RangeFinder_Backend_Serial <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder_Backend_Serial.cpp>`__) handles finding the appropriate UART and initializing the baudrate.
 
-As mentioned above, because the serial protocol implements its own buffering, the processing of any data (see get_reading method) from the sensor is run here in the main thread.
-I.e. there is no "register_periodic_callback" like you will see in I2C and SPI drivers.
+.. code-block:: cpp
 
-.. image:: ../images/code-overview-sensor-driver3.png
-.. image:: ../images/code-overview-sensor-driver4.png
+    void AP_RangeFinder_Backend_Serial::init_serial(uint8_t serial_instance)
+    {
+        uart = AP::serialmanager().find_serial(AP_SerialManager::SerialProtocol_Rangefinder, serial_instance);
+        if (uart != nullptr) {
+            uart->begin(initial_baudrate(serial_instance), rx_bufsize(), tx_bufsize());
+        }
+    }
+
+    void AP_RangeFinder_Backend_Serial::update(void)
+    {
+        if (get_reading(state.distance_m)) {
+            state.signal_quality_pct = get_signal_quality_pct();
+            // update range_valid state based on distance measured
+            state.last_reading_ms = AP_HAL::millis();
+            update_status();
+        } else if (AP_HAL::millis() - state.last_reading_ms > read_timeout_ms()) {
+            set_status(RangeFinder::Status::NoData);
+        }
+    }
+
+Each specific serial driver then implements its own ``get_reading()`` method to read bytes from the UART and convert them into a distance reading. Below is the implementation of this method in the `AP_RangeFinder_LightWareSerial <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder_LightWareSerial.cpp>`__ driver.
+
+.. code-block:: cpp
+
+    // read - return last value measured by sensor
+    bool AP_RangeFinder_LightWareSerial::get_reading(float &reading_m)
+    {
+        if (uart == nullptr) {
+            return false;
+        }
+
+        float sum = 0;              // sum of all readings taken
+        uint16_t valid_count = 0;   // number of valid readings
+        uint16_t invalid_count = 0; // number of invalid readings
+
+        // max distance the sensor can reliably measure - read from parameters
+        const auto distance_cm_max = max_distance()*100;
+
+        // Read buffered bytes and parse legacy text or binary distance samples.
+        for (auto i=0; i<8192; i++) {
+            uint8_t c;
+            if (!uart->read(c)) {
+                break;
+            }
+            // Parse the byte and accumulate valid distances in sum.
+        }
+
+        // ... request the next reading from the sensor
+        if (valid_count > 0) {
+            reading_m = sum / valid_count;
+            return true;
+        }
+
+        // ... if all readings were invalid, return an out-of-range distance
+        return false;
+    }
 
 I2C Back-End Example
 ====================
@@ -153,30 +162,99 @@ I2C Back-End Example
 This example shows the back-end for the Lightware I2C driver.
 In this case, the front-end gets the I2C bus and passes it to the back-end during initialisation.
 
-.. image:: ../images/code-overview-sensor-driver5.png
+.. code-block:: cpp
 
-The back-end's init method then registers its "timer" method to be called at 20hz.  Within the timer method (not shown) the get_reading() method is called which reads bytes from the sensor and converts the distance to centimeters.
+    // read - return last value measured by sensor
+    bool AP_RangeFinder_LightWareI2C::legacy_get_reading(float &reading_m)
+    {
+        be16_t val;
+
+        const uint8_t read_reg = LIGHTWARE_DISTANCE_READ_REG;
+
+        // read the high and low byte distance registers
+        if (dev.transfer(&read_reg, 1, (uint8_t *)&val, sizeof(val))) {
+            int16_t signed_val = int16_t(be16toh(val));
+            if (signed_val < 0) {
+                // some lidar firmwares will return 65436 for out of range
+                reading_m = max_distance() + LIGHTWARE_OUT_OF_RANGE_ADD;
+            } else {
+                reading_m = uint16_t(signed_val) * 0.01f;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    void AP_RangeFinder_LightWareI2C::legacy_timer(void)
+    {
+        if (legacy_get_reading(state.distance_m)) {
+            // update range_valid state based on distance measured
+            update_status();
+            state.last_reading_ms = AP_HAL::millis();
+        } else {
+            set_status(RangeFinder::Status::NoData);
+        }
+    }
+
+If the native SF20 protocol is not detected, ``legacy_init()`` registers ``legacy_timer()`` to run at 20Hz. The timer calls ``legacy_get_reading()``, which reads the distance from the sensor.
+When a periodic callback shares a sample with the main loop, protect the shared data with a semaphore, as the `Maxsonar I2C driver <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder_MaxsonarI2CXL.cpp>`__ does.
 
 SPI Back-End Example
 ====================
 
-This example shows the back-end for the MPU9250 IMU which includes a gyro, accelerometer and compass.
+This example shows the back-end for the Invensense SPI IMU driver (`AP_InertialSensor_Invensense <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_InertialSensor/AP_InertialSensor_Invensense.cpp>`__).
 The front-end gets the SPI bus and passes it to the back-end during initialisation.
 
-.. image:: ../images/code-overview-sensor-driver6.png
+.. code-block:: cpp
 
-the start() method is called during initialisation and configures the sensor.
+    AP_InertialSensor_Backend *AP_InertialSensor_Invensense::probe(AP_InertialSensor &imu,
+                                                                   AP_HAL::OwnPtr<AP_HAL::SPIDevice> dev,
+                                                                   enum Rotation rotation)
+    {
+        if (!dev) {
+            return nullptr;
+        }
+        AP_InertialSensor_Invensense *sensor;
+
+        dev->set_read_flag(0x80);
+
+        sensor = NEW_NOTHROW AP_InertialSensor_Invensense(imu, std::move(dev), rotation);
+        if (!sensor || !sensor->_init()) {
+            delete sensor;
+            return nullptr;
+        }
+        if (sensor->_mpu_type == Invensense_MPU9250) {
+            sensor->_id = HAL_INS_MPU9250_SPI;
+        } else if (sensor->_mpu_type == Invensense_MPU6500) {
+            sensor->_id = HAL_INS_MPU6500;
+        } else {
+            sensor->_id = HAL_INS_MPU60XX_SPI;
+        }
+
+        return sensor;
+    }
+
+The ``start()`` method is called during initialisation and configures the sensor.
 It uses semaphores to ensure no interference with other SPI devices on the same bus.
 
-The _read_sample method is registered so that it is called at 1000hz.  Note there is no need to take/give semaphores within the _read_sample method because that is done as part of the periodic callback code.
+.. code-block:: cpp
 
-the _block_read method shows how data can be read from the sensor's registers.
+    void AP_InertialSensor_Invensense::start()
+    {
+        // pre-fetch instance numbers for checking fast sampling settings
+        if (!_imu.get_gyro_instance(gyro_instance) || !_imu.get_accel_instance(accel_instance)) {
+            return;
+        }
 
-.. image:: ../images/code-overview-sensor-driver7.png
+        WITH_SEMAPHORE(_dev->get_semaphore());
 
-Additional Advice
-=================
+        // initially run the bus at low speed
+        _dev->set_speed(AP_HAL::Device::SPEED_LOW);
 
-When writing a sensor driver, never include any wait or sleep code because this will either delay the main thread or the background thread associated with the bus being used.
+        // ...
 
-If a new library is written, it must be added to the wscript file in the vehicle directory (i.e. /ardupilot/ArduCopter/wscript) in order for it to be linked into the final binary
+        periodic_handle = _dev->register_periodic_callback(1000000UL / _gyro_backend_rate_hz,
+                                                            FUNCTOR_BIND_MEMBER(&AP_InertialSensor_Invensense::_poll_data, void));
+    }
+
+The ``start()`` method registers ``_poll_data()`` at the configured backend rate. This is 1000Hz by default, or faster on IMUs with fast sampling, depending on the board and ``INS_GYRO_RATE``. The callback runs on the bus thread with the device semaphore held, so it does not need to take that semaphore itself.
