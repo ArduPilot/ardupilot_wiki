@@ -66,6 +66,7 @@ Tools for Log Analysis
     Dronee Plotter <https://plot.dronee.aero/>
     PlotJuggler <https://discuss.ardupilot.org/t/log-inspection-with-plotjuggler/122216>
     DroneBundle Flight Log Viewer <https://dronebundle.com/tools/flight-log-viewer/ardupilot>
+    Tembrica Robot Log Viewer <https://tembrica.com/en/robot-log-viewer>
 
 
 [copywiki destination="copter,plane,rover,dev,sub,antennatracker,planner"]
