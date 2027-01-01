@@ -198,7 +198,19 @@ Desktop GCS for ArduPilot over MAVLink, with a 3D view of the terrain. It also c
 -  `Issues List <https://github.com/Xarin94/Corv-GCS/issues>`__
 -  `Source Code <https://github.com/Xarin94/Corv-GCS>`__
 
-.. _common-choosing-a-ground-station-mobile:
+[site wiki="rover"]Ægir for Mac
+------------
+
+Ground station for surface vessels running ArduRover. It connects over MAVLink using USB serial or TCP.
+It supports waypoint and survey planning, geofences, parameter editing and telemetry recording.
+Operators can read a mission from the controller and review it before selecting AUTO.
+
+-  **Platform**: macOS 27.2 or later on Apple silicon
+-  **Licence**: Proprietary, free
+-  `Download <https://github.com/hbsagen/aegir-field-feedback/releases/tag/mac-v0.1.0-193>`__
+-  `User guide <https://ravenforge.no/aegir/support/>`__
+
+[/site].. _common-choosing-a-ground-station-mobile:
 
 Mobile GCSs
 ===========
@@ -305,7 +317,19 @@ A second screen mode mirrors telemetry forwarded from ArduDeck on the desktop.
 -  `Website <https://ardudeck.com>`__
 -  `Support Forum <https://discuss.ardupilot.org/t/ardudeck-open-source-cross-platform-gcs/142407>`__
 
-Field Mission Planner
+[site wiki="rover"]Ægir Field
+----------
+
+Ground station for ArduRover surface vessels on iPad. It connects to a MAVLink telemetry radio
+through a compatible USB serial adapter or to a TCP endpoint. It displays navigation and battery
+data and supports reading and editing missions and parameters.
+
+-  **Platform**: iPadOS 18 or later on an M-series iPad
+-  **Licence**: Proprietary, free
+-  `App Store <https://apps.apple.com/app/id6847172908>`__
+-  `USB radio setup <https://ravenforge.no/aegir/field/>`__
+
+[/site]Field Mission Planner
 ---------------------
 
 Mission planner and GCS for Copter agricultural spraying. Draw a field on a satellite map, add
