@@ -112,6 +112,22 @@ In addition, the :ref:`CRASH_ANGLE <CRASH_ANGLE>` parameter immediately enables 
 
 A `Lua script applet <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/applets/crash-actions.md>`_ is available to extend crash check actions.
 
+Tip-over Warning
+================
+
+.. note:: This feature is available in Rover-4.8 (and higher).
+
+The tip-over warning tells the operator when the vehicle is pitched steeply nose up or nose down, for example when climbing or descending a slope, before it tips over. It is a warning only: it does not change the vehicle's mode or outputs.
+
+It is enabled by setting ``TIP_ENABLE`` to "1". When the absolute pitch angle stays at or above a threshold for half a second, a message is sent to the ground station and recorded in the onboard log:
+
+- at or above ``TIP_CAUTION`` (default 20 degrees) a warning severity message is sent, e.g. "Tip-over caution: nose up 22.1 deg"
+- at or above ``TIP_WARN`` (default 25 degrees) a critical severity message is sent, e.g. "Tip-over warning: nose down 26.3 deg, stop mission"
+
+Each message is sent once when the level is reached. The warning resets silently when the pitch falls 3 degrees below ``TIP_CAUTION``, so a new message is sent the next time the vehicle tilts. Set the thresholds to suit the vehicle's slope limits, with ``TIP_WARN`` higher than ``TIP_CAUTION``.
+
+To stop the vehicle automatically instead of only warning the operator, see :ref:`CRASH_ANGLE <CRASH_ANGLE>` in the Crash Check section above.
+
 Hold Mode Failsafes
 ===================
 
