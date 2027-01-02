@@ -11,6 +11,7 @@ Supported Systems
 
 Currently, ArduPilot supports these systems:
 
+- `Advanced Navigation <https://www.advancednavigation.com/>`__
 - `Inertialabs INS-P <https://inertiallabs.com/wp-content/uploads/2023/09/INS-B-P-D-DL_Datasheet_rev-6.27_August_2023.pdf>`__
 - `MicroStrain 3DM® Series <https://www.microstrain.com/inertial-sensors/all-sensors>`_
 - `Trimble PX-1 GSOF <https://applanix.trimble.com/en/hardware/trimble-px-1-rtx>`__
@@ -32,6 +33,10 @@ If using 4.7 (or higher) and/or boards with less than 2MB flash, please use the 
 
 More instructions on using the :ref:`Custom Build Server can be found here <common-custom-firmware>`
 
+Advanced Navigation
+-------------------
+Refer to :ref:`common-external-ahrs-advancednavigation` for setup.
+
 Kebni SensAItion
 ----------------
 Refer to :ref:`common-external-ahrs-sensaition` for details.
@@ -45,7 +50,7 @@ MicroStrain
 
     - :ref:`AHRS_EKF_TYPE<AHRS_EKF_TYPE>` = 11 (External AHRS)
 
-    - :ref:`EAHRS_TYPE<EAHRS_TYPE>` = 1 (VectorNAV), 2 (MicroStrain5), 5(InertialLabs), or 7(MicroStrain7)
+    - :ref:`EAHRS_TYPE<EAHRS_TYPE>` = 1 (VectorNAV), 2 (MicroStrain5), 3 (Advanced Navigation), 5(InertialLabs), or 7(MicroStrain7)
 
 This will replace ArduPilot’s internally generated INS/AHRS subsystems with the external system.
 The MicroStrain system must be configured via `Sensor Connect <https://www.microstrain.com/software/sensorconnect>`__ before use.
@@ -109,5 +114,6 @@ With higher baud rates, MicroStrain7 should be suitable for Copter and QuadPlane
 .. toctree::
     :hidden:
 
+    common-external-ahrs-advancednavigation
     common-external-ahrs-vectornav
     common-external-ahrs-sensaition
