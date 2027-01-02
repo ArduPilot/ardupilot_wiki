@@ -10,6 +10,8 @@ CubePilot CubeNode ETH
 
 The `CubePilot CubeNode ETH <https://docs.cubepilot.org/user-guides/cubenode/cubenode-eth>`__ ethernet adapter allows STM32 H7 autopilots without built-in ethernet support to connect to ethernet peripherals.  This is often used in combination with a `CubeLAN 8 Port Switch <https://docs.cubepilot.org/user-guides/switch/cubelan-8-port-switch>`__
 
+This page explains the setup with PPP over one of the autopilot's serial ports. If only a ground station or companion computer needs to be connected, the CubeNode ETH can also be used :ref:`with only a CAN cable to the autopilot <common-mavlink-over-can-ethernet>` (AP_Periph 4.8 or later).
+
 Some images courtesy of `CubePilot <https://www.cubepilot.org>`__
 
 Where To Buy
@@ -28,7 +30,7 @@ Connecting to the Autopilot
 
 Connect one of the autopilot's serial ports to the CubeNodeETH's UART port. For optimum performance the autopilot's serial port should support flow control which normally means using Serial1 or Serial2.  In the image above Serial2 is used.
 
-Connect one of the autopilot's CAN ports to the CubeNodeETH's CAN port.  This connection is only used to configure the device and so it maybe removed after the configuration is completed.  In the image above the autopilot's CAN1 is used.
+Connect one of the autopilot's CAN ports to the CubeNodeETH's CAN port.  With PPP, this connection is only used to configure the device, and so it may be removed after the configuration is completed.  In the image above the autopilot's CAN1 is used.
 
 While difficult to see in the image above, the CubeNodeETH has a 5-pin ethernet connector with the same pin layout as the `CubeLAN 8 Port Switch <https://docs.cubepilot.org/user-guides/switch/cubelan-8-port-switch>`__
 
@@ -104,7 +106,7 @@ The IP addresses chosen above are somewhat arbitrary but work well for many syst
 Firmware Updates
 ================
 
-The CubeNodeETH firmware can be updated by following the instructions below
+The CubeNodeETH firmware can be updated with Mission Planner (see :ref:`common-mavlink-over-can-ethernet-update`) or with the DroneCAN GUI Tool by following the instructions below
 
 - Download the `stable <https://firmware.ardupilot.org/AP_Periph/stable/CubeNode-ETH/>`__, `beta <https://firmware.ardupilot.org/AP_Periph/beta/CubeNode-ETH/>`__ or `latest <https://firmware.ardupilot.org/AP_Periph/latest/CubeNode-ETH/>`__ AP_Periph.bin file from firmware.ardupilot.org
 - Download, install and run the `DroneCAN GUI Tool <https://dronecan.github.io/GUI_Tool/Overview>`__.  For Windows users download and run `the .msi file found here <https://firmware.ardupilot.org/Tools/CAN_GUI>`__

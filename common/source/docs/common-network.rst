@@ -6,7 +6,7 @@ Ethernet / Network Setup
 
 ArduPilot 4.5 (and higher) provides a network interface framework to allow local and wide-area network connections. Several later generation autopilots, like Pixhawk6X and CubePilot CubeRed, provide Ethernet MAC interfaces, which allows ArduPilot to connect to vehicle peripherals, data servers, and even the wide area network via IP using transport layer UDP or TCP protocols.
 
-In addition, autopilots with H7 based processors can connect to Ethernet over a serial port using PPP (Point-to-Point Protocol), a :ref:`PPP to Ethernet Adapter <common-ethernet-adapters>` and a custom firmware build.  See the :ref:`PPP Configuration section <ppp-config>` below for more details.
+In addition, autopilots with H7 based processors can connect to Ethernet over a serial port using PPP (Point-to-Point Protocol), a :ref:`PPP to Ethernet Adapter <common-ethernet-adapters>` and a custom firmware build.  See the :ref:`PPP Configuration section <ppp-config>` below for more details. If only MAVLink is needed, the autopilot can also reach Ethernet :ref:`over CAN <common-mavlink-over-can-ethernet>`, without PPP.
 
 Currently, hooks into the normal serial manager within ArduPilot now allow serial protocols not only to be connected to the autopilot via the normal UART connections, but also via network connections. These can be used either with Etnernet or PPP interfaces.
 
