@@ -243,6 +243,15 @@ to the :ref:`TKOFF_TDRAG_ELEV <TKOFF_TDRAG_ELEV>` value (usually 100% for a tail
 soon as that RC channel goes high, and will stay there until the
 aircraft reaches an airspeed (if airspeed sensor is used) or groundspeed (if airspeed sensor is not used) of :ref:`TKOFF_TDRAG_SPD1 <TKOFF_TDRAG_SPD1>` meters per second.
 
+The switch must be raised after entering FBWA. If it is already high when FBWA is entered, lower it and raise it again. Keep the switch low when powering up, since the hold can be enabled at startup if it is high. Once enabled, lowering the switch does not release the elevator. The elevator is also released if the pitch rises more than 10 degrees above its value when FBWA was entered, or if you change out of FBWA mode.
+
+If the elevator hold cannot be enabled when the switch is raised, one of these warnings is sent to the ground station:
+
+- "FBWA tdrag: not in FBWA": the vehicle is in another mode, including AUTOTUNE.
+- "FBWA tdrag: TKOFF_TDRAG_ELEV is zero": :ref:`TKOFF_TDRAG_ELEV <TKOFF_TDRAG_ELEV>` has not been set.
+- "FBWA tdrag: airspeed too high": the aircraft has already reached :ref:`TKOFF_TDRAG_SPD1 <TKOFF_TDRAG_SPD1>` since entering FBWA, or that parameter is zero. If the aircraft has since stopped, change to MANUAL with the throttle at idle and then back to FBWA to reset this.
+- "FBWA tdrag: must be landed": Plane considers the aircraft to be flying. This can also happen while taxiing. Stop, wait a few seconds, then lower the switch and raise it again.
+
 This provides a convenient way to test auto takeoff in FBWA mode, and
 also is a nice way to get better ground steering in FBWA mode in
 general.
