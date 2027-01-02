@@ -52,11 +52,13 @@ Specifications
    -  ICM 20649 integrated accelerometer / gyro, MS5611 barometer on base board
 
    CubeOrange:
+
    -  InvenSense ICM20602 IMU,ICM20948 IMU/MAG, MS5611 barometer on temperature controlled, vibration isolated board
 
    CubeOrange+:
-   -  Invensense ICM42688 IMU, ICM20948 IMU/MAG, MS5611 barometer on temperature controlled, vibration isolated board
 
+   -  Invensense ICM42688 IMU, ICM20948 IMU/MAG, MS5611 barometer on temperature controlled, vibration isolated board
+   -  Firmware 4.8 and later also supports an STMicroelectronics LSM6DSK320X in place of any of the three IMUs
    -  AK099916 MAG
 
 
@@ -86,6 +88,41 @@ Specifications
 .. note:: DShot on the 8 IO (MAIN) outputs requires :ref:`BRD_IO_DSHOT<BRD_IO_DSHOT>` to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. Doing so disables PPM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
 
 
+
+Disabling IMUs on the Cube Orange+
+==================================
+
+All IMUs are enabled by default (:ref:`INS_ENABLE_MASK<INS_ENABLE_MASK>` = 127). On the Cube Orange+, bits 0 to 2 are the three IMU slots, whichever part is fitted. Bits 3 and 4 are for extra IMUs, which are looked for after the slots:
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Bit
+     - IMU
+     - Value to disable
+   * - 0
+     - Slot 0 (vibration isolated)
+     - 126
+   * - 1
+     - Slot 1 (vibration isolated)
+     - 125, but see the warning below if an ICM20948 is fitted
+   * - 2
+     - Slot 2 (base board)
+     - 123, or 99 if the slot 2 IMU is an ICM45686
+   * - 3 and 4
+     - Extra ICM20948 and ICM45686, if fitted
+     - 103 (disables both)
+
+An ICM45686 in slot 2 is also looked for as an extra IMU, so clearing only bit 2 does not disable it. The value 99 clears bits 2, 3 and 4, which also disables any extra IMUs. The extra ICM45686 uses bit 3 or bit 4, depending on which IMUs are fitted and the IMU IDs already saved, so clear bits 3 and 4 together.
+
+.. note:: These bits assume no external AHRS is used as an IMU, which standard firmware for this board does not support. On a custom build that uses one, it takes bit 3, the extra IMUs move to bits 4 and 5, and the slot 0 IMU is not used.
+
+When a slot is disabled, the IMUs in later slots each take a lower IMU number (for example, disabling slot 0 makes IMU 2 become IMU 1). After changing the mask, reboot. If the number or order of the IMUs changes, arming is stopped with "3D Accel calibration needed" until you do a full accelerometer calibration and reboot again. Do this after any such change even if the message does not appear, since the check may be turned off. ArduSub skips it by default. Also review the ``INS_TCALn``, ``INS_POSn`` and ``INS_USE``/``INS_USEn`` parameters and :ref:`EK3_IMU_MASK<EK3_IMU_MASK>`, since these are set by IMU number, and check that :ref:`EK3_PRIMARY<EK3_PRIMARY>` still selects the IMU you want from those enabled in :ref:`EK3_IMU_MASK<EK3_IMU_MASK>`. After recalibrating and rebooting, check the ``INS_ACC_ID`` and ``INS_ACCn_ID`` parameters to confirm which IMUs are running. The fourth and fifth IMUs use ``INS4_`` and ``INS5_`` parameters instead, such as ``INS4_ACC_ID``, ``INS4_USE``, ``INS4_POS_X`` and ``INS4_TCAL_ENABLE``.
+
+.. warning:: Do not clear bit 1 on a Cube Orange+ with an ICM20948 in slot 1. The ICM20948 may not start, or may come back as a later IMU after recalibration, and its compass may not be found.
+
+.. note:: In firmware 4.7 and earlier the meaning of each bit depended on which parts were fitted. If you saved a value other than 127, work it out again from the bits above after upgrading instead of re-entering the old number.
 
 The Cube connector pin assignments
 ==================================
