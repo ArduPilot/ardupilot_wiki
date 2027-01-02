@@ -95,7 +95,7 @@ Serial Port Mapping
 Firmware
 ========
 
-Firmware for the autopilot is available from `ArduPilot Firmware Server <https://firmware.ardupilot.org>`_ under the ``ARKV6X`` folders. Bi-Directional DShot (outputs 1-4) version is in the ``ARKV6X-bdshot`` folders.
+Firmware for the autopilot is available from `ArduPilot Firmware Server <https://firmware.ardupilot.org>`_ under the ``ARKV6X`` folders. Bi-Directional DShot (outputs 1-6) version is in the ``ARKV6X-bdshot`` folders.
 
 Loading Firmware
 ================
