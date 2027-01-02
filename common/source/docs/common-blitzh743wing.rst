@@ -100,7 +100,7 @@ PWM Output
 ==========
 The BLITZ Wing H743 has 13 PWM outputs. The first 8 outputs support bi-directional DShot and DShot, as well as all PWM types. Outputs 9-10 support DShot, as well as all PWM types and outputs 11-12 only support PWM. Output 13 is pre-configured for serial LED.
 
-The PWM are in in five groups:
+The PWM are in five groups:
 
 
 * PWM 1-2 in group1

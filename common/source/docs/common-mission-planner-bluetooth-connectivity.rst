@@ -26,7 +26,7 @@ on the autopilot can be used.
 
 Once you have connected the Bluetooth data link you can power up the
 autopilot.  It is OK to use USB connected power while using the Bluetooth
-module connected to the autopilot as long the the total power of ALL autopilot connected
+module connected to the autopilot as long as the total power of ALL autopilot connected
 peripherals do not exceed the computer's capability (usually 1A)
 
 Bluetooth data link's LEDs:

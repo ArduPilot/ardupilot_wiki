@@ -118,7 +118,7 @@ MAVLink messages needed for terrain following download support.
    SiYi terrain data: NASA JPL. (2013). *NASA Shuttle Radar Topography Mission Global 1 arc second V003* \[Data set\]. `NASA Earth Sciences Data Sets <https://www.earthdata.nasa.gov/data/catalog/lpcloud-srtmgl1-003>`__
 
 If you are using a different ground station that doesn't support TERRAIN_REQUEST and TERRAIN_DATA, 
-in order to download terrain data you will need to to either pre-load the data on your SD card or 
+in order to download terrain data you will need to either pre-load the data on your SD card or 
 connect using one of the above stations in order to allow ArduPilot to load terrain data onto your board on the ground or in flight.  
 Once terrain data is loaded, it is saved permanently on the microSD card.
 

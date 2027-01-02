@@ -198,7 +198,7 @@ Resonance and matching issues
       causes complete distortion and signal nulls in the pattern.
    -  This radiation from the coax MUST be prevented.
 
--  This is done by means of a **Balun** transformer. - which is is an
+-  This is done by means of a **Balun** transformer. - which is an
    acronym for '**Bal**\ anced to \ **Un**\ balanced transformer'.
 -  A dipole is a balanced device - it is electrical equal along each
    element, outwards from the feedpoint. It therefore requires that the

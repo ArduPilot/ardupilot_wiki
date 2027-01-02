@@ -94,7 +94,7 @@ See :ref:`Gimbal / Mount Controls <common-mount-targeting>` for details on how t
 Connecting Two Gimbals
 ======================
 
-If two Gremsy gimbals are used, each gimbal can be directly connected to one of the autopilot's serial ports or they can can be daisy-chained together with only one connected to one of the autopilot's serial ports.
+If two Gremsy gimbals are used, each gimbal can be directly connected to one of the autopilot's serial ports or they can be daisy-chained together with only one connected to one of the autopilot's serial ports.
 
 - Use the gTune desktop application set the second gimbal's MAVLink component id to "GIMBAL_COMPID2"
 
