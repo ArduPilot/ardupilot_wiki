@@ -76,7 +76,7 @@ def dedupe_rst_parameter_sections(
 
     if len(output) != len(lines):
         try:
-            with open(filepath, 'w', encoding='utf-8') as f:
+            with open(filepath, 'w', encoding='utf-8', newline='\n') as f:
                 f.writelines(output)
             _logger.debug(
                 "Dedupe applied to %s: removed %d line(s)",

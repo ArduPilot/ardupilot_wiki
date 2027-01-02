@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dedupe_params import (  # noqa: E402
@@ -77,6 +78,20 @@ class TestRangefinder(DedupeTestCase):
     def test_crlf_is_normalised_to_lf_when_rewritten(self):
         data = header(1) + item(1, "A") + header(1) + item(1, "B")
         out = self.run_dedupe(data.replace(b"\n", b"\r\n"))
+        self.assertEqual(out, header(1) + item(1, "A") + item(1, "B"))
+
+    def test_rewrite_keeps_lf_on_windows(self):
+        real_open = open
+
+        def windows_open(file, mode="r", newline=None, **kwargs):
+            # On Windows, text written without an explicit newline gets CRLF.
+            if "w" in mode and newline is None:
+                newline = "\r\n"
+            return real_open(file, mode, newline=newline, **kwargs)
+
+        data = header(1) + item(1, "A") + header(1) + item(1, "B")
+        with mock.patch("builtins.open", windows_open):
+            out = self.run_dedupe(data)
         self.assertEqual(out, header(1) + item(1, "A") + item(1, "B"))
 
     def test_invalid_utf8_is_reported_and_file_left_untouched(self):
