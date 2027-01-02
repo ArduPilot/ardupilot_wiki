@@ -288,6 +288,7 @@ Closed Hardware
     YJUAV-A6Ultra <common-yjuav-a6ultra>
     ZenFC743 <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZenFC743/README.md>
     VUAV-TINYV7 <common-vuav-tinyv7>
+    ZP-MH743 <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/ZP-MH743/README.md>
 
 Linux Based Autopilots
 ======================
