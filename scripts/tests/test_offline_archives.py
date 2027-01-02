@@ -266,7 +266,7 @@ def check_archives_carry_current_static():
 
 def check_no_dangling_assets():
     """No built page references a local script or stylesheet that is not there."""
-    ref = re.compile(rb'(?:src|href)="([^"]+\.(?:js|css))"')
+    ref = re.compile(rb'(?:src|href)="([^"?#]+\.(?:js|css))(?:[?#][^"]*)?"')
     # No browser loads the theme's IE conditional comments.
     ie_only = re.compile(rb"<!--\[if[^>]*>.*?<!\[endif\]-->", re.DOTALL)
     missing, checked = {}, 0
@@ -281,7 +281,7 @@ def check_no_dangling_assets():
                 # Local references only.
                 if url.startswith(("http://", "https://", "//", "data:")):
                     continue
-                seen.add((url.split("?")[0], page))
+                seen.add((url, page))
         for url, page in seen:
             # Root-relative URLs resolve against frontend/, the deployed webroot.
             base = (REPO / "frontend") if url.startswith("/") else page.parent
@@ -290,16 +290,10 @@ def check_no_dangling_assets():
             if not target.exists():
                 missing.setdefault(url, page.relative_to(REPO).as_posix())
 
-    # Known upstream faults (KNOWN_UPSTREAM_ISSUES.md), allowed but reported.
-    known = {u for u in missing if u.endswith("useralerts.js")}   # issue 9
-    ours = {u: p for u, p in missing.items() if u not in known}
-
     check("no built page references a script or stylesheet that is missing",
-          not ours,
-          "; ".join(f"{u} (e.g. {p})" for u, p in list(ours.items())[:3]) or
-          f"{checked} references resolve" +
-          (f", plus {len(known)} known upstream "
-           f"(KNOWN_UPSTREAM_ISSUES.md)" if known else ""))
+          not missing,
+          "; ".join(f"{u} (e.g. {p})" for u, p in list(missing.items())[:3]) or
+          f"{checked} references resolve")
 
 
 def main():

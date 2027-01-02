@@ -153,7 +153,7 @@ html_favicon = '../../images/favicon_copter.ico'
 html_static_path = ['_static']
 
 html_js_files = [
-    './useralerts.js',
+    ('./useralerts.js', {"data-alert-vehicle": "copter"}),
     ('https://plausible.ardupilot.org/js/script.outbound-links.js', {"data-domain": "ardupilot.org", "defer": "defer"}),
 ]
 

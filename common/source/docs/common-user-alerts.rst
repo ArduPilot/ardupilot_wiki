@@ -1,6 +1,6 @@
 .. _common-user-alerts:
 
-[copywiki destination="copter,plane,rover,antennatracker"]
+[copywiki destination="copter,plane,rover,antennatracker,sub,blimp"]
 
 ===========
 User Alerts

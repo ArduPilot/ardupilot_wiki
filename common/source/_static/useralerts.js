@@ -2,24 +2,14 @@
 Script for downloading and displaying User Alerts in the common-user-alerts.rst page
 Requires a table with the css class "useralerts-list"
 Written by Stephen Dade (stephen_dade@hotmail.com)
-[copywiki destination="copter,plane,rover,antennatracker"]
+[copywiki destination="copter,plane,rover,antennatracker,sub,blimp"]
 */
 $(document).ready(function() {
+    if (!$('.useralerts-list').length) {
+        return;
+    }
+    var vehicle = $('script[data-alert-vehicle]').attr('data-alert-vehicle');
     $.getScript("https://firmware.ardupilot.org/useralerts/manifest.js", function() {
-    // figure out which vehicle's wiki we are in
-    var url = window.location.href;
-    if (url.search("copter") !== -1) {
-        var vehicle = 'copter';
-    }
-    if (url.search("plane") !== -1) {
-        var vehicle = 'plane';
-    }
-    if (url.search("rover") !== -1) {
-        var vehicle = 'rover';
-    }
-    if (url.search("antennatracker") !== -1) {
-        var vehicle = 'tracker';
-    }
     var content = '';
     //go through all the user alerts and generate table rows
     for (var key in userAlerts) {
