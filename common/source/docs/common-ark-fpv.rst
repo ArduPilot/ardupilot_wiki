@@ -365,11 +365,19 @@ Compass
 =======
 This autopilot has a built-in IIS2MDC compass.Due to potential interference, the autopilot is usually used with an external I2C compass as part of a GPS/Compass combination.
 
+External IMU
+============
+An ADIS16507 IMU, such as the ARK ADIS16507, can be connected to the SPI port. Set :ref:`INS_ENABLE_MASK<INS_ENABLE_MASK>` = 7 to use it. The default of 3 enables only the internal IMU.
+
 OSD Support
 ===========
 This flight controller has an MSP-DisplayPort output on a 6-pin DJI-compatible JST SH.
 
 .. note:: connector pinout not in same order as standard HD VTX cabling
+
+An analog OSD that uses the MAX7456 protocol, such as the ARK OSD, can be connected to the SPI port. Set [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE<OSD_TYPE>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE<copter:OSD_TYPE>`\ [/site] = 1 to use it. To also keep MSP DisplayPort on SERIAL2, set [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE2<OSD_TYPE2>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE2<copter:OSD_TYPE2>`\ [/site] = 5.
+
+An OSD that accepts MSP DisplayPort, such as the ARK OSD, can instead be connected to the TELEM port. Set :ref:`SERIAL1_PROTOCOL<SERIAL1_PROTOCOL>` = 42 and :ref:`SERIAL1_BAUD<SERIAL1_BAUD>` = 115, and leave [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE<OSD_TYPE>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE<copter:OSD_TYPE>`\ [/site] at its default of 5.
 
 Motor Output
 ============
