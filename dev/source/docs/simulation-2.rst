@@ -36,6 +36,9 @@ The most commonly used simulators are:
 -  :ref:`XPlane-10 Soaring<soaring-sitl-with-xplane>` soaring on XPlane-10
 -  :ref:`RealFlight <sitl-with-realflight>` a commercial flight simulator with a rich 3D interface and ability to design custom vehicles
 -  :ref:`Replay <testing-with-replay>` has no graphical interface but allows re-running master from a dataflash log
+
+Less often used simulators include:
+
 -  :ref:`JSBSim <sitl-with-jsbsim>` is a sophisticated open-source plane and multicopter simulator with no graphical interface. It can be used with a wide variety of airframes.
 -  :ref:`Project AirSim <sitl-with-project-airsim>` is an MIT-licensed, open-source simulator maintained by IAMAI and the community, with an Unreal Engine environment and ArduPilot multicopter examples
 -  :ref:`PteroSim <sitl-with-pterosim>` is a UAV simulator built on Unreal Engine, providing 6-DOF flight dynamics and simulated sensors
@@ -45,10 +48,6 @@ The most commonly used simulators are:
 -  :ref:`JSON interface<sitl-with-JSON>` The JSON interface is a generic interface protocol designed to be easy to implement for those developing physics backend. There are Python and MATLAB examples.
 -  :ref:`Webots <sitl-with-webots>` is a cross-platform robotics simulator that is quick to set up and get running. It currently has examples for multicopter and rover vehicles.
 -  :ref:`Renode <renode-emulation>` is not a vehicle simulator but an MCU emulator: it runs unmodified ArduPilot STM32 firmware on an emulated flight controller, which allows board bring-up, driver and bootloader work to be done without the physical board.
-
-
-Less often used simulators include:
-
 -  :ref:`Last Letter <using-last_letter-as-an-external-sitl-simulator>` is a simpler simulator (fixed wing only) with lower CPU requirements than most other simulators.
 -  :ref:`CRRCSim <simulation-2sitl-simulator-software-in-the-loopusing-using-the-crrcsim-simulator>` is a less commonly used simulator for fixed wing and helicopters.
 
@@ -69,13 +68,13 @@ List of simulators (so they can appear in the menu):
     PteroSim <sitl-with-pterosim>
     KOAFC Simulation <sitl-with-koafc>
     Silent Wings Soaring<soaring-sitl-with-silentwings>
+    MATLAB and Simulink <sitl-with-MATLAB>
+    JSON interface <sitl-with-JSON>
+    Webots <sitl-with-webots>
+    Renode MCU Emulation <renode-emulation>
     Last Letter <using-last_letter-as-an-external-sitl-simulator>
     CRRCSim <simulation-2sitl-simulator-software-in-the-loopusing-using-the-crrcsim-simulator>
     HITL Simulators <hitl-simulators>
     Autotest Framework <the-ardupilot-autotest-framework>
     Autotest Tests <autotest-tests>
     Unit Tests <unit-tests>
-    Webots <sitl-with-webots>
-    MATLAB and Simulink <sitl-with-MATLAB>
-    JSON interface <sitl-with-JSON>
-    Renode MCU Emulation <renode-emulation>
