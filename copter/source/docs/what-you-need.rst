@@ -52,7 +52,7 @@ GPS module
 ==========
 
 Your Copter will *require* a GPS module. The recommended module is :ref:`3DR UBlox GPS + Compass Module <common-installing-3dr-ublox-gps-compass-module>` which also
-includes an a compass. You can check out :ref:`other GPS solutions here <common-positioning-landing-page>`.
+includes a compass. You can check out :ref:`other GPS solutions here <common-positioning-landing-page>`.
 
 .. image:: ../../../images/GPS_TopAndSide.jpg
     :target: ../_images/GPS_TopAndSide.jpg

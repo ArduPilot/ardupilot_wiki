@@ -17,7 +17,7 @@ should start off by reading the :ref:`QuadPlane documentation
 <quadplane-support>` before moving onto this tailsitter specific
 documentation.
 
-Tailsitters and their parameters are enabled by setting :ref:`Q_TAILSIT_ENABLE<Q_TAILSIT_ENABLE>` to either "1" ,for most tailsitters, or "2" for the special case of Copter Motor Only Tailsitters (those without control surfaces like elevons or ailerons/elevators).
+Tailsitters and their parameters are enabled by setting :ref:`Q_TAILSIT_ENABLE<Q_TAILSIT_ENABLE>` to either "1", for most tailsitters, or "2" for the special case of Copter Motor Only Tailsitters (those without control surfaces like elevons or ailerons/elevators).
 
 Vectored and non-Vectored
 =========================
@@ -31,7 +31,7 @@ ArduPilot sub-divides tailsitters into two broad categories:
 
   - Within Non-vectored are two sub-categories, Single/Dual Motor and CopterMotor:
 
-     - Single/Dual Motor uses one or two motors and can employ only differential thrust if dual motor. Single motor tailsitters are similar to normal 3D planes that can hover using large control surfaces exposed to the single motor prop wash for control, but with ArduPilot providing the control stability for hovering, loitering, and VTOL mission navigation. Dual Motor add differential thrust to assist in body frame yaw control, while copter motor tailsitters are almost the same as a multicopter when in VTOL stance with flying surfaces, if present, adding to the control.
+     - Single/Dual Motor uses one or two motors and can employ only differential thrust if dual motor. Single motor tailsitters are similar to normal 3D planes that can hover using large control surfaces exposed to the single motor prop wash for control, but with ArduPilot providing the control stability for hovering, loitering, and VTOL mission navigation. Dual motor tailsitters add differential thrust to assist in body frame yaw control, while copter motor tailsitters are almost the same as a multicopter when in VTOL stance with flying surfaces, if present, adding to the control.
      -  CopterMotor uses three, four, or more motors and operates in a more copter-like fashion. These may or may not have control surfaces usable in fixed wing flight for control. **               CopterMotor tailsitters without them (ie. only have a lifting wing with no control surfaces) must always use their motors to provide control while in fixed wing flight modes. Setting :ref:`Q_TAILSIT_ENABLE<Q_TAILSIT_ENABLE>` = 2 automatically does this.**
 
 Tailsitter Configuration
@@ -74,14 +74,14 @@ However, it can also have copter-like motors, like a conventional QuadPlane if :
 |control surfaces   |      |                |             |modes         |                       |
 +-------------------+------+----------------+-------------+--------------+-----------------------+
 
-The ENABLE column refers to the :ref:`Q_TAILSIT_ENABLE<Q_TAILSIT_ENABLE>` parameter, while CLASS,TYPE, and MOTORMASK refer to :ref:`Q_FRAME_CLASS<Q_FRAME_CLASS>`, :ref:`Q_FRAME_TYPE<Q_FRAME_TYPE>`, and :ref:`Q_TAILSIT_MOTMX<Q_TAILSIT_MOTMX>`, respectively.
+The ENABLE column refers to the :ref:`Q_TAILSIT_ENABLE<Q_TAILSIT_ENABLE>` parameter, while CLASS, TYPE, and MOTORMASK refer to :ref:`Q_FRAME_CLASS<Q_FRAME_CLASS>`, :ref:`Q_FRAME_TYPE<Q_FRAME_TYPE>`, and :ref:`Q_TAILSIT_MOTMX<Q_TAILSIT_MOTMX>`, respectively.
 
 Motor Layout
 ============
 
 Copter Tailsitters
 ------------------
-All the copter motor layouts are supported as CopterMotor tailsitters if :ref:`Q_TAILSIT_MOTMX<Q_TAILSIT_MOTMX>` is non-zero . See :ref:`Copter's Motor Layout Section <copter:connect-escs-and-motors>`. If non-zero, then use the :ref:`Q_FRAME_CLASS<Q_FRAME_CLASS>` and :ref:`Q_FRAME_TYPE<Q_FRAME_TYPE>` parameter to configure the multicopter motor style, and the appropriate MOTORx outputs will be activated.
+All the copter motor layouts are supported as CopterMotor tailsitters if :ref:`Q_TAILSIT_MOTMX<Q_TAILSIT_MOTMX>` is non-zero. See :ref:`Copter's Motor Layout Section <copter:connect-escs-and-motors>`. If non-zero, then use the :ref:`Q_FRAME_CLASS<Q_FRAME_CLASS>` and :ref:`Q_FRAME_TYPE<Q_FRAME_TYPE>` parameter to configure the multicopter motor style, and the appropriate MOTORx outputs will be activated.
 
 .. note:: it is possible to have a CopterMotor Tailsitter using no fixed wing control surfaces, ie basically a quadcopter with a wing. For that configuration, use :ref:`Q_TAILSIT_ENABLE<Q_TAILSIT_ENABLE>` = 2 which forces QASSIST all the time. :ref:`Q_TAILSIT_MOTMX<Q_TAILSIT_MOTMX>` is ignored in that case.
 
@@ -141,7 +141,7 @@ tailsitter are:
   with ``Q_A_RAT_x``)
 - when in fixed wing flight the fixed wing PID gains will be used (the
   ``RLL_RATE_x`` and ``PTCH_RATE_x`` gains)
-- :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` allows the roll limit angle limit to be set differently from :ref:`Q_A_ANGLE_MAX<Q_A_ANGLE_MAX>`. If left at zero, both pitch and roll are limited by :ref:`Q_A_ANGLE_MAX<Q_A_ANGLE_MAX>`. If :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` is nonzero roll angle will be limited and pitch max angle will still be :ref:`Q_A_ANGLE_MAX<Q_A_ANGLE_MAX>`. This should be set if your tailsitter can achieve much larger pitch angle than would be safe for roll (some airframes can't recover from high-speed knife-edge flight using only yaw control).
+- :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` allows the roll angle limit to be set differently from :ref:`Q_A_ANGLE_MAX<Q_A_ANGLE_MAX>`. If left at zero, both pitch and roll are limited by :ref:`Q_A_ANGLE_MAX<Q_A_ANGLE_MAX>`. If :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` is nonzero roll angle will be limited and pitch max angle will still be :ref:`Q_A_ANGLE_MAX<Q_A_ANGLE_MAX>`. This should be set if your tailsitter can achieve much larger pitch angle than would be safe for roll (some airframes can't recover from high-speed knife-edge flight using only yaw control).
 - :ref:`Q_TRIM_PITCH<Q_TRIM_PITCH>` can be used to account for any offset in hovering pitch angle due to the thrust line not being through the CG, or to counter fixed wing AHRS trim used to set angle of attack in cruise, instead of using :ref:`PTCH_TRIM_DEG<PTCH_TRIM_DEG>` for adjusting the trim since it is only in fixed modes and AHRS trim affects all modes. Set this such that the vehicle does not drift forwards or backwards in QSTABILIZE or QHOVER with no pilot inputs.
 
 .. tip:: After calibrating the accelerometers, using the "LEVEL" calibration position as normal fixed wing flying attitude, you may find that the VTOL nose up hover drifts to one side (ie earth frame roll), as well as front to back. While there is a :ref:`Q_TRIM_PITCH<Q_TRIM_PITCH>` adjustment for pitch trim, there is not for roll. You may use the "LEVEL" only calibrate button in Mission Planner (the "ahrstrim" command in MAVProxy) to set the pitch and roll trim while in Nose Up VTOL hover attitude, if you change the mode to QSTABILIZE or QHOVER while doing so. This may change the fixed wing pitch trim, but not the fixed wing roll trim. Therefore, you may have to re-adjust the :ref:`PTCH_TRIM_DEG<PTCH_TRIM_DEG>` parameter to get the desired pitch attitude in fixed wing flight, as well as the :ref:`Q_TRIM_PITCH<Q_TRIM_PITCH>` value, but this should correct the side drift.
@@ -184,7 +184,7 @@ TVBS (Thrust Vectored Belly Sitter)
 
 TVBS are just dual motor vectored thrust tailsitters that don't sit on their tails, but rather their belly. Aside from making sure props clear (ie sufficient throw on tilt servos) when in the horizontal stance, nothing special is required to make it take off from a horizontal stance. 
 
-At least 45 degree throw, either side of neutral (fixed wing flight position) is required, with 60 degrees being most desirable. Otherwise, the vehicle will "skid" along the ground a bit when you raise the throttle to bring it vertical on takeoff. Takeoffs, required a decisive move of throttle to hover or above to reduce the "skid".
+At least 45 degree throw, either side of neutral (fixed wing flight position) is required, with 60 degrees being most desirable. Otherwise, the vehicle will "skid" along the ground a bit when you raise the throttle to bring it vertical on takeoff. Takeoffs require a decisive move of throttle to hover or above to reduce the "skid".
 
 .. youtube:: s2KLOAdS_HY
 
@@ -217,14 +217,14 @@ and thrust vectoring in each flight mode.
 CopterMotor PID Gain Scaling
 ============================
 
-There are a number of options for scaling control surface movement versus speed. Control surface effectiveness is dependent on airspeed they see, in tailsitter configurations this is heavily driven by the motor layout and prop wash.
+There are a number of options for scaling control surface movement versus speed. Control surface effectiveness is dependent on the airspeed they see, in tailsitter configurations this is heavily driven by the motor layout and prop wash.
 A copter tailsitter with lots of control authority from thrust and small control surfaces will be much less sensitive to these gain scheduling parameters. For a vehicle with large control surfaces care must be taken to setup gain scaling to best suit the configuration.
 
 The gain scaling scheme is selected with :ref:`Q_TAILSIT_GSCMSK<Q_TAILSIT_GSCMSK>`, it is a bitmask, some options can be used in combination, others must be used in isolation.
 
 The maximum and minimum scaling that can be applied by any scheme is set by :ref:`Q_TAILSIT_GSCMIN<Q_TAILSIT_GSCMIN>` and :ref:`Q_TAILSIT_GSCMAX<Q_TAILSIT_GSCMAX>`. If a scheme is working well at all but the extremes these endpoints can be adjusted.
 
-.. tip:: Scaling is done relative the hover throttle point, ensure this is set correctly before proceeding, see: :ref:`Flight Modes<quadplane-flight-modes>`, QHOVER mode.
+.. tip:: Scaling is done relative to the hover throttle point, ensure this is set correctly before proceeding, see: :ref:`Flight Modes<quadplane-flight-modes>`, QHOVER mode.
 
 Disk theory gain scaling is the most advanced method available and should result in the best results, if setup correctly.
 
@@ -243,7 +243,7 @@ Disk theory (Bit 2)
 Disk theory gain scaling attempts to calculate the airspeed seen on the control surfaces as a result of both prop wash and forward airspeed. In order for this calculation to be done :ref:`Q_TAILSIT_DSKLD<Q_TAILSIT_DSKLD>` must be set. This is the aircraft weight in KG divided by the total disk area of the propellers.
 The disk area for each propeller is calculated from the radius, the disk area of all propellers should then be summed. This allows ArduPilot to calculate the airspeed directly behind the propeller, however on a real vehicle 100% of the control surface is not in the direct prop wash.
 
-For example if half of the control surfaces are in the prop wash the calculated disk loading value should also be halved. Some tuning will be required for best performance, If oscillations are seen at high throttle :ref:`Q_TAILSIT_DSKLD<Q_TAILSIT_DSKLD>` should be reduced.
+For example if half of the control surfaces are in the prop wash the calculated disk loading value should also be halved. Some tuning will be required for best performance. If oscillations are seen at high throttle :ref:`Q_TAILSIT_DSKLD<Q_TAILSIT_DSKLD>` should be reduced.
 
 For best results an airspeed sensor should be fitted.
 
@@ -271,7 +271,7 @@ Depending on the entry speed and time required to transition, the vehicle may ga
 
 .. note:: During transitions, pilot input is disabled and vehicle attitude and throttle is controlled totally by the autopilot.
 
-.. tip:: ArduPilot will send as message to the GCS when transition is complete, these can be found in the Mission Planner messages tab. If the transition does not complete normally the transition parameters and vehicle tune should be checked. A example message is ```Transition FW done, timeout```, the timeout time is one and a half times the expected transition time as calculated from the angle and rate parameters.
+.. tip:: ArduPilot will send a message to the GCS when transition is complete, these can be found in the Mission Planner messages tab. If the transition does not complete normally the transition parameters and vehicle tune should be checked. An example message is ```Transition FW done, timeout```, the timeout time is one and a half times the expected transition time as calculated from the angle and rate parameters.
 
 Control Surfaces
 ================
@@ -279,7 +279,7 @@ Control Surfaces
 Although usually not recommended, it is possible to fly a tailsitter aircraft with no control surfaces. Care should be taken to get the vehicle flying well in the hover modes first.
 
 - :ref:`Q_OPTIONS<Q_OPTIONS>` bit 7:Force Qassist will force the vehicle to use the copter controller in all flight modes.
-- :ref:`Q_OPTIONS<Q_OPTIONS>` bit 8:Mtrs_Only_Qassist allows use of the copter controller for the motors but leave any controls surfaces under plane control, this allows the control surfaces to act as 'trim tabs' for the motors.
+- :ref:`Q_OPTIONS<Q_OPTIONS>` bit 8:Mtrs_Only_Qassist allows use of the copter controller for the motors but leaves any control surfaces under plane control, this allows the control surfaces to act as 'trim tabs' for the motors.
 
 See :ref:`Assisted Fixed-Wing Flight<assisted_fixed_wing_flight>` for more details on how Qassist can be automatically enabled and disabled with airspeed, altitude, attitude, and/or by ``RCx_OPTION`` switch. 
 
@@ -326,5 +326,5 @@ Due to an issue in DCM related to compass fusion for yaw when pointing straight 
 
 The result is that some setups will give a pre-arm failure. Typically it is "Pre-Arm:DCM roll/pitch inconsistent by "x" degrees" or similar. If this happens consistently, then one of two solutions can be used:
 
-- Power up horizontally, and allow the autopilot to begin initialization in this position. After the IMUs tilt initialization is completed (usually in the first ten to fifteen seconds or so), the Tailsitter can be set vertically for the remainder of the initialization (ie after GPS lock and EKF is using the GPS) and then armed.
+- Power up horizontally, and allow the autopilot to begin initialization in this position. After the IMU's tilt initialization is completed (usually in the first ten to fifteen seconds or so), the Tailsitter can be set vertically for the remainder of the initialization (ie after GPS lock and EKF is using the GPS) and then armed.
 - Or, if you get the Pre-Arm failure above, lay the Tailsitter down horizontally for 10-30 seconds to allow the various AHRS subsystems to synchronize. After that it can be raised and arming should proceed normally.

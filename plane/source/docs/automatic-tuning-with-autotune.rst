@@ -26,11 +26,11 @@ To setup your aircraft for AUTOTUNE you need to select AUTOTUNE mode as
 one of the flight modes selectable with the flight mode switch on your
 transmitter.
 
-You can also autotune the yaw axis during AUTOTUNE for yaw rate control in :ref:`ACRO mode <acro-mode>` by setting :ref:`YAW_RATE_ENABLE<YAW_RATE_ENABLE>` = 1 and :ref:`ACRO_YAW_RATE<ACRO_YAW_RATE>` to a value equal or less than the yaw rate capability of the vehicle(90 deg/s is a typical value). This of course assumes that the vehicle has yaw control surfaces(an elevon only flying wing does not, for example).
+You can also autotune the yaw axis during AUTOTUNE for yaw rate control in :ref:`ACRO mode <acro-mode>` by setting :ref:`YAW_RATE_ENABLE<YAW_RATE_ENABLE>` = 1 and :ref:`ACRO_YAW_RATE<ACRO_YAW_RATE>` to a value equal to or less than the yaw rate capability of the vehicle (90 deg/s is a typical value). This of course assumes that the vehicle has yaw control surfaces (an elevon only flying wing does not, for example).
 
 .. note:: you can AutoTune in most stabilized flight modes, such as CRUISE or FBWA/B, LOITER, or even during an AUTO mission segment (if :ref:`STICK_MIXING<STICK_MIXING>` is enabled), via an ``RCx_OPTION`` switch set to 107.
 
-.. warning:: Large QuadPlanes can be difficult to fly manually while monitoring the GCS for tune progress messages or if you are not experienced in flying in pilot guided modes. In these cases, it is safer to do the tuning while in a repeating fixed course mission (ie. a rectangular loop for example) in AUTO or while LOITERing, using the the above RC Aux Switch to enable autotuning while not having to constantly guide the vehicle on course.
+.. warning:: Large QuadPlanes can be difficult to fly manually while monitoring the GCS for tune progress messages or if you are not experienced in flying in pilot guided modes. In these cases, it is safer to do the tuning while in a repeating fixed course mission (ie. a rectangular loop for example) in AUTO or while LOITERing, using the above RC Aux Switch to enable autotuning while not having to constantly guide the vehicle on course.
 
 The :ref:`AUTOTUNE_AXES<AUTOTUNE_AXES>` bitmask selects which axes will be tuned while in Autotune. Default is roll, pitch and yaw.
 
@@ -76,7 +76,7 @@ Other things to check:
 - check your surface trims. It is recommended to use the :ref:`SERVO_AUTO_TRIM<SERVO_AUTO_TRIM>` option after reading the documentation for that option.
 - make sure your failsafe settings are setup correctly. Try turning off your transmitter with your plane on the ground (and propeller removed or made safe) and check how the plane reacts
 - setup a rally point for a safe place to RTL if needed other than home
-- make sure that the :ref:`PTCH_RATE_SMAX<PTCH_RATE_SMAX>` and :ref:`RLL_RATE_SMAX<RLL_RATE_SMAX>` parameters are appropriately set for your servos speeds. See :ref:`common-servo-limit-cycle-detection`. If these are set too low, then the tune will be impacted.
+- make sure that the :ref:`PTCH_RATE_SMAX<PTCH_RATE_SMAX>` and :ref:`RLL_RATE_SMAX<RLL_RATE_SMAX>` parameters are appropriately set for your servo speeds. See :ref:`common-servo-limit-cycle-detection`. If these are set too low, then the tune will be impacted.
 - if this is a **QuadPlane**, and the :ref:`INS_GYRO_FILTER<INS_GYRO_FILTER>` has been raised significantly from 20Hz to facilitate better VTOL tuning and notch filter use, then AUTOTUNE may set its fixed wing control loop filters too high resulting in a poorer Fixed Wing tune. In this case, :ref:`AUTOTUNE_OPTIONS<AUTOTUNE_OPTIONS>` can be used to prevent AUTOTUNE from changing them as part of the tune.
 
 Flying in AUTOTUNE
@@ -93,7 +93,7 @@ When you engage AUTOTUNE mode a few things will happen:
    rates and angle error to demanded rate gain. These values depend on the :ref:`AUTOTUNE_LEVEL<AUTOTUNE_LEVEL>` 
 -  the autotune system will monitor your demanded roll and pitch rates
    (as determined by your transmitter stick movements). When the
-   demanded roll or pitch rate (or yaw rate if :ref:`YAW_RATE_ENABLE<YAW_RATE_ENABLE>` = 1) exceeds 40% of the maximum tuning target axis rate set by the :ref:`AUTOTUNE_LEVEL<AUTOTUNE_LEVEL>`,(not stick deflection) the autotune system will use the response of the aircraft to learn the tuning values. So sharp stick movements are required with a slight pause at moderate to maximum stick deflections in each direction.
+   demanded roll or pitch rate (or yaw rate if :ref:`YAW_RATE_ENABLE<YAW_RATE_ENABLE>` = 1) exceeds 40% of the maximum tuning target axis rate set by the :ref:`AUTOTUNE_LEVEL<AUTOTUNE_LEVEL>`, (not stick deflection) the autotune system will use the response of the aircraft to learn the tuning values. So sharp stick movements are required with a slight pause at moderate to maximum stick deflections in each direction.
 -  the autotune system will save the P and D parameters once the tune has been completed for an axis.  When you switch out of AUTOTUNE mode the FF and I values will be saved. Switching out of AUTOTUNE in the midst of tuning an axis will revert the PID values to their original values.
 -  If you are starting with the default parameters for roll and pitch
    you may find the plane is quite sluggish when you first enter
@@ -102,9 +102,9 @@ When you engage AUTOTUNE mode a few things will happen:
    turns.
 
 The key to a successful Autotune is to input rapid roll or pitch
-movements with the transmitter sticks. It is best only do one axis at a time, although tuning is occurring simultaneously on all axes being tuned, so tuning messages may be interleaved occasionally.
+movements with the transmitter sticks. It is best to do only one axis at a time, although tuning is occurring simultaneously on all axes being tuned, so tuning messages may be interleaved occasionally.
 
-So rapid stick movements with short pauses at each deflection is used for each axis in turn until the tuning finished message is reported on GCS or OSD.
+So rapid stick movements with short pauses at each deflection are used for each axis in turn until the tuning finished message is reported on GCS or OSD.
 
 If your initial tuning values were too low then you should notice the
 aircraft becomes progressively more responsive as you fly in AUTOTUNE
@@ -133,7 +133,7 @@ Very light, agile aircraft may fail to complete the tune, or result in a tune th
 Testing Tune in Other Modes
 ===========================
 
-The completed suceesfull tune obtained can be tested in any mode, not just the one (QHOVER or QLOITER) used for entry. A switch can be setup,``RCx_OPTION`` = 180 (AUTOTUNE_TEST_GAINS) that will allow switching between original and autotuned gains in any mode, after autotune has completed. If this switch is setup, but not changed after the auotune has completed, it has no effect. Otherwise if switched high the tuned gains are in effect, if low the original gains. Then they apply to any flight mode and will be made permanent upon the next disarm, based on  switch position.
+The completed successful tune obtained can be tested in any mode, not just the one (QHOVER or QLOITER) used for entry. A switch can be setup, ``RCx_OPTION`` = 180 (AUTOTUNE_TEST_GAINS) that will allow switching between original and autotuned gains in any mode, after autotune has completed. If this switch is setup, but not changed after the autotune has completed, it has no effect. Otherwise if switched high the tuned gains are in effect, if low the original gains. Then they apply to any flight mode and will be made permanent upon the next disarm, based on  switch position.
 
 ACRO Mode YAW Rate Controller
 =============================
@@ -186,7 +186,7 @@ loop, or bad compass errors). You should try and fix the setup.
 
 .. note::
 
-   If you have successfully tuned your plane with Autotune and see slow oscillations on the pitch axis (around ~1-2 Hz), lower :ref:`PTCH_RATE_I<PTCH_RATE_I>` to half of it's value. And test fly again. Also, if you do not use an airspeed sensor, and get oscillations on full throttle takeoffs, you might try setting the :ref:`FLIGHT_OPTIONS <FLIGHT_OPTIONS>` bit 6 (+64 in value) to avoid increased PIDs due to takeoff climb speed being lower than the speed at which the vehicle was autotuned.
+   If you have successfully tuned your plane with Autotune and see slow oscillations on the pitch axis (around ~1-2 Hz), lower :ref:`PTCH_RATE_I<PTCH_RATE_I>` to half of its value and test fly again. Also, if you do not use an airspeed sensor, and get oscillations on full throttle takeoffs, you might try setting the :ref:`FLIGHT_OPTIONS <FLIGHT_OPTIONS>` bit 6 (+64 in value) to avoid increased PIDs due to takeoff climb speed being lower than the speed at which the vehicle was autotuned.
 
 There are many other parameters which can improve the performance of
 your aircraft, but these are the ones that most people need. Please read

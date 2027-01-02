@@ -66,7 +66,7 @@ MissionPlanner, from v1.3.48 onwards (and hopefully other ground stations in the
 .. image:: ../images/code-overview-object-avoidance4.png
     :target: ../_images/code-overview-object-avoidance4.png
 
-This window can be opened by going to the Flight Data screen, press Ctrl-F and push the Proximity button.  Values will will appear if the `PRX_TYPE <https://ardupilot.org/copter/docs/parameters.html#prx-type>`__ parameter is set to enable a sensor, and messages are being received.
+This window can be opened by going to the Flight Data screen, pressing Ctrl-F and pushing the Proximity button.  Values will appear if the `PRX_TYPE <https://ardupilot.org/copter/docs/parameters.html#prx-type>`__ parameter is set to enable a sensor, and messages are being received.
 
 .. image:: ../images/code-overview-object-avoidance-show-radar-view.png
     :target: ../_images/code-overview-object-avoidance-show-radar-view.png
@@ -80,13 +80,13 @@ These are separate messages though and are likely transferred at a different rat
 Providing Distance Sensor messages to ArduPilot
 ===============================================
 
-For developers of new "proximity" sensors (i.e. sensors that can somehow provide the distance to nearby objects) the easiest method to get your distance measurements into ardupilot is to send `DISTANCE_SENSOR <https://mavlink.io/en/messages/common.html#DISTANCE_SENSOR>`__ message for each direction the sensor is capable of.
+For developers of new "proximity" sensors (i.e. sensors that can somehow provide the distance to nearby objects) the easiest method to get your distance measurements into ardupilot is to send a `DISTANCE_SENSOR <https://mavlink.io/en/messages/common.html#DISTANCE_SENSOR>`__ message for each direction the sensor is capable of.
 The system id of the message should match the system id of the vehicle (default is "1" but can be changed using the MAV_SYSID parameter).
 The component id can be anything but MAV_COMP_ID_PATHPLANNER (195) or MAV_COMP_ID_PERIPHERAL (158) are probably good choices.
 
 These messages should be sent at between 10hz and 50hz (the faster the better).  The fields should be filled in as shown below:
 
-- time_boost_ms : 0 (ignored)
+- time_boot_ms : 0 (ignored)
 - min_distance : the minimum distance that the sensor can measure in centimeters (i.e. 100 = 1m).  This number should generally not change and should be the same regardless of the orientation field.
 - max_distance : the maximum distance that the sensor can measure in centimeters (i.e. 1500 = 15m).  This number should generally not change and should be the same regardless of the orientation field.
 - current_distance : the shortest distance in cm to the object
@@ -101,7 +101,7 @@ It is likely this will be changed in future releases especially if the "stop" be
 .. image:: ../images/code-overview-object-avoidance3.png
     :target: ../_images/code-overview-object-avoidance3.png
 
-These two videos shows a `ZED 3D camera <https://www.stereolabs.com/>`__ connected to an :ref:`NVidia TX1 <companion-computer-nvidia-tx1>` running `OpenKai <https://github.com/yankailab/OpenKAI>`__ and providing forward facing distance measurements to ArduPilot using the method described above.
+These two videos show a `ZED 3D camera <https://www.stereolabs.com/>`__ connected to an :ref:`NVidia TX1 <companion-computer-nvidia-tx1>` running `OpenKai <https://github.com/yankailab/OpenKAI>`__ and providing forward facing distance measurements to ArduPilot using the method described above.
 
 ..  youtube:: qk_hEtRASqg
     :width: 100%

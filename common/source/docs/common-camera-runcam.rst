@@ -10,7 +10,7 @@ RunCam devices support the `Runcam Device Protocol <https://support.runcam.com/h
 
 The protocol itself supports not only full camera OSD menu navigation but also triggering recording on split style cameras as well as communicating the available SD-card space, syncing the current date, writing to the OSD and turning the camera or WiFi function (if available) on and off.
 
-Not all features of the protocol are currently supported in ArduPilot and not all features of the protocol are supported on all cameras. In particular it is important to distinguish between cameras that support the "5-button protocol" (generally camera -only devices such as the RunCam Racer) and cameras that support the "2-button protocol" (generally split-style cameras). These two protocols originated from the 5-key external OSD keyboard and 2 buttons present on split-style cameras. Equally important is to understand that the RunCam device protocol is almost a direct mapping from the hardware - so the way that you would physically press a button is the way that the protocol is invoked. The only caveat here is that the 5-button protocol recognizes keys being released, whereas the 2-button protocol does not, leading to some limitations in the way that menus and options can be navigated.
+Not all features of the protocol are currently supported in ArduPilot and not all features of the protocol are supported on all cameras. In particular it is important to distinguish between cameras that support the "5-button protocol" (generally camera-only devices such as the RunCam Racer) and cameras that support the "2-button protocol" (generally split-style cameras). These two protocols originated from the 5-key external OSD keyboard and 2 buttons present on split-style cameras. Equally important is to understand that the RunCam device protocol is almost a direct mapping from the hardware - so the way that you would physically press a button is the way that the protocol is invoked. The only caveat here is that the 5-button protocol recognizes keys being released, whereas the 2-button protocol does not, leading to some limitations in the way that menus and options can be navigated.
 
 Lately, similar to TBS Smartaudio and IRC Tramp, other companies (for instance Caddx) have started to adopt support for the protocol in their cameras.
 Currently supported features in ArduPilot
@@ -51,7 +51,7 @@ ArduPilot supports up to two cameras. For the rest of this article, it is assume
 
 - For RunCam2 4K camera, set :ref:`CAM1_RC_TYPE<CAM1_RC_TYPE>` = "5".
 
-- :ref:`CAM1_RC_MDE_DELY <CAM1_RC_MDE_DELY>` is the time it takes for the a RunCam mode button press to be activated in ms. If a mode change first requires a video recording change then double this value is used. If this is too short then commands can get out of sync.
+- :ref:`CAM1_RC_MDE_DELY <CAM1_RC_MDE_DELY>` is the time it takes for a RunCam mode button press to be activated in ms. If a mode change first requires a video recording change then double this value is used. If this is too short then commands can get out of sync.
 
 
 .. note:: RunCam is bringing out new cameras all the time and seem to change the video controls with almost every camera, so if you are having issues - particularly with video control - try one of the other camera types for :ref:`CAM1_RC_TYPE<CAM1_RC_TYPE>`.
@@ -64,7 +64,7 @@ ArduPilot supports up to two cameras. For the rest of this article, it is assume
 
 OSD Menu Control
 ================
-A big part of the RunCam feature is support for the OSD menu. The OSD menu allows various properties of a connected camera to be controlled via RC stick gestures. The easiest way to enter the OSD menu is to push the stick for Roll hard right. This gesture is enabled by default but can be changed by setting :ref:`CAM1_RC_CONTROL<CAM1_RC_CONTROL>`. Once in the menu, the Pitch stick will allow you to navigated between menu items and Roll right will usually allow you to select items or navigate into sub-menus. The OSD menu can only be entered while disarmed.
+A big part of the RunCam feature is support for the OSD menu. The OSD menu allows various properties of a connected camera to be controlled via RC stick gestures. The easiest way to enter the OSD menu is to push the stick for Roll hard right. This gesture is enabled by default but can be changed by setting :ref:`CAM1_RC_CONTROL<CAM1_RC_CONTROL>`. Once in the menu, the Pitch stick will allow you to navigate between menu items and Roll right will usually allow you to select items or navigate into sub-menus. The OSD menu can only be entered while disarmed.
 
 The transmitter sticks can be used to control the OSD menu as follows:
 

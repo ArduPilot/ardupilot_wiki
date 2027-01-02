@@ -44,13 +44,13 @@ receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 * SERIAL2 -> UART2 (RCIN, DMA-enabled) 
 * SERIAL3 -> UART3 (User)
 * SERIAL4 -> UART4 (GPS)
-* SERIAL5 -> UART5 (ESC Telem, RX5(only)on ESC connector)
+* SERIAL5 -> UART5 (ESC Telem, RX5(only) on ESC connector)
 
 Serial protocols shown are defaults, but can be adjusted to personal preferences.
 
 RC Input
 ========
-The SBUS pin (SBU), is passed by an inverter to RX2 (UART2 RX), which can be used for all ArduPilot supported receiver protocols, except PPM, CRSF/ELRS, and SRXL2. CRSF/ELRS and SRXL2 require the RX2 and TX2s pin be connected instead of the SBUS pin.
+The SBUS pin (SBU), is passed by an inverter to RX2 (UART2 RX), which can be used for all ArduPilot supported receiver protocols, except PPM, CRSF/ELRS, and SRXL2. CRSF/ELRS and SRXL2 require the RX2 and TX2 pins be connected instead of the SBUS pin.
 
 * SRXL2 requires :ref:`SERIAL2_OPTIONS<SERIAL2_OPTIONS>` be set to “4”.
 * Fport should be connected to TX2 via a bi-directional inverter and :ref:`SERIAL2_OPTIONS<SERIAL2_OPTIONS>` be set to “4”. See :ref:`common-connecting-sport-fport`.
@@ -67,13 +67,13 @@ FrSky Telemetry is supported using the Tx pin of any UART. You need to set the f
 
 OSD Support
 ===========
-The Droneer F405 supports analog OSD using its integrated MAX7456. Simultaneous HD TVX OSD operation can also be obtained using an available UART whose protocol is set to "DisplayPort (42)" and [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE2<OSD_TYPE2>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE2<copter:OSD_TYPE2>`\ [/site] set to "5".
+The Droneer F405 supports analog OSD using its integrated MAX7456. Simultaneous HD VTX OSD operation can also be obtained using an available UART whose protocol is set to "DisplayPort (42)" and [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE2<OSD_TYPE2>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE2<copter:OSD_TYPE2>`\ [/site] set to "5".
 
 The JST-GH-4P connector supports a standard "Tramp" VTX connection. Pin 1 of the connector is 10v so be careful not to connect this to a peripheral requiring 5v.
 
 PWM Output
 ==========
-The Droneer F405 supports up to 9 PWM outputs. The ESC connectors have M1-8 outputs, plus M9(marked LED) for LED strip or another PWM output.
+The Droneer F405 supports up to 9 PWM outputs. The ESC connectors have M1-8 outputs, plus M9 (marked LED) for LED strip or another PWM output.
 
 The PWM is in 3 groups:
 
@@ -88,7 +88,7 @@ to use DShot. Channels 1-4 support bi-directional DShot.
 
 Battery Monitoring
 ==================
-The board has a internal voltage sensor and connections on the ESC connector for an external current sensor input. The voltage sensor can handle up to 8S LiPo batteries.
+The board has an internal voltage sensor and connections on the ESC connector for an external current sensor input. The voltage sensor can handle up to 8S LiPo batteries.
 
 The default battery parameters are:
 

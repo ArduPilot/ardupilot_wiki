@@ -44,9 +44,9 @@ In Mission Planner's  full parameter list or full parameter tree, set the :ref:`
 -  **Enabled Always Land** (Value 5) will switch the copter to Land Mode.
 -  **Auto DO_RETURN_PATH_START/DO_LAND_START or RTL** (Value 6) will switch the copter to Auto RTL mode, which rejoins the mission at a :ref:`DO_RETURN_PATH_START <common-do-return-path-start>` return path if the mission has one, or otherwise jumps to its :ref:`DO_LAND_START <common-do-land-start>` landing sequence. If the mission has neither, RTL is used, and then LAND if RTL is not possible.
 - **BRAKE or LAND** (Value 7): switch to BRAKE mode if included in firmware or to LAND mode, if not included.
--  Any invalid value (Such as accidentally enter 99 as a parameter value) will will behave the same as **Enabled Always RTL**
+-  Any invalid value (Such as accidentally entering 99 as a parameter value) will behave the same as **Enabled Always RTL**
 
-The :ref:`FS_OPTIONS<FS_OPTIONS>` parameter is a bitmask parameter to select one or more options that modify the standard actions of the radio, GCS, and battery failsafe. In the Mission Planner full parameter list or full parameter tree, the handy checkbox popup window is an easy what to set this (and any other bitmask) parameter. Be sure to go to Help > Check Beta Updates to pull the latest parameter definitions first while connected to the internet. The :ref:`FS_OPTIONS<FS_OPTIONS>` bits are as follows:
+The :ref:`FS_OPTIONS<FS_OPTIONS>` parameter is a bitmask parameter to select one or more options that modify the standard actions of the radio, GCS, and battery failsafe. In the Mission Planner full parameter list or full parameter tree, the handy checkbox popup window is an easy way to set this (and any other bitmask) parameter. Be sure to go to Help > Check Beta Updates to pull the latest parameter definitions first while connected to the internet. The :ref:`FS_OPTIONS<FS_OPTIONS>` bits are as follows:
 
 - bit 0 set: Continue if in auto mode on :ref:`Radio Failsafe <radio-failsafe>`
 - bit 1 set: Continue if in auto mode on :ref:`Ground Control Station Failsafe<gcs-failsafe>`

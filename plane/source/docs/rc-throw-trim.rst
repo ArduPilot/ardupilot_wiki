@@ -63,7 +63,7 @@ then channel 1 input will be roll (mapping to aileron), with a minimum
 PWM of 1100, a maximum of 1900 and a trim of 1500. The :ref:`RC1_REVERSED<RC1_REVERSED>` 
 value of zero means it is not reversed.
 
-.. note:: The process of doing :ref:`Radio Control Calibration <common-radio-control-calibration>` actually will set the TRIM,MIN,and MAX values of each RC input channel to match your Transmitter's output, so these values rarely need to be manually adjusted.
+.. note:: The process of doing :ref:`Radio Control Calibration <common-radio-control-calibration>` actually will set the TRIM, MIN, and MAX values of each RC input channel to match your Transmitter's output, so these values rarely need to be manually adjusted.
 
 Meaning of Reversed
 ===================
@@ -101,7 +101,7 @@ do not need to reverse throttle
 input just because your output is reversed (ie. you can set
 :ref:`RC3_REVERSED<RC3_REVERSED>` separately from :ref:`SERVO3_REVERSED<SERVO3_REVERSED>` ).
 
-If you do need to use a reversed throttle input then you need to be be
+If you do need to use a reversed throttle input then you need to be
 very careful with your throttle failsafe settings. The plane parameter
 :ref:`THR_FS_VALUE<THR_FS_VALUE>` is normally the throttle value at or below which the autopilot
 will consider your transmitter to be in RC failsafe. If you have a

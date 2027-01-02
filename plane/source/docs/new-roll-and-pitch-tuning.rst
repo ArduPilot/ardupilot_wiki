@@ -15,7 +15,7 @@ Except for very heavy, slow, or extremely nimble vehicles, Autotune should produ
 Preconditions
 =============
 
-The following instruction assume that:
+The following instructions assume that:
 
 -  Your model is trimmed appropriately on the bench, usually neutral on ailerons and neutral or a bit of up elevator
 -  You have done your radio calibration
@@ -47,7 +47,7 @@ Ground Checks
    your transmitter - the controls should deflect in the same direction
    that they would in manual mode.
 #. With the model level apply up and down pitch stick inputs on
-   your transmitter the controls should deflect in the same direction
+   your transmitter - the controls should deflect in the same direction
    that they would in manual mode.
 #. If you have an airspeed sensor enabled then blow air towards
    the front of the pitot tube and watch the HUD. You should see
@@ -58,7 +58,7 @@ Tuning Overview
 
 ArduPilot maintains attitude stability by detecting the difference between demanded attitude angle in either pitch or roll, turning whatever error is present in that into a demanded axial rate change, and then using a PID-FF (Proportional/Integral/Derivative-FeedForward) control loop to attain and control that rate to ultimately attain the desired attitude.
 
-Normally, most the demanded rate is attained using the FF, or feedforward, term. Much like the human pilot deflects the control surface directly from the transmitter in MANUAL mode to obtain the desired roll or pitch rate. Then the other PID terms act on any errors in demanded axis rate to reduce errors from external (turbulence) or internal (noise,miss-trim, CG) sources to obtain the desired attitude.
+Normally, most of the demanded rate is attained using the FF, or feedforward, term. Much like the human pilot deflects the control surface directly from the transmitter in MANUAL mode to obtain the desired roll or pitch rate. Then the other PID terms act on any errors in demanded axis rate to reduce errors from external (turbulence) or internal (noise, mis-trim, CG) sources to obtain the desired attitude.
 
 The P term acts on any short term error, the I term integrates over time any long term errors, while the D term acts as a speed-up/damping action to get to the desired attitude more quickly, yet eliminate overshoot and ringing as the desired attitude is obtained and maintained.
 
@@ -80,19 +80,19 @@ First the amount of FF term can be determined by analyzing the data log after th
 #. .345\*PIDR.Act\*AETR.SS  (this uses 0.345, the default, for the proposed :ref:`RLL_RATE_FF<RLL_RATE_FF>` term as a starting point). This is taking the total output from the PID controller, which results in the surface deflection in the next graph, as a proposed feedforward.
 #.  AETR.Ail*0.01
 
-here is an example plot using `UAV LogViwer online <https://ardupilot.org/plane/docs/common-uavlogviewer.html>`__.
+Here is an example plot using `UAV LogViewer online <https://ardupilot.org/plane/docs/common-uavlogviewer.html>`__.
 
 .. image:: ../../../images/ff1.png
     :target: ../_images/ff1.png
 
-you can see that the second curve exceeds the third, indicating that the FF term (0.345 used in the first curve) is too high....re-plotting the same data with the first curve multiplied by a lower FF proposal of 0.11:
+You can see that the second curve exceeds the third, indicating that the FF term (0.345 used in the first curve) is too high....re-plotting the same data with the first curve multiplied by a lower FF proposal of 0.11:
 
 - .11*PIDR.Act*AETR.SS (.11 was the actual FF gain result of an Autotune done later)
 
 .. image:: ../../../images/ff2.png
     :target: ../_images/ff2.png
 
-you can see that the two curves match in magnitude, indicating that the FF term should be .11.
+You can see that the two curves match in magnitude, indicating that the FF term should be .11.
 
 This technique works in all cases since FF is an open loop gain and we are just determining how much surface deflection results from how much output in the PID controller. This is then used to make the FF gain basically create the baseline control surface deflection.
 
@@ -102,7 +102,7 @@ For the pitch axis the plots are:
 #. (proposed FF)\*PIDP.Act\*AETR.SS  (proposed FF is the proposed :ref:`PTCH_RATE_FF<PTCH_RATE_FF>` term as a starting point). This is taking the total output from the PID controller, which results in the surface deflection in the next graph, as a proposed feedforward.
 #.  AETR.Elev*0.01
 
-Now we can tune the other PID gains to take care of disturbances and miss-trims.
+Now we can tune the other PID gains to take care of disturbances and mis-trims.
 
 I term
 ------
@@ -128,7 +128,7 @@ Now, the vehicle can be flown again to start trimming P and D. Starting with D a
    again without overshoot or any porpoising. 
 #. When you get pitch angle oscillation or overshoot, then you need to
    reduce P by 25-50%.
-#. Increase the D gain in increments of 0.001 until it it starts
+#. Increase the D gain in increments of 0.001 until it starts
    to oscillate, then halve it. Be sure to check the temperature of your servos when you
    land as in extreme cases turning up this gain can cause rapid servo
    movement and overheat the servos leading to premature failure.
@@ -166,7 +166,7 @@ estimate.
 Tuning tips
 ===========
 
--  Select the tuning box on the bottom of the Mission Planners
+-  Select the tuning box on the bottom of the Mission Planner's
    Flight Data page. You should get a scrolling black window above
    the map. Double click in the black window and you should get a list
    of parameters to plot. Change the selection until you have the pitch
@@ -185,13 +185,13 @@ Tuning tips
    pitch is too nose-up to glide at a safe speed, that the integrator
    will continue to keep increasing the elevator to maintain the
    demanded pitch angle until the model stalls. :ref:`PTCH_RATE_IMAX<PTCH_RATE_IMAX>` should be
-   set to a value that is big enough to allow from trim changes, but
+   set to a value that is big enough to allow for trim changes, but
    small enough so that it cannot stall the plane. The default for Plane is 2/3 of total throw, which could
    produce this problem.
 -  Be sure that :ref:`STAB_PITCH_DOWN<STAB_PITCH_DOWN>` is setup to add 
    negative pitch at low throttle in stabilized modes.
--  The rate of pitch (and therefore the reduce the number of g's) used
-   to correct pitch angle errors can be limited setting the pitch rate
+-  The rate of pitch (and therefore the number of g's) used
+   to correct pitch angle errors can be limited by setting the pitch rate
    limit :ref:`PTCH2SRV_RMAX_DN<PTCH2SRV_RMAX_DN>` and :ref:`PTCH2SRV_RMAX_UP<PTCH2SRV_RMAX_UP>` 
    parameters to non-zero values. Setting these values to 560 divided by the airspeed
    (in metres/second) gives a limit equivalent to approximately +- 1g.
@@ -229,7 +229,7 @@ Speed Scaling (SS)
 ArduPilot automatically adjusts the stabilization gains in the PID-FF loops based on the airspeed. This helps avoid oscillations when 
 flying fast and ensures effective stabilization during slower flight, even if the aircraft doesn't have an airspeed sensor. 
 This parameter is :ref:`SCALING_SPEED<SCALING_SPEED>`. This should be set close to the normal cruising speed of the aircraft. 
-The loop gains are scaled above and below this value with a multiplier determined base on the above min  and max flying speeds. 
+The loop gains are scaled above and below this value with a multiplier determined based on the above min  and max flying speeds.
 These parameters are :ref:`AIRSPEED_MIN<AIRSPEED_MIN>` and :ref:`AIRSPEED_MAX<AIRSPEED_MAX>`, respectively. 
 See :ref:`airspeed-parameters-setup` for more details.
 
@@ -312,7 +312,7 @@ Tuning the sideslip controller
    turns, then progressively increase the :ref:`YAW2SRV_SLIP<YAW2SRV_SLIP>` gain in steps
    of 0.5 until the error goes away or the yaw angle starts to
    oscillate. If yaw oscillation occurs, then halve the gain from the
-   value at which caused the oscillation.
+   value that caused the oscillation.
 
 Yaw Controller Diagram
 ======================

@@ -8,7 +8,7 @@ Copter supports several configurable failsafe options in cases where contact bet
 
 .. warning::
 
-   For Single Helicopter, Dual Helicopter and Quad Helicopter frames, the RC Passthrough :ref:`H_RSC_MODE<H_RSC_MODE>` requires the RC receiver channel assigned to Motor Interlock to hold its last value when transmitter signal is lost.  If the receiver sends no signal or does not hold that channel's value, the motor will be shutdown and the helicopter will crash.  
+   For Single Helicopter, Dual Helicopter and Quad Helicopter frames, the RC Passthrough :ref:`H_RSC_MODE<H_RSC_MODE>` requires the RC receiver channel assigned to Motor Interlock to hold its last value when transmitter signal is lost.  If the receiver sends no signal or does not hold that channel's value, the motor will be shut down and the helicopter will crash.
 
 .. image:: ../images/RadioFailsafe_Intro.jpg
     :target: ../_images/RadioFailsafe_Intro.jpg
@@ -79,14 +79,14 @@ The :ref:`FS_THR_ENABLE<FS_THR_ENABLE>` parameter can be set in the Mission Plan
 -  **Enabled SmartRTL or Land** (Value 5) will switch the copter to SmartRTL mode. If SmartRTL is not available, the copter will switch to Land Mode instead.
 -  **Enabled Auto DO_RETURN_PATH_START/DO_LAND_START or RTL** (Value 6) will switch the copter to Auto RTL mode, which rejoins the mission at a :ref:`DO_RETURN_PATH_START <common-do-return-path-start>` return path if the mission has one, or otherwise jumps to its :ref:`DO_LAND_START <common-do-land-start>` landing sequence. If the mission has neither, RTL is used, and then LAND if RTL is not possible.
 -  **Enabled always Brake or Land** will BRAKE or LAND if GPS position is not available.
--  Any invalid value (Such as accidentally enter 99 as a parameter value) will will behave the same as **Enabled Always LAND**
+-  Any invalid value (Such as accidentally entering 99 as a parameter value) will behave the same as **Enabled Always LAND**
 
 The :ref:`FS_THR_VALUE<FS_THR_VALUE>`  parameter can be set in the Mission Planner full parameter list or full parameter tree, or can also be set using the Mission Planner *FS PWM* value in the Initial Setup >> Mandatory Hardware >> Failsafe menu.
 -  At least 10 PWM higher than your Channel 3's PWM value when the throttle stick is fully down and the transmitter is **off**
 -  At least 10 PWM lower than your channel 3's PWM value when the throttle stick is fully down and the transmitter is **on**
 -  Above 910 PWM
 
-The :ref:`FS_OPTIONS<FS_OPTIONS>`  parameter is a bitmask parameter to select one or more options that modify the standard actions of the radio, GCS, and battery failsafe. In the Mission Planner full parameter list or full parameter tree, the handy checkbox popup window is an easy what to set this (and any other bitmask) parameter. Be sure to go to Help > Check Beta Updates to pull the latest parameter definitions first while connected to the internet. The :ref:`FS_OPTIONS<FS_OPTIONS>` bits are as follows:
+The :ref:`FS_OPTIONS<FS_OPTIONS>`  parameter is a bitmask parameter to select one or more options that modify the standard actions of the radio, GCS, and battery failsafe. In the Mission Planner full parameter list or full parameter tree, the handy checkbox popup window is an easy way to set this (and any other bitmask) parameter. Be sure to go to Help > Check Beta Updates to pull the latest parameter definitions first while connected to the internet. The :ref:`FS_OPTIONS<FS_OPTIONS>` bits are as follows:
 
 - bit 0 set: Continue if in auto mode on :ref:`Radio Failsafe <radio-failsafe>`
 - bit 1 set: Continue if in auto mode on :ref:`Ground Control Station Failsafe<gcs-failsafe>`
@@ -123,7 +123,7 @@ channel drops with loss of radio contact**
    PWM field
 #. Turn the transmitter off and the throttle PWM value should drop to be
    at least 10 below the FS PWM field value (as in the second
-   illustration below) below
+   illustration below)
 
 .. image:: ../images/MPFailsafeSetup1.jpg
     :target: ../_images/MPFailsafeSetup1.jpg

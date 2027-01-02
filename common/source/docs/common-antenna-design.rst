@@ -34,7 +34,7 @@ energy is dependent on only two factors:
    .. tip::
 
       Maximum energy transfer between source and load ( the antenna)
-         occurs ONLY when the load and source impedance's are equal.
+         occurs ONLY when the load and source impedances are equal.
 
 .. image:: ../../../images/CrossAntenna.jpg
     :target: ../_images/CrossAntenna.jpg
@@ -44,7 +44,7 @@ the above conditions are met, is then only dependent on the antenna
 design, shape, or style. For example:
 
 -  A simple vertical 1/4 wave radiator will radiate a doughnut shaped
-   pattern, in all direction of the compass, with low energy upwards and
+   pattern, in all directions of the compass, with low energy upwards and
    downwards, in the direction of the antenna element.
 -  A yagi type antenna, on the other hand, ( such as your VHF or UHF TV
    antenna) focuses the energy in a single direction, as would a torch.
@@ -92,7 +92,7 @@ must be identically polarized.
 You would use circular polarization if:
 
 -  If the two antennas in question could not be made to maintain similar
-   attitudes, such as one in a pitching , rolling aircraft, then there
+   attitudes, such as one in a pitching, rolling aircraft, then there
    would be unacceptable signal losses as the aircraft banks and
    pitches.
 -  So you could use a vertical on the aircraft, and a helical or
@@ -108,7 +108,7 @@ Assume first that the two antennas are simple vertical monopoles,
 radiating vertically polarized signals.
 
 -  When you are flying, at the flying club, etc, you are probably near
-   some metal structures, the 'hanger' , cars and other vehicles, etc.
+   some metal structures, the 'hangar', cars and other vehicles, etc.
 -  All these structures reflect the same energy you are trying to
    receive.
 -  In addition, when the aircraft is low and far, the RF transmitted by
@@ -119,14 +119,14 @@ radiating vertically polarized signals.
    changed in unpredictable ways.
 -  Your receiver ( and antenna) does not know or care where the received
    energy comes from, so it receives this reflected energy as well.
--  These multitude of received waves add constructively and
+-  These multiple received waves add constructively and
    destructively with the main received wave, causing large, short
    duration, signal drop-outs - a sort of 'flutter' in the signal.
 
-If both antenna are circularly polarized, however, the picture is quite
+If both antennas are circularly polarized, however, the picture is quite
 different:
 
--  When the circular polarized waveform is reflected , it REVERSES its
+-  When the circular polarized waveform is reflected, it REVERSES its
    polarization.
 -  When this reversed polarized signal arrives at your receiving antenna
    it is largely rejected and hugely attenuated, so interfering
@@ -141,7 +141,7 @@ different:
 Resonance and matching issues
 =============================
 
--  Most simple linear antenna are either of the monopole or dipole form.
+-  Most simple linear antennas are either of the monopole or dipole form.
 
    -  A single monopole ( 1/4 wave vertical for example) or a single
       dipole will only radiate linear polarization.
@@ -149,9 +149,9 @@ Resonance and matching issues
 -  Any antenna is only resonant when it is exactly the correct length AT
    the frequency of operation.
 
-   -  ( this does not apply to the class of broadband antenna, such as
-      helical antenna, etc.
-   -  The helical will easily cover an octave with good performance).
+   -  ( this does not apply to the class of broadband antennas, such as
+      helical antennas, etc.)
+   -  The helical will easily cover an octave with good performance.
 
 -  At resonance the antenna will exhibit its characteristic feedpoint
    impedance.
@@ -159,19 +159,19 @@ Resonance and matching issues
    -  Feedpoint impedance is expressed with two terms, the pure
       resistive part, and the reactive ( j operator) part.
 
--  Most transmitters and receivers terminal impedance are made to be
+-  Most transmitter and receiver terminal impedances are made to be
    50ohms resistive, or very close to that.
 
    -  So it stands to reason the antenna must also be 50 Ohm resistive
       to have max energy transfer.
-   -  However, none of the antenna are that obliging, so we have to do
+   -  However, none of the antennas are that obliging, so we have to do
       some feedpoint matching to meet the criteria.
 
 -  A 1/4wave vertical monopole over a ground plane has a resistive feed
    point of around 75ohms.
 
    -  A half wave dipole is around 72ohms.
-   -  As with resistors, placing two dipole in parallel as in the
+   -  As with resistors, placing two dipoles in parallel as in the
       IBcrazy turnstile, will result in a feedpoint impedance of 35ohms.
 
 -  A 75ohm feed connected to a 50ohm coax and transmitter will exhibit a
@@ -185,7 +185,7 @@ Resonance and matching issues
 -  The turnstile antenna is a pair of crossed dipoles, fed 90deg out of
    phase with each other, thereby generating circular polarisation.
 
-   -  You CANNOT simply connect the dipole in parallel at the coax
+   -  You CANNOT simply connect the dipoles in parallel at the coax
       feedpoint though.
    -  Apart from the halving of impedance ( which we decided we can live
       with) the radiation pattern and polarization of the antenna will
@@ -195,12 +195,12 @@ Resonance and matching issues
    -  As mentioned previously, any piece of wire will radiate RF energy,
       and so the coax radiates this energy, and the radiation again adds
       constructively and destructively with the main antenna radiation,
-      causes complete distortion and signal nulls in the pattern.
+      causing complete distortion and signal nulls in the pattern.
    -  This radiation from the coax MUST be prevented.
 
 -  This is done by means of a **Balun** transformer. - which is is an
    acronym for '**Bal**\ anced to \ **Un**\ balanced transformer'.
--  A dipole is a balanced device - it is electrical equal along each
+-  A dipole is a balanced device - it is electrically equal along each
    element, outwards from the feedpoint. It therefore requires that the
    feedpoint be fed in a balanced fashion.
 
@@ -229,7 +229,7 @@ Resonance and matching issues
 -  For the higher microwave frequencies, a plumbing type version is more
    appropriate.
 
-   -  This is called the **spilt tube** or **split sheath** **balun**,
+   -  This is called the **split tube** or **split sheath** **balun**,
       and looks like this when used as a feed for a pair of crossed
       dipoles.
 
@@ -247,12 +247,12 @@ Resonance and matching issues
 -  D/d = 1.86 for 75ohms, and 1.5 for 50 ohms.
 -  Typically the outer tube would be around 8mm for use at 2.4GHz.
 -  In order to obtain circular polarisation, I mentioned that the two
-   dipole have to be fed 90deg apart ( phase quadrature).
+   dipoles have to be fed 90deg apart ( phase quadrature).
 -  This can be done as in the coax balun version above ( inserting an
    extra 1/4wave length of coax in the leg to one dipole gives an extra
    electrical wavelength of 90 degrees).
 -  Or, this can be achieved by slightly lengthening the one element (
-   becomes more inductive) and shortening the other( becomes more
+   becomes more inductive) and shortening the other ( becomes more
    capacitive) - this also introduces the required phase difference
    between the elements.
 -  This can be seen in the images above:
@@ -279,7 +279,7 @@ Resonance and matching issues
       dipole) and the other to R-j45 ohms.
    -  This will give the correct phase relationship between elements.
    -  A half mm variation can have a great effect, turning a good
-      antenna into a mediocre one..
+      antenna into a mediocre one.
 
 -  The last image above shows a teflon tube.
 
@@ -299,8 +299,8 @@ Resonance and matching issues
    -  You will probably achieve a few km range with those.
 
       -  Remember, any old piece of wire will radiate.
-      -  I easily achieve 15km with 500milliwats at 2.4GHz using two
-         split sheath balun , properly matched and trimmed, crossed
+      -  I easily achieve 15km with 500milliwatts at 2.4GHz using two
+         split sheath baluns, properly matched and trimmed, crossed
          dipoles..
 
 -  **For those interested:**
@@ -330,11 +330,11 @@ logarithmic ratio that can be used to describe the non-linear
 differences between signal power values across a range (a positive or
 negative difference means a gain or a loss of the signal). For example,
 you can use a negative dB value to describe the non-linear rate of
-signal loss as as it travels through a conductive medium. The ``dB``
+signal loss as it travels through a conductive medium. The ``dB``
 unit is based on log :sub:`10` (the "Log" function on a scientific calculator). `dBm <https://en.wikipedia.org/wiki/DBm>`__ is an abbreviation for the
 power ratio in decibels (dB) of the measured power referenced to one
 milliwatt (mW). To put it another way, the dBm value is the number of dB
-by which a value exceeds 1mW: 0dBm is 1mW, 1dBm is 1.259mW etc).
+by which a value exceeds 1mW: 0dBm is 1mW, 1dBm is 1.259mW etc.
 
 The basic conversion equations are below:
 

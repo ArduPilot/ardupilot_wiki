@@ -39,7 +39,7 @@ Specifications
 .. note::
 
    For now, the only supported version is Rev A0 shipped with AM6232 (dual-core A53, no GPU).
-   Rev A1 should be working but haven't been tested yet
+   Rev A1 should be working but hasn't been tested yet
 
 
 DIY Cape
@@ -75,7 +75,7 @@ The schematic can be found in this `link. <https://github.com/juvinski/pbboard/b
 
 -  **Board Details**
 
-   -  4 UARTs - One have the I2C to be used with a GPS + Compass
+   -  4 UARTs - One has the I2C to be used with a GPS + Compass
    -  2 I2Cs - One is under the Power header
    -  4 GPIO pins with GND
    -  6 Outputs
@@ -90,14 +90,14 @@ Preparing SD Card with linux for PB2
 
 
 Download the linux image from `https://files.beagle.cc/file/beagleboard-public-2021/images/pocketbeagle2-debian-13-base-v6.12-arm64-2025-09-05-8gb.img.xz <https://files.beagle.cc/file/beagleboard-public-2021/images/pocketbeagle2-debian-13-base-v6.12-arm64-2025-09-05-8gb.img.xz>`__ used in this example).
-You can download images from from `https://www.beagleboard.org/distros` or you can use the `BeagleBoard Imaging Utility. <https://www.beagleboard.org/bb-imager>`__
+You can download images from `https://www.beagleboard.org/distros` or you can use the `BeagleBoard Imaging Utility. <https://www.beagleboard.org/bb-imager>`__
 
 Flash image onto SD card.
 
 Setting default user and password
 ---------------------------------
 
-The default user and password for the debian is **debian** and default password is **temppwd**.
+The default user for Debian is **debian** and the default password is **temppwd**.
 To change the defaults, insert the SDCard in your computer and in the BOOT partition open the **sysconf.txt**. Then look for the user_name and user_password, uncomment the line and set the values.
 
 Using the BeagleBoard Imaging Utility you will see a button **Edit** where you can change the default user and password.
@@ -154,7 +154,7 @@ Reboot the board to load the device tree overlay.
 Compiling spidev_test
 ---------------------
 
-We are facing an issue with the IMU SPI initialisation. To fix, you need to download and compile the spidev_test program and run prior ardupilot.
+We are facing an issue with the IMU SPI initialisation. To fix, you need to download and compile the spidev_test program and run it prior to running ArduPilot.
 
 **Instructions**
 
@@ -167,7 +167,7 @@ We are facing an issue with the IMU SPI initialisation. To fix, you need to down
 Compiling ArduPilot
 -------------------
 
-We recommend to use cross-compilation(5-10 minutes) instead direct compilation in the PB2 board(time > 1 hour)
+We recommend to use cross-compilation (5-10 minutes) instead of direct compilation on the PB2 board (time > 1 hour)
 
 To build your own firmware, see the instructions on setting up a build environment and compiling the source code:
 `Building the Code <https://ardupilot.org/dev/docs/building-the-code.html>`__
@@ -204,7 +204,7 @@ You need to install gcc-aarch64-linux-gnu :
 
 Alternatively there are other possible sources like the https://custom.ardupilot.org/ build server
 
-To copy ardupilot files to the your PocketBeagle 2:
+To copy ardupilot files to your PocketBeagle 2:
 From your ardupilot directory :
 
 .. code-block:: bash
@@ -230,7 +230,7 @@ First let's create a configuration file
     #Removing any empty space in the beginning of the lines
     #Press CTRL+X then press enter
 
-Now, let's create an auxiliary script to setting some linux stuffs
+Now, let's create an auxiliary script to set up some Linux settings
 
 .. code-block:: bash
 
@@ -301,7 +301,7 @@ Using CAN
 Software:
 ---------
 
-You need to enable and up the SocketCAN network interface, in our case we added the following lines at the `prep_ardu.sh` script.
+You need to enable and bring up the SocketCAN network interface, in our case we added the following lines to the `prep_ardu.sh` script.
  
 .. code-block:: bash
     
@@ -323,7 +323,7 @@ Errors and known issues
 =======================
 
 The SPI BUS initialisation is the only main issue related to Ardupilot.
-We recommend to freeze (not update) the linux kernel. Beside all working and support from Mr, RobertCNelson, we noted sometimes a new kernel can add problems with the SPI bus. This can be noticed when you run ardupilot and receive messages of the IMU RESET in the GCS messages panel.
+We recommend to freeze (not update) the linux kernel. Despite all the work and support from RobertCNelson, we noted sometimes a new kernel can add problems with the SPI bus. This can be noticed when you run ardupilot and receive messages of the IMU RESET in the GCS messages panel.
 
 Flying video
 ============

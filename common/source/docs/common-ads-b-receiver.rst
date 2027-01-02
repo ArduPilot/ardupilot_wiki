@@ -73,11 +73,11 @@ ArduPilot processes incoming MAVLink `ADSB_VEHICLE <https://mavlink.io/en/messag
 
 You will need to reboot your board after making those changes.
 
-To enable streaming the ADSB data to the GCS you'll want to check your StreamRate param. In some cases it is already set but it's good to check. These rates are adjustable per telemetry like in the case of having both a high-bandwidth and a low-bandwitdh link attached. The param to adjust the rate would depend on which one your GCS is connected to. In most cases, it is telem1.
+To enable streaming the ADSB data to the GCS you'll want to check your StreamRate param. In some cases it is already set but it's good to check. These rates are adjustable per telemetry like in the case of having both a high-bandwidth and a low-bandwidth link attached. The param to adjust the rate would depend on which one your GCS is connected to. In most cases, it is telem1.
 
 -  :ref:`MAV2_ADSB <MAV2_ADSB>` 5 (meaning 5Hz)
 
-Once operational aircraft within about 50km should appear on the ground
+Once operational, aircraft within about 50km should appear on the ground
 station map.
 
 .. image:: ../../../images/ADSB_MissionPlanner_tooltip.jpg
@@ -102,16 +102,16 @@ ADSB-out configuration
    
 The following parameters are used to configure ADS-B out:
 
--  :ref:`ADSB_ICAO_ID <ADSB_ICAO_ID>`: ICAO_ID unique vehicle identification number of this aircraft. This is a integer limited to 24bits. If set to 0 then one will be randomly generated. If set to -1 then static information is not sent, transceiver is assumed pre-programmed.
+-  :ref:`ADSB_ICAO_ID <ADSB_ICAO_ID>`: ICAO_ID unique vehicle identification number of this aircraft. This is an integer limited to 24bits. If set to 0 then one will be randomly generated. If set to -1 then static information is not sent, transceiver is assumed pre-programmed.
 -  :ref:`ADSB_EMIT_TYPE <ADSB_EMIT_TYPE>`: ADSB classification for the type of vehicle emitting the transponder signal. Default value is 14 (UAV).
 -  :ref:`ADSB_LEN_WIDTH <ADSB_LEN_WIDTH>`: Aircraft length and width dimension options in Length and Width in meters. In most cases, use a value of 1 for smallest size.
 -  :ref:`ADSB_OFFSET_LAT <ADSB_OFFSET_LAT>`: GPS antenna lateral offset. This describes the physical location offset from center of the GPS antenna on the aircraft.
 -  :ref:`ADSB_OFFSET_LON <ADSB_OFFSET_LON>`: GPS antenna longitudinal offset. This is usually set to 1, Applied By Sensor
--  :ref:`ADSB_RF_SELECT <ADSB_RF_SELECT>`: Transceiver RF selection for Rx enable and/or Tx enable. This only effects devices that can Tx and/or Rx. Rx-only devices override this to always be Rx-only.
+-  :ref:`ADSB_RF_SELECT <ADSB_RF_SELECT>`: Transceiver RF selection for Rx enable and/or Tx enable. This only affects devices that can Tx and/or Rx. Rx-only devices override this to always be Rx-only.
 -  :ref:`ADSB_SQUAWK <ADSB_SQUAWK>`: Squawk/Transponder (Mode 3/A) code that is broadcasted to ATC that is usually assigned by your ATC for a given flight. In the USA/Canada the default squawk code is for VFR which is 1200. Most parts of Europe and Australia use 7000. If an invalid octal number is set then it will be reset to 1200.
 -  :ref:`ADSB_OPTIONS <ADSB_OPTIONS>`: Allows enabling certain device specific capabilities and to allow "Squawking" emergency codes on certain vehicle failsafes.
 
-In many cases the defaults are OK and you don't need to change any of these except :ref:`ADSB_RF_SELECT <ADSB_RF_SELECT>` which is needed to turn on the transmitter. The :ref:`ADSB_RF_SELECT<ADSB_RF_SELECT>` transmit bit is cleared on boot to ensure you're only trsnamitting when intentionally enabled.
+In many cases the defaults are OK and you don't need to change any of these except :ref:`ADSB_RF_SELECT <ADSB_RF_SELECT>` which is needed to turn on the transmitter. The :ref:`ADSB_RF_SELECT<ADSB_RF_SELECT>` transmit bit is cleared on boot to ensure you're only transmitting when intentionally enabled.
 
 There are additional MAVLink messages for ADSB in uavionix.xml to allow a GCS to set all of these options. Namely, msg UAVIONIX_ADSB_OUT_CFG and UAVIONIX_ADSB_OUT_DYNAMIC where the _cfg is the only place where you can assign a custom callsign.
 

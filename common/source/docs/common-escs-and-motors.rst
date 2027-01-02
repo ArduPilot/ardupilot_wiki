@@ -32,7 +32,7 @@ Motors
 ESC for Brushless Motors 
 ========================
 
-ESCs (Electronic Speed Controls) have many different protocols for communicating with the autopilot for motor speed control, and and can also provide telemetry information on motor rpm, battery voltage. The
+ESCs (Electronic Speed Controls) have many different protocols for communicating with the autopilot for motor speed control, and can also provide telemetry information on motor rpm and battery voltage. The
 capabilities will vary with each individual ESC model. Some ESCs have specialized firmware that allows easy configuration of operating parameters. The following sections
 explain the required ArduPilot setup to utilize the protocols, telemetry, and setup programs that various ESCs utilize.
 See :ref:`common-esc-guide` for a guide to terminology.

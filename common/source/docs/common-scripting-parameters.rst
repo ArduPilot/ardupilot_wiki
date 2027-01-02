@@ -37,12 +37,12 @@ In addition to accessing/modifying existing parameters created by the firmware, 
 
 However, unlike firmware parameters they behave slightly differently. Firmware parameters are reset to their default values upon a parameter reset or when changing firmware to a different vehicle type. Scripting created parameters do not. In fact, scripting created parameters are invisible unless a script actually "re-creates" them within a script.
 
-This is explained below in the section :ref:`How Parameters Work in ArduPilot <how-params-work>`. Suffice it to say that there must a script running that "creates" the new parameters as discussed below on any given boot-up, in order to use them and for ground control stations like Mission Planer to list them.
+This is explained below in the section :ref:`How Parameters Work in ArduPilot <how-params-work>`. Suffice it to say that there must be a script running that "creates" the new parameters as discussed below on any given boot-up, in order to use them and for ground control stations like Mission Planner to list them.
 
 Creating a Parameter Group
 --------------------------
 
-Groups of up to 63 parameters can created within a script using the "add_table" command. :: 
+Groups of up to 63 parameters can be created within a script using the "add_table" command. ::
 
    local PARAM_TABLE_KEY = 72
    assert(param:add_table(PARAM_TABLE_KEY, "AERO_", 30), 'could not add param table')
@@ -54,9 +54,9 @@ Next, individual parameters can be added. ::
    assert(param:add_param(PARAM_TABLE_KEY, 1,  'TRICK_ID', 0), 'could not add param1')
    assert(param:add_param(PARAM_TABLE_KEY, 2,  'RPT_COUNT', 0), 'could not add param2')
 
-This adds two parameters, AERO_TRICK_ID and AERO_RPT_COUNT, with indexes 1 and 2, and initial values of 0 to that table. Other concurrently running scripts could also add other parameters as long as they do not overlap index numbers. Those scripts would use the "param:add_table" method with the same prefix ("AERO" in the above example) and key, and then add parameters with "param"add_param" methods as above. Calling the "param:add_table" with the same key and prefix in two concurrently running scripts does not create an error.
+This adds two parameters, AERO_TRICK_ID and AERO_RPT_COUNT, with indexes 1 and 2, and initial values of 0 to that table. Other concurrently running scripts could also add other parameters as long as they do not overlap index numbers. Those scripts would use the "param:add_table" method with the same prefix ("AERO" in the above example) and key, and then add parameters with "param:add_param" methods as above. Calling the "param:add_table" with the same key and prefix in two concurrently running scripts does not create an error.
 
-.. note:: if there are other con-currently running scripts that will try to access these parameters, be sure to delay their first updates until the script adding the parameters has time to complete the setup process since each script is run independently in its own thread
+.. note:: if there are other concurrently running scripts that will try to access these parameters, be sure to delay their first updates until the script adding the parameters has time to complete the setup process since each script is run independently in its own thread
 
 These may now be accessed just like any other parameter. ::
 
@@ -71,7 +71,7 @@ These may now be accessed just like any other parameter. ::
 How Parameters Work in ArduPilot
 ================================
 
-Parameters are defined in the firmware. Each parameter has a name, a default value, and value type(boolean,float, integer 8,etc).
+Parameters are defined in the firmware. Each parameter has a name, a default value, and value type (boolean, float, integer 8, etc).
 Upon boot up, the firmware creates RAM variables for each parameter and initializes them with a value. That value is the default if the parameter has never been changed by a user, or a value that has been stored in EEPROM of the autopilot, if it has been changed from default. If the parameters have been "reset" by the user (see [site wiki="copter,plane,rover,sub"]:ref:`common-parameter-reset`\ [/site][site wiki="dev"]:ref:`copter:common-parameter-reset`\ [/site]) then the EEPROM storage for changes is blank and all default values are used.
 
 The string names of the parameters are only used by the Ground Control Stations and LUA scripts. Access from within the C++ code is directly to addresses of the initialized parameter variables in RAM while executing, not by name strings.
@@ -80,6 +80,6 @@ LUA created parameters exist in the same manner as firmware created parameters. 
 
 This also means that parameters created by one script, which are modified by a user or script, are still in storage. If that script is removed, another script with different parameters is run, then removed, and the original script re-run, those changed parameters will re-appear in the GCS with their last values and can be accessed again by the script. Resetting all the parameters to defaults will erase those changes, just like the firmware created parameters.
 
-From LUA scripts you can access any parameter (created by firmware or by LUA script) by name. However, that is slow since the LUA interpreter must do a long string name search each time. Instead, using a Parameter() object and initializing it, gives the address pointers to that named parameter's location for direct accessing it quickly.
+From LUA scripts you can access any parameter (created by firmware or by LUA script) by name. However, that is slow since the LUA interpreter must do a long string name search each time. Instead, using a Parameter() object and initializing it, gives the address pointers to that named parameter's location for accessing it quickly.
 
 [copywiki destination="copter,plane,rover,dev,sub"]

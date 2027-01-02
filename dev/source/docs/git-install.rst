@@ -6,7 +6,7 @@ Installing Git
 
 .. inclusion-marker-do-not-remove
 
-Git is a free and open source distributed version control system that is used to manage ArduPilot codebase.
+Git is a free and open source distributed version control system that is used to manage the ArduPilot codebase.
 Git is available on all major OS platforms, and a variety of tools exist to make it easier to get started.
 
 Git command line
@@ -34,11 +34,11 @@ Recommended GUI Tools
 
 The git command line, gitk and git-gui tools are the basics that all users should have installed and are available from a few places.
 
-A comprehensive list of GUI tools are listed `here on git-scm.com <https://git-scm.com/downloads/guis>`__ but here are a few of the developer favourites:
+A comprehensive list of GUI tools is listed `here on git-scm.com <https://git-scm.com/downloads/guis>`__ but here are a few of the developer favourites:
 
 - `GitHub Desktop <https://desktop.github.com/>`__ for Windows and Mac is an easy to use tool with good GitHub integration but has fewer features than other clients.
 - `Sourcetree for Windows and Mac OSX <https://www.sourcetreeapp.com/>`__ is a full featured tool with a nice interface with many features including allowing individual lines from a file to be included in a new commit (simpler tools only allow the entire file to be included)
-- `GitKraken <https://www.gitkraken.com/>`__ is a a full featured tool for Windows, Mac and Linux
+- `GitKraken <https://www.gitkraken.com/>`__ is a full featured tool for Windows, Mac and Linux
 
 .. Alternative for Windows user
 

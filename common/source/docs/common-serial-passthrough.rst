@@ -6,7 +6,7 @@
 Serial Passthrough
 ==================
 
-"Serial Passthrough" allows the autopilot to route serial protocol messages between serial ports on the autopilot including the USB port.  This can be used to configure a sensors or devices (which have a serial interface) without disconnecting it from the autopilot using a USB connection. It is also possible to pass data from any serial port to another serial port.
+"Serial Passthrough" allows the autopilot to route serial protocol messages between serial ports on the autopilot including the USB port.  This can be used to configure sensors or devices (which have a serial interface) without disconnecting them from the autopilot using a USB connection. It is also possible to pass data from any serial port to another serial port.
 
 Setup
 -----
@@ -16,7 +16,7 @@ Setup
 
 .. note::  On most F7 and H7 boards, a second USB virtual serial port also appears when you connect via USB to the autopilot and is assigned the last SERIALx port in ArduPilot for SLCAN use. This can also be used for serial device configuration by changing :ref:`SERIAL_PASS1<SERIAL_PASS1>` to that port's number. This allows the autopilot to remain connected to a Ground Control Station, and still use passthrough to a sensor for configuration simultaneously on the PC via its configuration program.
 
-- Its best if the sensor already can be detected and used by ArduPilot first.
+- It's best if the sensor already can be detected and used by ArduPilot first.
 - Be sure to set each port's baud rate appropriately using the ``SERIALx_BAUD`` parameters (USB ports automatically use the passthrough port's baud rate and do not need to be changed). The rates may be different for each port. ArduPilot will do the buffering.  For example, if attempting passthrough to the first GPS, :ref:`SERIAL3_BAUD <SERIAL3_BAUD>` should normally be set to 230400 but you may check the GPS driver's "autobauding" by looking at the ground stations Message window soon after startup. Additionally, many sensor drivers ignore what is set for this parameter, since its hardcoded in the driver, but it MUST be set when using the passthrough feature.
 
 .. figure:: ../../../images/serial-passthrough-gps-baud.png
@@ -34,7 +34,7 @@ Setup
 
 If the configuration fails to connect there are some things to try:
 
-- Some configuration software will not allow connecting to the autopilot's COM port by default but may have a option to display all available COM ports
+- Some configuration software will not allow connecting to the autopilot's COM port by default but may have an option to display all available COM ports
 - If no serial messages are received from the PC the timeout will expire and :ref:`SERIAL_PASS2 <SERIAL_PASS2>` will revert to -1
 
 Passthrough to an RC Input Port

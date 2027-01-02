@@ -19,7 +19,7 @@ If the LEDs never become blue or green please see the "Pre-Arm Checks" section b
 There are three ways to arm the vehicle:
 
 -  **From the transmitter sticks**.  Ensure the vehicle is in :ref:`Hold <hold-mode>`, :ref:`Manual <manual-mode>`, :ref:`Acro <acro-mode>` or :ref:`Steering <steering-mode>` mode, then center the throttle stick and hold the steering stick fully to the right for 2 seconds
--  **From a transmitter switch**.  If setup, you can use one of the **RCx_OPTION switches** that includes the arm function. See switch option "153", "154, or "160.
+-  **From a transmitter switch**.  If setup, you can use one of the **RCx_OPTION switches** that includes the arm function. See switch option "153", "154", or "160".
 -  **From the Ground Station**.  Press the arm/disarm button on your ground station.  If using the Mission Planner this can be found on the Flight Data screen's action tab on the bottom left
 
 .. image:: ../../../images/armingButtonMissPlan.jpg
@@ -34,7 +34,7 @@ How to Disarm
 =============
 
 -  **From the transmitter sticks**.  Ensure the vehicle is in :ref:`Hold <hold-mode>`, :ref:`Manual <manual-mode>`, :ref:`Acro <acro-mode>` or :ref:`Steering <steering-mode>` mode, then hold the steering stick fully left for 2 seconds
--  **From a transmitter switch**.  If setup, you can use one of the ``RCx_OPTION`` switches that includes the disarm function. See switch option "81", "153, or "154".
+-  **From a transmitter switch**.  If setup, you can use one of the ``RCx_OPTION`` switches that includes the disarm function. See switch option "81", "153", or "154".
 -  **From the Ground Station**.  Press the arm/disarm button on your ground station.  If using the Mission Planner this can be found on the Flight Data screen's action tab on the bottom left
 
 .. note::
@@ -55,7 +55,7 @@ The reason for the failure can be seen by connecting the autopilot to
 a ground station (using telemetry or a USB cable), after attempting to arm
 the reason should be displayed on the HUD in red letters.
 
-A more complete list of failures can be found on the :ref:`Pre-Arm Safety Checks<common-prearm-safety-checks>` but some common of the Rover specific checks are listed below:
+A more complete list of failures can be found on the :ref:`Pre-Arm Safety Checks<common-prearm-safety-checks>` but some of the common Rover specific checks are listed below:
 
 -  Safety switch. The safety switch must be set to the off
    state before arming is allowed. This is either done by pressing the
@@ -76,7 +76,7 @@ A more complete list of failures can be found on the :ref:`Pre-Arm Safety Checks
    voltage (if configured)
 -  Logging checks. The logging subsystem needs to be working (ie. a
    microSD must be fitted and working)
--  RC Control checks. The RC input must have be calibrated and not in failsafe (i.e. transmitter switched on).
+-  RC Control checks. The RC input must be calibrated and not in failsafe (i.e. transmitter switched on).
 
 The pre-arm checks can be partially or completely disabled by setting the
 :ref:`ARMING_SKIPCHK <ARMING_SKIPCHK>` parameter.  The default of 0 means all checks are
@@ -100,7 +100,7 @@ The vehicle will effectively be armed immediately at startup but please note tha
 modes requiring GPS (all modes except :ref:`Hold <hold-mode>` and :ref:`Manual <manual-mode>`)
 will not operate until after a good GPS lock (or more accurately a good EKF position estimate) is achieved.
 
-.. note:: setting the :ref:`ARMING_REQUIRE <ARMING_REQUIRE>` parameter to zero is NOT recommended. If you desire to automatically arm. set it to "3" to arm automatically once pre-arm checks are satisfied the first time after booting.
+.. note:: setting the :ref:`ARMING_REQUIRE <ARMING_REQUIRE>` parameter to zero is NOT recommended. If you desire to automatically arm, set it to "3" to arm automatically once pre-arm checks are satisfied the first time after booting.
 
 LED and Buzzer
 ==============

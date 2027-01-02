@@ -35,6 +35,6 @@ The speed during the mission is nominally at :ref:`AIRSPEED_CRUISE<AIRSPEED_CRUI
 MISSION INTERRUPTION
 ====================
 
-Changing out of AUTO Mode leaves whatever mission item being executed in a "suspended" state. Re-entry into AUTO mode later will either resume execution of the mission where it was left or restart the mission depending on the value of the :ref:`MIS_RESTART<MIS_RESTART>` parameter. By default, it will resume. If you were on the way to Waypoint 3 when changed modes out of AUTO, if re-entered, it will immediately head for Waypoint 3 and continue the mission.
+Changing out of AUTO Mode leaves whatever mission item is being executed in a "suspended" state. Re-entry into AUTO mode later will either resume execution of the mission where it was left or restart the mission depending on the value of the :ref:`MIS_RESTART<MIS_RESTART>` parameter. By default, it will resume. If you were on the way to Waypoint 3 when you changed modes out of AUTO, if re-entered, it will immediately head for Waypoint 3 and continue the mission.
 
-You can reset the mission back to the beginning using either the ``RCx_OPTION`` switch "24", or via a MAVLink command. Mission Planner has a button in its "Actions" tab of the DATA screen to "Restart Mission". If :ref:`MIS_RESTART<MIS_RESTART>` is set to "1", the the mission will be reset to the start every time AUTO mode is entered.
+You can reset the mission back to the beginning using either the ``RCx_OPTION`` switch "24", or via a MAVLink command. Mission Planner has a button in its "Actions" tab of the DATA screen to "Restart Mission". If :ref:`MIS_RESTART<MIS_RESTART>` is set to "1", the mission will be reset to the start every time AUTO mode is entered.

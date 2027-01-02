@@ -17,7 +17,7 @@ All wind vane parameters can be found by searching for the prefix :ref:`WNDVN <W
 Some wind sensors can be used to sense both the wind speed and direction. In this case both :ref:`WNDVN_TYPE <WNDVN_TYPE>` and
 :ref:`WNDVN_SPEED_TYPE <WNDVN_SPEED_TYPE>` should be set to the same value. If a sensor reports both speed and direction it is still
 possible to use only the speed or direction by setting the :ref:`WNDVN_TYPE <WNDVN_TYPE>` or :ref:`WNDVN_SPEED_TYPE <WNDVN_SPEED_TYPE>` 
-to a alternative sensor. Note that any change to the _TYPE parameters will require a re-boot to take effect
+to an alternative sensor. Note that any change to the _TYPE parameters will require a re-boot to take effect
 
 .. toctree::
     :maxdepth: 1

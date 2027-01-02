@@ -21,7 +21,7 @@ the installation.
     from the Python package install directory, not the MAVProxy source code
     directory.
 
-The module can then be loaded then using the ``module load myModule`` in 
+The module can then be loaded using the ``module load myModule`` in
 MAVProxy.
 
 Module File Structure
@@ -74,7 +74,7 @@ The above example will set the variable ``curspeed`` to the current
 airspeed of the vehicle, whenever a ``VFR_HUD`` packet is received.
 
 There are a great number of MAVProxy modules, so the best reference
-would be to look through the these
+would be to look through these
 `modules <https://github.com/ArduPilot/MAVProxy/tree/master/MAVProxy/modules>`_
 for examples of what you want to do.
 
