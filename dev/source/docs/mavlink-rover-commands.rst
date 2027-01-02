@@ -142,7 +142,7 @@ The ``coordinate_frame`` field takes the following values:
 
 .. note::
 
-   If sending velocity commands, they should be re-sent every second (the vehicle will stop after 3 seconds if no command is received)
+   If sending velocity commands, they should be re-sent every second (the vehicle will stop if no command is received within :ref:`GUID_TIMEOUT <rover:GUID_TIMEOUT>` seconds, default 3 seconds)
 
 **Examples**
 
@@ -242,7 +242,7 @@ The message definition can be found `here <https://mavlink.io/en/messages/common
 
 .. note::
 
-   If sending velocity commands, they should be re-sent every second (the vehicle will stop after 3 seconds if no command is received)
+   If sending velocity commands, they should be re-sent every second (the vehicle will stop if no command is received within :ref:`GUID_TIMEOUT <rover:GUID_TIMEOUT>` seconds, default 3 seconds)
 
 **Examples**
 
