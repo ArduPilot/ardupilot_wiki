@@ -568,37 +568,48 @@ def copy_build(site, destdir):
             continue
         debug(f'Copy: {wiki}')
         targetdir = os.path.join(destdir, wiki)
-        debug("Creating backup")
-        olddir = os.path.join(destdir, 'old')
-        debug(f'Recreating {olddir}')
-        if os.path.exists(olddir):
-            shutil.rmtree(olddir)
-        os.makedirs(olddir)
-        if os.path.exists(targetdir):
-            debug(f'Moving {targetdir} into {olddir}')
-            shutil.move(targetdir, olddir)
-        # copy new dir to targetdir
-        # progress("DEBUG: targetdir: %s" % targetdir)
-        # sourcedir='./%s/build/html/*' % wiki
-        sourcedir = f'./{wiki}/build/html/'
-        # progress("DEBUG: sourcedir: %s" % sourcedir)
-        # progress('DEBUG: mv %s %s' % (sourcedir, destdir) )
+        sourcedir = os.path.join(wiki, 'build', 'html')
+        newdir = os.path.join(destdir, f'{wiki}.new')
+        olddir = os.path.join(destdir, f'{wiki}.old')
 
-        html_moved_dir = os.path.join(destdir, 'html')
+        # Stage the new build before touching targetdir so a stale
+        # destdir/html or move failure cannot leave the live site incomplete.
         try:
-            shutil.move(sourcedir, html_moved_dir)
-            # Rename move! (single move to html/* failed)
-            shutil.move(html_moved_dir, targetdir)
+            os.makedirs(destdir, exist_ok=True)
+            if os.path.exists(newdir):
+                shutil.rmtree(newdir)
+            shutil.move(sourcedir, newdir)
+            os.makedirs(os.path.join(newdir, '_static'), exist_ok=True)
+        except (shutil.Error, OSError) as exc:
+            shutil.rmtree(newdir, ignore_errors=True)
+            error(f"FAIL moving output to {targetdir}: {exc}")
+            continue
+
+        had_target = os.path.exists(targetdir)
+        if had_target:
+            debug(f'Moving {targetdir} into {olddir}')
+            try:
+                if os.path.exists(olddir):
+                    shutil.rmtree(olddir)
+                os.rename(targetdir, olddir)
+            except OSError as exc:
+                shutil.rmtree(newdir, ignore_errors=True)
+                error(f"FAIL moving {targetdir} into {olddir}: {exc}")
+                continue
+
+        try:
+            os.rename(newdir, targetdir)
             debug(f"Moved to {targetdir}")
-        except shutil.Error:
-            error(f"FAIL moving output to {targetdir}")
+        except OSError as exc:
+            if had_target:
+                os.rename(olddir, targetdir)
+            shutil.rmtree(newdir, ignore_errors=True)
+            error(f"FAIL moving output to {targetdir}: {exc}")
+            continue
 
-        # copy jquery
-        os.makedirs(os.path.join(targetdir, '_static'), exist_ok=True)
-
-        # delete the old directory
-        debug(f'Removing {olddir}')
-        shutil.rmtree(olddir)
+        if had_target:
+            debug(f'Removing {olddir}')
+            shutil.rmtree(olddir, ignore_errors=True)
 
 
 def make_backup(building_time, site, destdir, backupdestdir):
