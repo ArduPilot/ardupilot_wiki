@@ -81,6 +81,9 @@ Depending on vehicle design and pilot experience, it can be desirable to limit h
 
     - :ref:`PILOT_SPEED_DN<PILOT_SPEED_DN>` can be optionally used to set the maximum descent rate independently, instead of defaulting to :ref:`PILOT_SPEED_UP<PILOT_SPEED_UP>`
   - :ref:`SURFACE_MAX_THR<SURFACE_MAX_THR>` scales down upwards thrust when near the surface, to avoid pushing through the water surface and sucking air
+
+    - This applies in ALT_HOLD and POSHOLD. Upwards thrust is reduced linearly over the last 1m below :ref:`SURFACE_DEPTH<SURFACE_DEPTH>`, down to :ref:`SURFACE_MAX_THR<SURFACE_MAX_THR>` at the surface
+    - The limit applies to all frame types. In firmware before 4.8 it only had an effect on the Vectored 6DOF frame
 - Automatic horizontal velocity control in POSHOLD mode can be limited by :ref:`PILOT_SPEED<PILOT_SPEED>`
 - It is also possible to configure the outputs directly, using
 
