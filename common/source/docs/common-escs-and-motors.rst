@@ -26,6 +26,7 @@ Motors
     Thrusters (for boats) <thrusters>
     Torqeedo Electric Motor (for boats) <common-torqeedo>
     Trolling motors <trolling-motor>
+    ORCA Series linear motor <common-orca-motor>
 [/site]
 
 
