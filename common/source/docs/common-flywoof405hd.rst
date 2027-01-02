@@ -4,7 +4,7 @@
 GOKU F405 HD 1-2S 12A ELRS AIO V2  
 =================================
 
-The Flywoo Goku F405HD is a small autopilot for 1-2S tiny whoop quadcopter applications with integrated 12A(25A peak) ESC and ELRS receiver.
+The Flywoo Goku F405HD is a small autopilot for 1-2S tiny whoop quadcopter applications with integrated 12A (25A peak) ESC and ELRS receiver.
 
 .. image:: ../../../images/flywoof405hd_top.jpg
     :target: ../_images/flywoof405hd_top.jpg
@@ -27,7 +27,7 @@ Specifications
 
 -  **Sensors**
 
-   -  ICM-42688P IMU or MPU6000(accel, gyro)
+   -  ICM-42688P IMU or MPU6000 (accel, gyro)
    -  BMP280, DPS-310 or SPL06 barometer
    -  Voltage & 180A current sensor
 
@@ -93,7 +93,7 @@ RC Input
 
 UART1 is tied internally to a 2.4GHz ELRS receiver module and defaulted to that protocol.
 
-There are two pins provided for SBUS input also, one being inverted and applied to UART3 RX, and another to UART5 RX on the DJI connector. To use either, the :ref:`SERIAL1_PROTOCOL<SERIAL1_PROTOCOL>` would have to be changed to something other than "23", and the :ref:`SERIAL3_PROTOCOL<SERIAL3_PROTOCOL>` set to "23", for use of its SBUS pin, or :ref:`SERIAL5_PROTOCOL<SERIAL5_PROTOCOL>` set to "23", in order tho use the SBUS input on the DJI Connector.
+There are two pins provided for SBUS input also, one being inverted and applied to UART3 RX, and another to UART5 RX on the DJI connector. To use either, the :ref:`SERIAL1_PROTOCOL<SERIAL1_PROTOCOL>` would have to be changed to something other than "23", and the :ref:`SERIAL3_PROTOCOL<SERIAL3_PROTOCOL>` set to "23", for use of its SBUS pin, or :ref:`SERIAL5_PROTOCOL<SERIAL5_PROTOCOL>` set to "23", in order to use the SBUS input on the DJI Connector.
 
 OSD Support
 ===========
@@ -103,7 +103,7 @@ The autopilot supports HD air units with telemetry using UART4 RX/TX on the DJI 
 
 Battery Monitor Configuration
 =============================
-These settings are set as defaults when the firmware is loaded . However, if they are ever lost, you can manually set the parameters:
+These settings are set as defaults when the firmware is loaded. However, if they are ever lost, you can manually set the parameters:
 
 Enable Battery monitor.
 
@@ -121,7 +121,7 @@ Then reboot.
 
 Compass
 =======
-The Flywoo Goku F405HD does not have a builtin compass but it does have an external I2C pads to allow its addition.
+The Flywoo Goku F405HD does not have a builtin compass but it does have external I2C pads to allow its addition.
 
 NeoPixel LED
 ============
@@ -136,7 +136,7 @@ Firmware
 ========
 This board does not come with ArduPilot firmware pre-installed. Use instructions here to load ArduPilot the first time :ref:`common-loading-firmware-onto-chibios-only-boards`.
 
-Firmware (Copter/Heli only)for this board can be found `here <https://firmware.ardupilot.org>`_ in  sub-folders labeled "FlywooF405HD-AIOv2".
+Firmware (Copter/Heli only) for this board can be found `here <https://firmware.ardupilot.org>`_ in  sub-folders labeled "FlywooF405HD-AIOv2".
 
 [copywiki destination="plane,copter,rover,blimp,sub"]
 

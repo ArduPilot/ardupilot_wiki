@@ -18,7 +18,7 @@ Consider joining the `ArduPilot Discord Chat <https://ardupilot.org/discord>`__ 
     :width: 100%
 
 
-.. note:: Creating a fully functional, acceptable board port can be a non-trivial task. Meeting the code, as well as required documentation, requirements is sometimes a lengthy, iterative process. You may want to consider using outside consulting services such as `Foss UAV <https://fossuav.com/>`__  or  `ArduPilot Documentation Consulting <https://www.hwurzburg.com/>`__ . In addition, if you wish to have a dedicated wiki page for you board, wiki documentation consultants such as our `Wiki Maintainer <https://www.hwurzburg.com/>`__ can assist in this.
+.. note:: Creating a fully functional, acceptable board port can be a non-trivial task. Meeting the code, as well as required documentation, requirements is sometimes a lengthy, iterative process. You may want to consider using outside consulting services such as `Foss UAV <https://fossuav.com/>`__  or  `ArduPilot Documentation Consulting <https://www.hwurzburg.com/>`__ . In addition, if you wish to have a dedicated wiki page for your board, wiki documentation consultants such as our `Wiki Maintainer <https://www.hwurzburg.com/>`__ can assist in this.
 
 .. warning:: Each additional board supported by the ArduPilot dev team adds maintenance burden. While the team wishes to support a wide variety of boards, we may be unable to accept your particular board into the project code and documentation. See the PR section below for guidelines. If you are unsure that your board will be accepted and would be disappointed if it weren't, please ask on the `ArduPilot Discord Chat <https://ardupilot.org/discord>`__ before beginning work.
 
@@ -36,7 +36,7 @@ Step 1 - Getting Started
 ------------------------
 - Set up the local build environment on your computer. See :ref:`building-the-code` and create a local working branch for your board code development.
 - Create a PR against the Tools/AP_Bootloaders/board_types.txt file with a unique board ID for your device. This is usually quickly merged to reserve that board id and prevent other developers from claiming it for their board.
-- determine which microcontroller the new flight controllers uses. If it is a MCU we already support, for example STM32F405, STM32F427, STM32F745, STM32F765, STM32F777, STM32H743, or STM32H757, then the port should be relatively straight forward. If it is another MCU, ping us on the `ArduPilot Discord Chat <https://ardupilot.org/discord>`__ for advice on how to proceed.
+- determine which microcontroller the new flight controller uses. If it is an MCU we already support, for example STM32F405, STM32F427, STM32F745, STM32F765, STM32F777, STM32H743, or STM32H757, then the port should be relatively straightforward. If it is another MCU, ping us on the `ArduPilot Discord Chat <https://ardupilot.org/discord>`__ for advice on how to proceed.
 - determine the crystal frequency (normally 8Mhz or 24Mhz). Refer to the schematic or read the writing on the crystal which is normally a small silver square.
 
 .. note::
@@ -47,7 +47,7 @@ Step 1 - Getting Started
 
 .. _create-hwdefs:
 
-Step 2 - create a hwdef.dat and hwdef-bl.dat files for the board
+Step 2 - create hwdef.dat and hwdef-bl.dat files for the board
 ----------------------------------------------------------------
 - make a local subdir in `libraries/AP_HAL_ChibiOS/hwdef <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_HAL_ChibiOS/hwdef>`__ for your board (i.e. “/YourBoard”).  This directory name will eventually be used during the build process (i.e. “waf configure --board new-board”) so keep the name relatively short and descriptive of your board, similar, if not the same as, the board id you created above. This directory name will also be used as the firmware name and in MAVLink messages.
 - copy/rename an existing template hwdef.dat that is similar to the CPU for your board into the directory created above. For example, if the board has a STMF40x chip, the `MatekF405 <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/MatekF405/hwdef.dat>`__, `SpeedyBeeF405Mini <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/SpeedyBeeF405Mini/hwdef.dat>`__, or `MambaF405v2 <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/MambaF405v2/hwdef.dat>`__ hwdefs (among others) provide examples from which to start. For H7 boards with an IOMCU co-processor the `Cube Orange Plus <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_HAL_ChibiOS/hwdef/CubeOrangePlus>`__  or `Pixhawk6X <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_HAL_ChibiOS/hwdef/Pixhawk6X>`__ are good starting points. If the board does not include an IOMCU, then omitting ``IOMCU_UART USART6`` from the hwdef.dat is all that is required.
@@ -62,7 +62,7 @@ Step 2 - create a hwdef.dat and hwdef-bl.dat files for the board
 
 Step 3 - Build the firmware
 ---------------------------
-- First, create the bootloader. To create a bootloader that is just right for your board you need to build the a hwdef-bl.dat for your board. That goes in the same directory as your hwdef.dat, and has the same format, but should not include things like I2C, SPI or CAN peripherals. There are lots of examples of hwdef-bl.dat files already in the `hwdef <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef>`__ directory you can use as examples.
+- First, create the bootloader. To create a bootloader that is just right for your board you need to build a hwdef-bl.dat for your board. That goes in the same directory as your hwdef.dat, and has the same format, but should not include things like I2C, SPI or CAN peripherals. There are lots of examples of hwdef-bl.dat files already in the `hwdef <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef>`__ directory you can use as examples.
 
 The key things you must have in your hwdef-bl.dat are:
 
@@ -113,10 +113,10 @@ A board port submitted to ArduPilot should be tested before submitting to ArduPi
 The test setup should have at least a receiver and GPS/Compass attached to the board. Load the firmware and test the following:
 
 - the board boots and connects to a GCS via USB (Mission Planner, QGC, MAVProxy,etc.)
-- the GPS and Compass is recognized.
+- the GPS and Compass are recognized.
 - the RC is recognized and RC input follows the TX
-- the pitch and roll reports (ie HUD horizon) follows autopilot movement correctly (ie IMU is oriented properly and working). test each IMU individually using the INSx_USE parameters.
-- the board arms with default arming checks(may need to force arm if GPS does not have a good enough fix / is indoors)
+- the pitch and roll reports (ie HUD horizon) follow autopilot movement correctly (ie IMU is oriented properly and working). test each IMU individually using the INSx_USE parameters.
+- the board arms with default arming checks (may need to force arm if GPS does not have a good enough fix / is indoors)
 - attach a battery either directly if onboard power sensors or via external power module and make sure voltage and current indications are correctly displayed
 - attach a test servo to each output after setting the output to a normal function like elevator, and exercise each one with TX while in MANUAL mode to check output functionality. Bdshot capable outputs should be tested with a BLHeli32/AM32 esc for passthrough mode communication (non-IOMCU outputs).
 - move the GPS to each UART output after setting all other UART protocols to NONE and the tested UART to GPS to assure the UART is functioning.
@@ -151,7 +151,7 @@ To create a PR, you can push your local branch to your web based ``fork`` and th
 
 - hwdef.dat with correct board id
 - hwdef-bl.dat with correct board id
-- :ref:`README.md <readme_file>` with board pinout, images, and configuration data needed for a user.This has some fairly rigid requirements for content and format. A link to this file will be included in the ArduPilot wiki once the board is merged.If you wish a dedicated page in the Wiki for your board, you can develop a Wiki PR for it or have it created as a service by a contractor, like our `Wiki Maintainer <https://www.hwurzburg.com>`__
+- :ref:`README.md <readme_file>` with board pinout, images, and configuration data needed for a user. This has some fairly rigid requirements for content and format. A link to this file will be included in the ArduPilot wiki once the board is merged. If you wish a dedicated page in the Wiki for your board, you can develop a Wiki PR for it or have it created as a service by a contractor, like our `Wiki Maintainer <https://www.hwurzburg.com>`__
 - defaults.parm if board specific defaults are needed. Note do not define things already defaulted. Put Serial port protocol default changes and Battery monitor params in the hwdef file, not in the defaults.param file.
 - the above files should be in a single commit titled: "hwdef: YourBoard"
 - in Tools: add a commit for your bootloader titled: "bootloaders:YourBoard" (so a total of two commits)

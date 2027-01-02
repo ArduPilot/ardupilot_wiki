@@ -127,7 +127,7 @@ You can list all *enabled* checks using the command ``arm list``:
 
 You can enable and disable checks using ``arm check n`` and
 ``arm uncheck n`` respectively, where n is the name of the check. Use
-``n`` value of ``all`` to enables/disable all checks.
+``n`` value of ``all`` to enable/disable all checks.
 
 Flying a mission
 ================
@@ -238,7 +238,7 @@ specified LAT/LON will be used.
 Setting a GeoFence
 ==================
 
-A GeoFence is is a virtual barrier that Plane uses to constrain the
+A GeoFence is a virtual barrier that Plane uses to constrain the
 movement of the vehicle (and move it to a safe location if control is
 lost). Plane allows you to specify an arbitrarily shaped region on the
 map for the fence, and an upper and lower altitude. If the fence is
@@ -292,7 +292,7 @@ Creating the fence is very similar to creating a waypoint mission:
 
        GUIDED> fence enable
 
-#. Now lets make the plane cross the barrier. Assuming you are already
+#. Now let's make the plane cross the barrier. Assuming you are already
    flying you can use the following to make it fly straight ahead into
    the fence:
 

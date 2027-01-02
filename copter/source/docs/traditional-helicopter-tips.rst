@@ -8,8 +8,8 @@ Traditional Helicopter Tips
 - Be sure the CG is in line with the main rotor shaft
 - Blade tracking must be within a quarter blade thickness or better to avoid excessive vibration
 - Vibration is the arch enemy of Helicopter autopilots!
-   - Internal Combustion Engines and Turbines can created high frequency vibrations that do not appear in the VIBE logs and can be aliased to low frequencies which can impact EKF and Attitude control (see below for ground tests to check for this). This also often occurs in electric helicopters.
-   - The autopilot should be well isolated for vibration. Using autopilots with internal IMU vibration damping and vibration reducing mounts is recommended.
+   - Internal Combustion Engines and Turbines can create high frequency vibrations that do not appear in the VIBE logs and can be aliased to low frequencies which can impact EKF and Attitude control (see below for ground tests to check for this). This also often occurs in electric helicopters.
+   - The autopilot should be well isolated from vibration. Using autopilots with internal IMU vibration damping and vibration reducing mounts is recommended.
 - Traditional Helicopter *is* capable of inverted flight and using full negative collective ranges.
 
 Checking for High Frequency Vibration
@@ -22,10 +22,10 @@ One method of testing this, is to secure the helicopter to the ground, and run u
 Setup for ground test:
 
 #. Secure vehicle to the ground.
-#. Temporarily reduce Roll, Pitch, and Yaw  P,I,and D, PIDs to zero. Be sure to restore them after this test!
+#. Temporarily reduce Roll, Pitch, and Yaw  P, I, and D gains to zero. Be sure to restore them after this test!
 #. Set :ref:`ACRO_OPTIONS<ACRO_OPTIONS>` = 2, temporarily, if not being used already.
 #. Change to ACRO mode. 
-#. Arm and engage motor interlock, allowing the vehicle to spool up at 0 degree pitch, watching for any change from level in the GSC of the artificial horizon. Any significant tilt indicates noise is disrupting the attitude estimate and should be investigated and eliminated.
+#. Arm and engage motor interlock, allowing the vehicle to spool up at 0 degree pitch, watching for any change from level in the GCS of the artificial horizon. Any significant tilt indicates noise is disrupting the attitude estimate and should be investigated and eliminated.
 #. Change the target main rotor speed a bit above and below the nominal target using the :ref:`H_RSC_SETPOINT<H_RSC_SETPOINT>` (or TX throttle curve if using Passthru mode) and repeat.
 #. Re-check the blade tracking also while doing this test.
 
@@ -34,4 +34,4 @@ Be sure to also eliminate the possibility of lower frequency vibrations from the
 Possible False Landing Detections
 =================================
 
-Under extreme circumstances (flying in extremely turbulent conditions, for example), it is possible for the firmware, to falsely detect a landing condition, although still flying. This can lead to lack of control in position control modes and even possible disarming. An RC Auxiliary Function ("159") is provided to allow an RC to enable (needed when actually landing) or disable (to prevent false detects during missions) the landing detection algorithm under pilot control.
+Under extreme circumstances (flying in extremely turbulent conditions, for example), it is possible for the firmware to falsely detect a landing condition, although still flying. This can lead to lack of control in position control modes and even possible disarming. An RC Auxiliary Function ("159") is provided to allow an RC to enable (needed when actually landing) or disable (to prevent false detects during missions) the landing detection algorithm under pilot control.

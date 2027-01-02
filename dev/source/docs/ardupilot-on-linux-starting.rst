@@ -9,10 +9,10 @@ Run a build with -\-help to see the latest command-line options.
 -\-serial#
 ==========
 
-This command line argument, with # replaced by a number, is used to connect the an ArduPilot serial port to a serial device or network protocol.
-May also use old-style(-A, -B, ...).
+This command line argument, with # replaced by a number, is used to connect an ArduPilot serial port to a serial device or network protocol.
+May also use old-style (-A, -B, ...).
 
-For each ArduPilot serial port, specify either a device file or a short string to configured the network protocol below.
+For each ArduPilot serial port, specify either a device file or a short string to configure the network protocol below.
 The user account running ardupilot should be added to the dialout group to access serial ports.
 
 Serial Ports: /dev/deviceFile
@@ -27,8 +27,8 @@ UDP networking: udp:<IP address>:<PortNumber>
     - -\-serial6 udpin:0.0.0.0:14550
 
 Additional UDP/TCP options:
-    - wait: wait for connection(TCP)
-    - bcast: use broadcast address(UDP)
+    - wait: wait for connection (TCP)
+    - bcast: use broadcast address (UDP)
 
 -\-log-directory
 ================

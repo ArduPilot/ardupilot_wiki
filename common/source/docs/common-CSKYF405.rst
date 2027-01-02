@@ -26,7 +26,7 @@ Specifications
 
    -  BMI088 IMU (accel, gyro)
    -  BMP390 barometer
-   -  Voltage & 90A(215A PEak) current sensor
+   -  Voltage & 90A(215A Peak) current sensor
 
 
 -  **Power**
@@ -64,7 +64,7 @@ Default UART order
 - SERIAL2 = USART1 (MAVLink2, DMA capable)
 - SERIAL3 = UART5 (GPS)
 - SERIAL4 = USART3 (GPS, TX3 DMA capable)
-- SERIAL5 = USART6 ((User, TX3 DMA capable)
+- SERIAL5 = USART6 (User, TX3 DMA capable)
 - SERIAL6 = USART2 (RCinput on RX2, to use as normal UART input use :ref:`BRD_ALT_CONFIG<BRD_ALT_CONFIG>` = 1)
 
 Serial protocols shown are defaults, but can be adjusted to personal preferences.
@@ -91,7 +91,7 @@ RC Input
 ========
 
 RC input is configured on the RX2 pin. It supports all single wire RC
-protocols except bi-directional serial protocols such as CRSF, ELRS, etc. Instead, these devices can be connected using both TX2 and RX2 if if :ref:`BRD_ALT_CONFIG<BRD_ALT_CONFIG>` = 1 and :ref:`SERIAL6_PROTOCOL<SERIAL6_PROTOCOL>` set to "23".
+protocols except bi-directional serial protocols such as CRSF, ELRS, etc. Instead, these devices can be connected using both TX2 and RX2 if :ref:`BRD_ALT_CONFIG<BRD_ALT_CONFIG>` = 1 and :ref:`SERIAL6_PROTOCOL<SERIAL6_PROTOCOL>` set to "23".
 
 - PPM is not supported.
 
@@ -101,13 +101,13 @@ protocols except bi-directional serial protocols such as CRSF, ELRS, etc. Instea
 
 - CRSF also requires a TX2 connection, in addition to RX2, and automatically provides telemetry. Set :ref:`SERIAL6_PROTOCOL<SERIAL6_PROTOCOL>` to "23"
 
-- SRXL2 requires a connection to TX2 and automatically provides telemetry.  Set :ref:`SERIAL6_OPTIONS<SERIAL6_OPTIONS>` to "4" and :ref:`SERIAL6_PROTOCOL<SERIAL6_PROTOCOL>` set "23".
+- SRXL2 requires a connection to TX2 and automatically provides telemetry.  Set :ref:`SERIAL6_OPTIONS<SERIAL6_OPTIONS>` to "4" and :ref:`SERIAL6_PROTOCOL<SERIAL6_PROTOCOL>` set to "23".
 
 Battery Monitor Configuration
 =============================
 These settings are set as defaults when the firmware is loaded (except :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` which needs to be changed from the default value). However, if they are ever lost, you can manually set the parameters:
 
-Enimages/CSKY405_wiring.pngable Battery monitor.
+Enable Battery monitor.
 
 - :ref:`BATT_MONITOR<BATT_MONITOR>` =4
 

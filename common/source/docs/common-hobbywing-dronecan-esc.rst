@@ -57,7 +57,7 @@ You may initially test that the ESCs can be spun in their factory configuration 
 Next correct the configuration of each ESC:
 
 - Ensure the autopilot's :ref:`CAN_P1_BITRATE<CAN_P1_BITRATE>` param is set to 500,000 (reboot the autopilot if modified)
-- Download and install a the :ref:`DroneCAN Gui<common-uavcan-gui>` (version 1.2.25 or higher)
+- Download and install the :ref:`DroneCAN Gui<common-uavcan-gui>` (version 1.2.25 or higher)
 - Determine the autopilot's MAVLink or SLCAN COM port.  More details can be found on the :ref:`DroneCAN GUI page<common-uavcan-gui>`.
 - Open the DroneCAN GUI
 
@@ -85,7 +85,7 @@ Once connected the ESC's RPM, voltage, current and temperature will be visible i
    :target: ../_images/hobbywing-dronecan-esc-mp.png
    :width: 450px
 
-Test each motor spins properly using Mission Planner's Setup, Optional Hardware, Motor Test pages
+Test that each motor spins properly using Mission Planner's Setup, Optional Hardware, Motor Test pages
 
 Setup Video
 ===========

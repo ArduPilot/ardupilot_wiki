@@ -91,7 +91,7 @@ Design points:
 
 - The shunt should be approximately the same resistance as the power module. For example, a 120A module usually uses a 0.5 milliohm sense resistor. Therefore the wire shunt should be ~ 0.5 milliohm for equal sharing of the total current. This can be determined from a reference such as `this <https://www.engineeringtoolbox.com/wire-gauges-d_419.html>`_ . For 12ga wire, that would be ~ 4 inches.
 - The wire gauge (and, of course, the wire used to connect the power module) should be rated to handle the expected continuous current for the length of wiring utilized.
-- Try to keep the leads from the shunt junctions to power module short. Longer leads to the module there will increase resistance in that branch. This will unbalance the current split. Not an large issue, but will effectively increase the max resistance capability and decrease the incremental sensitivity of the measurement more than needed.
+- Try to keep the leads from the shunt junctions to power module short. Longer leads to the module will increase resistance in that branch. This will unbalance the current split. Not a large issue, but will effectively increase the max resistance capability and decrease the incremental sensitivity of the measurement more than needed.
 
 
 .. image:: ../../../images/current-sharing-pic.png

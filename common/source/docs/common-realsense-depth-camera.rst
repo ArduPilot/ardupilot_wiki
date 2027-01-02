@@ -22,7 +22,7 @@ What to Buy
 Hardware Connections
 --------------------
 
-- Mount the camera on the vehicle facing **forward** (other orientation are not yet supported) and provide isolation from vibrations if possible. Connect the camera USB cable to one of the UP2 board's blue USB3 ports
+- Mount the camera on the vehicle facing **forward** (other orientations are not yet supported) and provide isolation from vibrations if possible. Connect the camera USB cable to one of the UP2 board's blue USB3 ports
 - Connect the UP Squared's serial port to one of the autopilot's telemetry ports (i.e. Telem1, Telem2) as shown below
 
 .. image:: ../../../images/intel-realsense-435-pixhawk.jpg
@@ -121,13 +121,13 @@ To verify that the APSync image is working and everything has been correctly con
 
 Within Mission Planner, open the ``Proximity view`` (``Ctrl-F`` > ``Proximity``):
 
-- Put the vehicle/depth camera in front of some obstacles, check that the distance to the nearest obstacle is accurate is shown in the Proximity view.
+- Put the vehicle/depth camera in front of some obstacles, check that the distance to the nearest obstacle is accurately shown in the Proximity view.
 
 .. image:: ../../../images/mp_new_proximity_view.png
     :target: ../_images/mp_new_proximity_view.png
     :width: 500px
 
-- The proximity view will group every distances within 45-degrees arc together (in total 8 quadrants around the vehicle), so at most only 3 **nearest** obstacles will be shown at any one time on the Proximity window (since the camera's FOV is less then 90 degrees).
+- The proximity view will group all distances within 45-degrees arc together (in total 8 quadrants around the vehicle), so at most only 3 **nearest** obstacles will be shown at any one time on the Proximity window (since the camera's FOV is less than 90 degrees).
 
 Flight Test
 -----------
@@ -156,7 +156,7 @@ Experiments
 ..  youtube:: WGOKat8tkVg
     :width: 100%
 
-- Autonomous flight tests: Here is a short video summarizes the main steps during actual experiments and how a working system should behave. In this example, the vehicle will attempt to follow a square pattern but will stop before any obstacle.
+- Autonomous flight tests: Here is a short video that summarizes the main steps during actual experiments and how a working system should behave. In this example, the vehicle will attempt to follow a square pattern but will stop before any obstacle.
 
 ..  youtube:: fLzxyPWQHuA
     :width: 100%
@@ -172,7 +172,7 @@ DataFlash logging
 System Overview
 ---------------
 
-In a nutshell, the script will convert the depth image provided by the Realsense depth camera into distances to obstacles in front. AP supports `DISTANCE_SENSOR <https://mavlink.io/en/messages/common.html#DISTANCE_SENSOR>`__ and `OBSTACLE_DISTANCE <https://mavlink.io/en/messages/common.html#OBSTACLE_DISTANCE>`__ MAVLink messages, with the former carries a single distance and the latter carries an array of distances. ``OBSTACLE_DISTANCE`` allows us to send up to 72 distances at once, so it will be used.
+In a nutshell, the script will convert the depth image provided by the Realsense depth camera into distances to obstacles in front. AP supports `DISTANCE_SENSOR <https://mavlink.io/en/messages/common.html#DISTANCE_SENSOR>`__ and `OBSTACLE_DISTANCE <https://mavlink.io/en/messages/common.html#OBSTACLE_DISTANCE>`__ MAVLink messages, with the former carrying a single distance and the latter carrying an array of distances. ``OBSTACLE_DISTANCE`` allows us to send up to 72 distances at once, so it will be used.
 
 - Firstly, it is important to apply some form of filters on the **raw** depth image to avoid black holes, noises and generally improve the data to obtain more stable results. Here is full `list of filters <https://github.com/IntelRealSense/librealsense/blob/master/doc/post-processing-filters.md>`__ that are included in the script, which you can enable individually. To test the settings for different filters, you can use the `rs-depth-quality <https://github.com/IntelRealSense/librealsense/tree/master/tools/depth-quality>`__ example provided by ``librealsense`` or run the example ``opencv_depth_filtering.py`` script. The following picture demonstrates the raw (left) and filtered (right) depth image, with the horizontal line as the position where we compute the distances to the obstacles.
 
@@ -184,7 +184,7 @@ In a nutshell, the script will convert the depth image provided by the Realsense
 
 - Subsequently, the obstacle line will be kept "fixed" when the vehicle pitches up and down by compensating for the current pitch of the vehicle which is provided by the `ATTITUDE <https://mavlink.io/en/messages/common.html#ATTITUDE>`__  MAVLink message.
 
-- Finally, the message should be sent at 10Hz or higher, depends on how fast the vehicle is moving.
+- Finally, the message should be sent at 10Hz or higher, depending on how fast the vehicle is moving.
 
 
 Manually Setup the Companion Computer
@@ -210,7 +210,7 @@ The installation process varies widely for different systems, hence refer to `th
 Install supporting packages
 ===========================
 
-First install `Python3 for Ubuntu <https://realpython.com/installing-python/#ubuntu>`__ (not necessary for Ubuntu 18.04 and above). You should be able to then run the examples provided by Intel can be found in the folder ``~/librealsense/wrappers/python/examples`` with Python3 command.
+First install `Python3 for Ubuntu <https://realpython.com/installing-python/#ubuntu>`__ (not necessary for Ubuntu 18.04 and above). You should be able to then run the examples provided by Intel, which can be found in the folder ``~/librealsense/wrappers/python/examples`` with Python3 command.
 
 .. code-block:: bash
 
@@ -278,11 +278,11 @@ Setup video feed of the RGB image from the camera:
 
 - The latency of the video feed depends on the network as well as pipeline configuration, so feel free to tune/modify the parameters.
 
-As the performance of the depth camera varies in different setting/environment, it is recommended to further tune the settings of the script before actual flight. Below are some improvements based on real experiments with the system:
+As the performance of the depth camera varies in different settings/environments, it is recommended to further tune the settings of the script before actual flight. Below are some improvements based on real experiments with the system:
 
 - When the vehicle is on the ground, it is possible that a large portion of the depth image will see the ground. In such cases, within the ``d4xx_to_mavlink.py`` script, reduce the ``obstacle_line_height_ratio`` parameter (closer to zero) to move the obstacle detection line up.
 
-- If the depth data is noisy, increase the thickness of the obstacle line by modify the ``obstacle_line_thickness_pixel`` param in the script. At the time of this writing, the idea is to process a group of pixels within a certain boundary (defined by this parameter) and find the lowest value to use as indicator to the object. This can change in the future if a better scheme is developed.
+- If the depth data is noisy, increase the thickness of the obstacle line by modifying the ``obstacle_line_thickness_pixel`` param in the script. At the time of this writing, the idea is to process a group of pixels within a certain boundary (defined by this parameter) and find the lowest value to use as an indicator of the object. This can change in the future if a better scheme is developed.
 
 
 .. tip::

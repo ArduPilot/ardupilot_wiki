@@ -29,11 +29,11 @@ Horizontal object avoidance works in [site wiki="copter"]:ref:`AltHold <altholdm
 
 .. note:: For Object Avoidance in AUTO and GUIDED modes in Copter and Rover, see :ref:`common-oa-bendyruler` or :ref:`common-oa-dijkstras`
 
-Details on how simple object avoidance is implemented for Copter in ALTHOLD and LOITER mode can be found :ref:`here in the developer wiki <dev:code-overview-object-avoidance>` and involves assessing all the objects detected, in all reported quadrants, and adds control input to the pilot's,trying to move away from the aggregate threat or stop.
+Details on how simple object avoidance is implemented for Copter in ALTHOLD and LOITER mode can be found :ref:`here in the developer wiki <dev:code-overview-object-avoidance>` and involves assessing all the objects detected, in all reported quadrants, and adds control input to the pilot's, trying to move away from the aggregate threat or stop.
 
-In ALTHOLD mode, the aggregate threat is translated into an attempt to add lean input into the pilot's commands to move the Copter away from the aggregate obstructions. The pilot can still overcome these additions to his command inputs and fly into a object, if determined to do so.
+In ALTHOLD mode, the aggregate threat is translated into an attempt to add lean input into the pilot's commands to move the Copter away from the aggregate obstructions. The pilot can still overcome these additions to his command inputs and fly into an object, if determined to do so.
 
-In LOITER, either stopping in front of the object or a "sliding" algorithm is used to avoid it. "Sliding" involves slowing and slightly yawing as the vehicle approaches the object. For example, if Copter approaches a fence line at an angle, it will "slide along" the fence as the operator pushes the Copter toward the fence. Head-on approaches would stop, even if the pilot continues to "pushes" it forward.
+In LOITER, either stopping in front of the object or a "sliding" algorithm is used to avoid it. "Sliding" involves slowing and slightly yawing as the vehicle approaches the object. For example, if Copter approaches a fence line at an angle, it will "slide along" the fence as the operator pushes the Copter toward the fence. Head-on approaches would stop, even if the pilot continues to "push" it forward.
 
 Setup the Proximity Sensor
 ==========================
@@ -44,7 +44,7 @@ For lidars follow the instructions corresponding to the lidar on the vehicle on 
   - :ref:`TeraRanger Tower/ Tower EVO <common-teraranger-tower-objectavoidance>`
   - :ref:`RPLidarA2/A3 <common-rplidar-a2>`
 
-For other rangefinders follow the instructions found in there individual setup pages :ref:`here <common-rangefinder-landingpage>`
+For other rangefinders follow the instructions found in their individual setup pages :ref:`here <common-rangefinder-landingpage>`
 
 Be sure to read the :ref:`common-rangefinder-setup` page
 
@@ -62,7 +62,7 @@ Configuring Simple Avoidance for Copter in Loiter Mode
 Example setup below shown for first proximity sensor:
 
 - set :ref:`AVOID_ENABLE <AVOID_ENABLE>` = 7 ("All") to use all sources of barrier information including "Proximity" sensors
-- set :ref:`PRX1_TYPE <PRX1_TYPE>` to a 360 deg Lidar type being used or = 4, to enable using a range finders as a "proximity sensor"
+- set :ref:`PRX1_TYPE <PRX1_TYPE>` to a 360 deg Lidar type being used or = 4, to enable using range finders as a "proximity sensor"
 - in :ref:`Loiter <loiter-mode>`
 
   - :ref:`AVOID_MARGIN <AVOID_MARGIN>` controls how many meters from the barrier the vehicle will attempt to stop or try to slide along it
@@ -122,10 +122,10 @@ Getting smoother avoidance experience
 Minimum altitude (Copter only)
 ------------------------------
 
-- If the sensor has a wide field of view, on takeoff and landings it might see the ground below as obstacle and the vehicle might react to it. 
+- If the sensor has a wide field of view, on takeoff and landings it might see the ground below as an obstacle and the vehicle might react to it.
 - Set the parameter [site wiki="copter"]:ref:`AVOID_ALT_MIN <AVOID_ALT_MIN>`\ [/site][site wiki="rover"]:ref:`AVOID_ALT_MIN <copter:AVOID_ALT_MIN>`\ [/site] to have a minimum altitude before avoidance is switched on.
 
-.. note:: This feature requires a valid Downward Facing Rangefinder reading to works
+.. note:: This feature requires a valid Downward Facing Rangefinder reading to work
 
 
 

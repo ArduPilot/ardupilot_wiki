@@ -10,7 +10,7 @@ ArduPilot has introduced support for `Lua <https://www.lua.org/>`_ scripting.
 Scripting provides a safe, "sandboxed" environment for new behaviors to be added to the autopilot without modifying the core flight code.
 Scripts are stored on the SD card and run in parallel with the flight code.
 
-This page describes how to setup scripts on your autopilot, the scripting API, scripting applets,and some examples to help get started.
+This page describes how to setup scripts on your autopilot, the scripting API, scripting applets, and some examples to help get started.
 
 While scripting normally requires at least some LUA programming and editing, there are some `Applets <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/applets>`__  available which require no user editing and are ready to use. See links below.
 
@@ -19,7 +19,7 @@ Getting Started
 ===============
 
 - Ensure your autopilot has at least 2 MB of flash and 80 kB of memory.  Higher end 3MB autopilots with redundant IMUs will certainly work well but verify the specifications needed for your [site wiki="plane,copter,rover,sub"]:ref:`autopilot <common-autopilots>`\ [/site][site wiki="dev"]:ref:`autopilot <copter:common-autopilots>`\ [/site] since even less expensive units with 2MB of flash will work also. Scripting is not available in F4 based autopilots.
-- Autopilots must have an SD card to store the script unless the user builds his own firmware and embeds it directly in the firmware (see :ref:`common-oem-customizations`), or certain dataflash logging chips are included on the board. Check the autopilot's firmware limitation list to be sure int includes ``AP_SCRIPTING_ENABLED`` (see [site wiki="plane,copter,rover,sub"]:ref:`common-limited_firmware`\ [/site][site wiki="dev"]:ref:`copter:common-limited_firmware`\ [/site] for directions on how to do this)
+- Autopilots must have an SD card to store the script unless the user builds his own firmware and embeds it directly in the firmware (see :ref:`common-oem-customizations`), or certain dataflash logging chips are included on the board. Check the autopilot's firmware limitation list to be sure it includes ``AP_SCRIPTING_ENABLED`` (see [site wiki="plane,copter,rover,sub"]:ref:`common-limited_firmware`\ [/site][site wiki="dev"]:ref:`copter:common-limited_firmware`\ [/site] for directions on how to do this)
 - Set :ref:`SCR_ENABLE <SCR_ENABLE>` to 1 to enable scripting (refresh or reboot to see all ``SCR_`` parameters).
 - Upload scripts (files with extension .lua) to the autopilot's SD card's ``APM/scripts`` folder.
 
@@ -35,16 +35,16 @@ Getting Started
 
 - **Applets** which are scripts that require no user editing before use, can be found `here <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/applets>`_ for the "latest" firmware branch, and may require code extensions included in that branch to function properly. Each of these has a .md file of the same name detailing its capabilities, use, and setup. For example, there is a script to allow a user to change a SmartAudio capable video transmitter's output power level from a transmitter channel and set its power-up value via parameter. See :ref:`common-scripting-applets`.
 
-- **Drivers** Lua scripts can actually provide hardware drivers for new peripheral hardware that is not directly supported in the ArduPilot firmware, such a new EFIs or Gimbals. Examples of these can be found `here <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/drivers>`__ for the "latest" firmware branch, and may require code extensions included in that branch to function properly.
+- **Drivers** Lua scripts can actually provide hardware drivers for new peripheral hardware that is not directly supported in the ArduPilot firmware, such as new EFIs or Gimbals. Examples of these can be found `here <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/drivers>`__ for the "latest" firmware branch, and may require code extensions included in that branch to function properly.
 
 .. note:: To download from the github locations, first click the script name, then select "raw" in upper right corner, then right mouse click to "Save Page as" a text file with the ".lua" file extension
 
-- Up to 16 RC channels can be assigned as scripting inputs/controls using the ``RCx_OPTION`` = 300-315 (Scripting1 through Scripting16) options to be used by scripts. In addition, six dedicated script parameters are available: :ref:`SCR_USER1<SCR_USER1>` thru :ref:`SCR_USER6<SCR_USER6>` and are accessed with the same method as any other parameter, but these are reserved for script use. Scripts can also generate their own parameters (see :ref:`common-scripting-parameters`)to be used within the scripts.
-- When the autopilot is powered on it will load and start all scripts. By default it will look in the ROMFS file system for scripts included in the firmware image by a manufacturer, and the APM/scripts directory on the SD Card (or if a SITL simulation, the base directory where the simulation was started.) This can be modified by used the :ref:`SCR_DIR_DISABLE<SCR_DIR_DISABLE>` parameter.
+- Up to 16 RC channels can be assigned as scripting inputs/controls using the ``RCx_OPTION`` = 300-315 (Scripting1 through Scripting16) options to be used by scripts. In addition, six dedicated script parameters are available: :ref:`SCR_USER1<SCR_USER1>` thru :ref:`SCR_USER6<SCR_USER6>` and are accessed with the same method as any other parameter, but these are reserved for script use. Scripts can also generate their own parameters (see :ref:`common-scripting-parameters`) to be used within the scripts.
+- When the autopilot is powered on it will load and start all scripts. By default it will look in the ROMFS file system for scripts included in the firmware image by a manufacturer, and the APM/scripts directory on the SD Card (or if a SITL simulation, the base directory where the simulation was started.) This can be modified by using the :ref:`SCR_DIR_DISABLE<SCR_DIR_DISABLE>` parameter.
 - Messages and errors are sent to the ground station and, if using Mission Planner, can be viewed in the Data screen's "Messages" tab.
-- :ref:`SCR_HEAP_SIZE <SCR_HEAP_SIZE>` can be adjusted to increase or decrease the amount of memory available for scripts. The default , which varies from 43K to 204.8K depending on cpu being used, is sufficient at its smallest (43K) for small scripts, but many will require more (some applets now need 300K). The autopilot's free memory depends highly upon which features and peripherals are enabled. If this parameter is set too low, scripts may fail to run and give an out of memory pre-arm error. If set too high other autopilot features such as Terrain Following or even the EKF may fail to initialize. On autopilots with a STM32F4 microcontroller, Smart RTL (Rover, Copter) and Terrain Following (Plane, Copter) need to be nearly always disabled. These features are usually enabled by default, set [site wiki="copter,rover"]:ref:`SRTL_POINTS <SRTL_POINTS>`\ [/site][site wiki="dev"]:ref:`SRTL_POINTS <copter:SRTL_POINTS>`\ [/site][site wiki="plane,sub"]:ref:`SRTL_POINTS <copter:SRTL_POINTS>`\ [/site] = 0, [site wiki="plane,copter,sub"]:ref:`TERRAIN_ENABLE <TERRAIN_ENABLE>`\ [/site][site wiki="dev"]:ref:`TERRAIN_ENABLE <copter:TERRAIN_ENABLE>`\ [/site][site wiki="rover"]:ref:`TERRAIN_ENABLE <copter:TERRAIN_ENABLE>`\ [/site] = 0). See also [site wiki="plane,copter,rover,sub"]:ref:`RAM Limitations<ram_limitations>`\ [/site][site wiki="dev"]:ref:`RAM Limitations<copter:ram_limitations>`\ [/site] section.
+- :ref:`SCR_HEAP_SIZE <SCR_HEAP_SIZE>` can be adjusted to increase or decrease the amount of memory available for scripts. The default, which varies from 43K to 204.8K depending on cpu being used, is sufficient at its smallest (43K) for small scripts, but many will require more (some applets now need 300K). The autopilot's free memory depends highly upon which features and peripherals are enabled. If this parameter is set too low, scripts may fail to run and give an out of memory pre-arm error. If set too high other autopilot features such as Terrain Following or even the EKF may fail to initialize. On autopilots with a STM32F4 microcontroller, Smart RTL (Rover, Copter) and Terrain Following (Plane, Copter) need to be nearly always disabled. These features are usually enabled by default, set [site wiki="copter,rover"]:ref:`SRTL_POINTS <SRTL_POINTS>`\ [/site][site wiki="dev"]:ref:`SRTL_POINTS <copter:SRTL_POINTS>`\ [/site][site wiki="plane,sub"]:ref:`SRTL_POINTS <copter:SRTL_POINTS>`\ [/site] = 0, [site wiki="plane,copter,sub"]:ref:`TERRAIN_ENABLE <TERRAIN_ENABLE>`\ [/site][site wiki="dev"]:ref:`TERRAIN_ENABLE <copter:TERRAIN_ENABLE>`\ [/site][site wiki="rover"]:ref:`TERRAIN_ENABLE <copter:TERRAIN_ENABLE>`\ [/site] = 0. See also [site wiki="plane,copter,rover,sub"]:ref:`RAM Limitations<ram_limitations>`\ [/site][site wiki="dev"]:ref:`RAM Limitations<copter:ram_limitations>`\ [/site] section.
 
-.. note:: upon script load, if insufficient memory has been allocated, an error message will be sent to the GCS. Unfortunately, eliminating this by changing the :ref:`SCR_HEAP_SIZE <SCR_HEAP_SIZE>` does not guarantee that while running after aming, the LUA script could require even more and fail. In order to mitigate this, ArduPilot in versions 4.7 and later, will automatically try to increase the allocated memory and print a warning message to the GCS to allow the user to resize before the next arm, but if the additional memory is NOT available, the script will still fail.
+.. note:: upon script load, if insufficient memory has been allocated, an error message will be sent to the GCS. Unfortunately, eliminating this by changing the :ref:`SCR_HEAP_SIZE <SCR_HEAP_SIZE>` does not guarantee that while running after arming, the LUA script could require even more and fail. In order to mitigate this, ArduPilot in versions 4.7 and later, will automatically try to increase the allocated memory and print a warning message to the GCS to allow the user to resize before the next arm, but if the additional memory is NOT available, the script will still fail.
 
 Step by Step Setup and Use Examples
 ===================================
@@ -66,7 +66,7 @@ What Scripts Can Do
 
 Lua is a garbage collected, imperative programming language.
 Scripts are run at a low priority on the system, which ensures that the core flight code will continue to execute even if a script is taking a long time to process.
-In order to allow multiple scripts to be run, each script is allocated a fixed time chunk (measured in VM instructions) in which it is expected to complete it’s processing.
+In order to allow multiple scripts to be run, each script is allocated a fixed time chunk (measured in VM instructions) in which it is expected to complete its processing.
 The script is allowed to specify a new callback function and time at which it should be called, which allows it to be run continuously.
 While this serves to bound the worst-case execution time safely, scripts are not guaranteed to be run on a reliable schedule.
 
@@ -99,10 +99,10 @@ The following script is used to change a servo output based on the aircraft's di
    return update, 1000   -- request "update" to be the first time 1000 milliseconds (1 second) after script is loaded
 
 This script begins by defining the update function, which will be called periodically.
-This function fetches the vehicles current position and home position, and stores them within the local variables current_pos and home.
+This function fetches the vehicle's current position and home position, and stores them within the local variables current_pos and home.
 Both of these variables now either hold a Location userdata, or are nil, if the information was not currently available from the vehicle.
 The variables are then checked to ensure that they were actually provided, before calculating the distance between the locations.
-After a check to ensure that the distance is never measured as more then 1 kilometer away, the distance is used to set the servo position.
+After a check to ensure that the distance is never measured as more than 1 kilometer away, the distance is used to set the servo position.
 The final line in the function is used to reschedule this function to be run again in 1000 milliseconds from the current time.
 The last line of the script is also used to schedule the function to be run for the first time in 1000 milliseconds from the time at which it's loaded.
 
@@ -115,7 +115,7 @@ In order to prevent arming if a script is missing (ie. SD card ejected or file c
 - :ref:`SCR_LD_CHECKSUM<SCR_LD_CHECKSUM>` which checks that the checksum of all loaded scripts matches this value
 - :ref:`SCR_RUN_CHECKSUM<SCR_RUN_CHECKSUM>` which checks that the checksum of all running scripts matches this value
 
-These can be set automatically when the scripts have been loaded and the desired ones running before arming, by setting the :ref:`SCR_DEBUG_OPTS<SCR_DEBUG_OPTS>` bit 5 which will compute and set these parameter's values, and then reset bit 5 automatically.
+These can be set automatically when the scripts have been loaded and the desired ones running before arming, by setting the :ref:`SCR_DEBUG_OPTS<SCR_DEBUG_OPTS>` bit 5 which will compute and set these parameters' values, and then reset bit 5 automatically.
 
 Scripting and Parameters
 ========================
@@ -125,7 +125,7 @@ Scripting and Parameters
    
    Accessing/Adding Parameters via Scripts <common-scripting-parameters>
 
-In addition to creating accessing ArduPilot parameter values, and creating new parameters dedicated to a script's operation, up to 16 [site wiki="plane,copter,rover,sub"]:ref:`Auxiliary switches <common-auxiliary-functions>`\ [/site][site wiki="dev"]:ref:`Auxiliary switches <copter:common-auxiliary-functions>`\ [/site] state can be read from a script. And auxiliary switch function "316" can be used to stop or restart scripting from the RC transmitter or GCS.
+In addition to accessing ArduPilot parameter values, and creating new parameters dedicated to a script's operation, up to 16 [site wiki="plane,copter,rover,sub"]:ref:`Auxiliary switches <common-auxiliary-functions>`\ [/site][site wiki="dev"]:ref:`Auxiliary switches <copter:common-auxiliary-functions>`\ [/site] state can be read from a script. And auxiliary switch function "316" can be used to stop or restart scripting from the RC transmitter or GCS.
 
 MAVLink commands
 ================
@@ -239,7 +239,7 @@ The following operators are supported on a Vector3f:
 AHRS (ahrs:)
 ~~~~~~~~~~~~
 
-The ahrs library represents the Attitude Heading Reference System computed by the autopilot. It provides estimates for the vehicles attitude, and position.
+The ahrs library represents the Attitude Heading Reference System computed by the autopilot. It provides estimates for the vehicle's attitude and position.
 
 - :code:`get_roll()` - Returns the current vehicle roll angle in radians.
 
@@ -247,9 +247,9 @@ The ahrs library represents the Attitude Heading Reference System computed by th
 
 - :code:`get_yaw()` - Returns the current vehicle yaw angle in radians.
 
-- :code:`get_position()` - Returns nil or Location userdata that contains the vehicles current position. Note: This will only return a Location if the system considers the current estimate to be reasonable.
+- :code:`get_position()` - Returns nil or Location userdata that contains the vehicle's current position. Note: This will only return a Location if the system considers the current estimate to be reasonable.
 
-- :code:`get_home()` - Returns a Location that contains the vehicles current home waypoint.
+- :code:`get_home()` - Returns a Location that contains the vehicle's current home waypoint.
 
 - :code:`get_gyro()` - Returns a Vector3f containing the current smoothed and filtered gyro rates (in radians/second)
 
@@ -257,15 +257,15 @@ The ahrs library represents the Attitude Heading Reference System computed by th
 
 - :code:`wind_estimate()` - Returns a Vector3f containing the current wind estimate for the vehicle.
 
-- :code:`groundspeed_vector()` - Returns a Vector2f containing the vehicles velocity in meters/second in north and east components.
+- :code:`groundspeed_vector()` - Returns a Vector2f containing the vehicle's velocity in meters/second in north and east components.
 
 - :code:`get_velocity_NED()` - Returns nil, or a Vector3f containing the current NED vehicle velocity in meters/second in north, east, and down components.
 
 - :code:`get_velocity_NE()` - Returns nil, or a Vector2f containing the current NE vehicle velocity in meters/second in north and east components.
 
-- :code:`home_is_set()` - Returns a true if home position has been set.
+- :code:`home_is_set()` - Returns true if home position has been set.
 
-- :code:`prearm_healthy()` - Returns a true if current pre-arm checks are passing.
+- :code:`prearm_healthy()` - Returns true if current pre-arm checks are passing.
 
 - :code:`airspeed_estimate()` - Returns current airspeed estimate in meters/second or nil.
 
@@ -277,7 +277,7 @@ The Arming library provides access to arming status and commands.
 
 - :code:`disarm()` - Disarms the vehicle in all cases. Returns false only if already disarmed.
 
-- :code:`is_armed()` -Returns a true if vehicle is currently armed.
+- :code:`is_armed()` - Returns true if vehicle is currently armed.
 
 - :code:`arm()` - Attempts to arm the vehicle. Returns true if successful.
 
@@ -355,7 +355,7 @@ The GPS library provides access to information about the GPS's on the vehicle.
 
 - :code:`get_antenna_offset( instance )` - Returns a Vector3f that contains the offsets of the GPS in meters in the body frame.
 
-- :code:`first_unconfigured_gps()` - Returns nil or the instance number of the first GPS that has not been fully configured. If all GPS's have been configured this returns 255 if all the GPS's have been configured.
+- :code:`first_unconfigured_gps()` - Returns nil or the instance number of the first GPS that has not been fully configured. If all GPS's have been configured this returns 255.
 
 
 GCS (gcs:)
@@ -409,7 +409,7 @@ Then set and send the colours:
 Notify (notify:)
 ~~~~~~~~~~~~~~~~
 
-- :code:`play_tune( tune )` - Plays a MML tune through the buzzer on the vehicle. The tune is provided as a string.
+- :code:`play_tune( tune )` - Plays an MML tune through the buzzer on the vehicle. The tune is provided as a string.
 
 An online `tune tester can be found here <https://firmware.ardupilot.org/Tools/ToneTester/>`__
 
@@ -473,7 +473,7 @@ Servo Channels (SRV_Channels:)
 
 - :code:`find_channel(output_function)` - Returns first servo output number -1 of an output assigned output_function (See ``SERVOx_FUNCTION`` parameters ). False if none is assigned.
 
-- :code:`get_output_pwm(output_function)` - Returns first servo output PWM value an output assigned output_function (See ``SERVOx_FUNCTION`` parameters ). False if none is assigned.
+- :code:`get_output_pwm(output_function)` - Returns first servo output PWM value of an output assigned output_function (See ``SERVOx_FUNCTION`` parameters ). False if none is assigned.
 
 - :code:`set_output_pwm_chan_timeout(channel, pwm, timeout)` - Sets servo channel to specified PWM for a time in ms. This overrides any commands from the autopilot until the timeout expires.
 
@@ -575,7 +575,7 @@ To give Lua scripts access to more features of ArduPilot the API can be extended
 Include Lua scripts in firmware directly
 ========================================
 
-Lua scripts may be directly embedded in firmware binaries, rather than being placed on an external SD card. This is useful for manufacturer's to provide the scripts for included peripherals or when the autopilot does not support an SD card. Instructions to do so are on `this link <https://ardupilot.org/dev/docs/common-oem-customizations.html#>`__.
+Lua scripts may be directly embedded in firmware binaries, rather than being placed on an external SD card. This is useful for manufacturers to provide the scripts for included peripherals or when the autopilot does not support an SD card. Instructions to do so are on `this link <https://ardupilot.org/dev/docs/common-oem-customizations.html#>`__.
 
 
 Further Information

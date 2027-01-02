@@ -14,7 +14,7 @@ Step 1: Battery and expo settings
 
 It is very important to ensure that the thrust curve of your VTOL
 motors is as linear as possible. A linear thrust curve means that
-changes in the actual thrust produced by a motor is directly
+changes in the actual thrust produced by a motor are directly
 proportional to the thrust being demanded by ArduPilot. If your thrust
 curve is badly non-linear then you will never produce a good tune, and
 in some cases may end up with such a bad tune that your vehicle can
@@ -76,7 +76,7 @@ You should then adjust :ref:`Q_M_PWM_MAX <Q_M_PWM_MAX>` to the value
 where the ESCs stop producing more thrust. Note that this is commonly
 a bit below the default maximum of 2000. To find the value you should
 test with propellers removed, and use the motor test facility of your
-GCS to find the lowest PWM value which produces the motors maximum
+GCS to find the lowest PWM value which produces the motors' maximum
 RPM. You should be able to tell at what PWM the motors stop producing
 more thrust by listening to the sound made at different PWM values, or
 you can use a tachometer.
@@ -132,7 +132,7 @@ The initial tune of the aircraft should be done **in the aircraft's most agile c
 Step 4: Pilot's preparation for first flight
 --------------------------------------------
 
-The first takeoff of an untuned VTOL vehicle is the most dangerous seconds of the aircraft’s life. This is where the aircraft could be very unstable causing a sudden increase in power when then results in the aircraft jumping into the air, or it may be so poorly tuned that you have insufficient control over the aircraft once it is airborne. The pilot should be extremely diligent during the tuning flights to avoid a situation that could result in injury or damage.
+The first takeoff of an untuned VTOL vehicle is the most dangerous seconds of the aircraft’s life. This is where the aircraft could be very unstable causing a sudden increase in power which then results in the aircraft jumping into the air, or it may be so poorly tuned that you have insufficient control over the aircraft once it is airborne. The pilot should be extremely diligent during the tuning flights to avoid a situation that could result in injury or damage.
 
 There are several things that the pilot can do to minimize the risk during the early tuning process:
 
@@ -141,7 +141,7 @@ There are several things that the pilot can do to minimize the risk during the e
 - :ref:`Q_M_SPIN_ARM <Q_M_SPIN_ARM>` is set high enough to spin the motors cleanly.
 - :ref:`Q_M_SPIN_MIN <Q_M_SPIN_MIN>` is set high enough to spin the motors with a minimal level of thrust.
 
-2. All flights after a significant tuning change should be done in QSTABILIZE. QSTABIILIZE provides the pilot with significantly more control over the aircraft in the event that the attitude controllers are unstable.
+2. All flights after a significant tuning change should be done in QSTABILIZE. QSTABILIZE provides the pilot with significantly more control over the aircraft in the event that the attitude controllers are unstable.
 3. The pilot should not take off in QHOVER until the altitude controller has been tested in flight. This should be done by taking off in QSTABILIZE and switching to QHOVER. Although QHOVER is rarely a problem unless the aircraft has a very low hover throttle.
 4. For the initial flights the pilot should ensure that these parameters are set:
 
@@ -165,7 +165,7 @@ The first take off is the most dangerous time for any QuadPlane. Care must be ta
 - **Ensure the pilot is at a safe distance and position**.
 - The pilot should refresh themselves on the method used to disarm the aircraft (using :ref:`Auxiliary Functions <common-auxiliary-functions>` for Motor Interlock or Arm/Disarm may be beneficial).
 
-This flight will allow to setup your aircraft in a "flyable for tuning" state.
+This flight will allow you to set up your aircraft in a "flyable for tuning" state.
 
 1. Ensure the aircraft is in QSTABILIZE mode
 2. Arm the aircraft
@@ -207,11 +207,11 @@ Be aware that in this state the aircraft may be very slow to respond to large co
 Step 7: Test QHOVER
 -------------------
 
-This test will allow to test the altitude controller and ensure the stability of your aircraft.
+This test will allow you to test the altitude controller and ensure the stability of your aircraft.
 
 1. Check :ref:`Q_M_HOVER_LEARN <Q_M_HOVER_LEARN>` is set to 2. This will allow the controller to learn by itself the correct hover value when flying.
 
-.. note:: the Hover throttle value is only "learned" when the attitude is not being commanded by the pilot, or autopilot (ie QLOITER,etc.), to exceed 5 degrees from neutral for two seconds.
+.. note:: the Hover throttle value is only "learned" when the attitude is not being commanded by the pilot, or autopilot (ie QLOITER, etc.), to exceed 5 degrees from neutral for two seconds.
 
 2. Take off in QSTABILIZE and increase altitude to 5m. Switch to QHOVER and be ready to switch back to QSTABILIZE. If the aircraft is hovering at a very low hover throttle value you may hear a reasonably fast oscillation in the motors. Ensure the aircraft has spent at least 30 seconds in hover to let the hover throttle parameter converge to the correct value. Land and disarm the aircraft.
 
@@ -227,12 +227,12 @@ This test will allow to test the altitude controller and ensure the stability of
 
  If the QuadPlane in QHOVER starts to move up and down, the vertical position and velocity controllers may need to be reduced by 50%. These values are: :ref:`Q_P_D_POS_P<Q_P_D_POS_P>` and :ref:`Q_P_D_VEL_P<Q_P_D_VEL_P>`.
 
-.. note:: If the :ref:`Q_M_THST_HOVER<Q_M_THST_HOVER>` learned should be ~0.3-0.6. Higher values indicate that insufficient thrust is available, either due to motor system design, obstructed prop air flow by the fuselage or wings, or excessive yaw bias (see next section)
+.. note:: The :ref:`Q_M_THST_HOVER<Q_M_THST_HOVER>` learned should be ~0.3-0.6. Higher values indicate that insufficient thrust is available, either due to motor system design, obstructed prop air flow by the fuselage or wings, or excessive yaw bias (see next section)
 
 Step 8: Yaw Bias
 ----------------
 
-A common problem in QuadPlanes is excessive amount of VTOL power being
+A common problem in QuadPlanes is an excessive amount of VTOL power being
 used to maintain yaw hold instead of providing lift. This can be caused by:
 
 - small misalignment of the VTOL motors
@@ -250,19 +250,19 @@ tilt the motors by a couple of degrees to increase yaw authority.
 
 You should check the amount of thrust being used to maintain yaw by
 looking at the RATE YOut value in your hover logs. If it is over 10%
-(a value of 0.1) when hovering in no wind with no pilot input,then you have a problem with
+(a value of 0.1) when hovering in no wind with no pilot input, then you have a problem with
 yaw asymmetry that should be fixed. Just hovering in place may look fine 
 and you may not see the problem until you examine the log.
 
 The log below shows RATE.YOut (orange) increasing dramatically while motor 1 (RCOUT.C5) 
 is idling and motor 2 (RCOUT.C6) is barely working,
-but at the same time motor 3 (RCOUT.C7) and motor 4 (RCOUT.C8) are are running > 50% output. This limits how much higher the firmware could raise the overall thrust due to these motors maxing out.
+but at the same time motor 3 (RCOUT.C7) and motor 4 (RCOUT.C8) are running > 50% output. This limits how much higher the firmware could raise the overall thrust due to these motors maxing out.
 
 .. image:: ../../../images/yaw-asymmetry-log.png
     :target: ../_images/yaw-asymmetry-log.png
 
 Fixing yaw asymmetry can involve mechanical improvements such as stiffening the
-airframe to resist twisting, making sure prop flow is unobstructed by the wings on TVBS frames,or correcting/adjusting motor tilt angles
+airframe to resist twisting, making sure prop flow is unobstructed by the wings on TVBS frames, or correcting/adjusting motor tilt angles
 
 Some QuadPlanes will benefit from being setup as H frames
 instead of X frames. Which works best depends on the way the motor
@@ -274,8 +274,8 @@ to the wings would normally be setup as an X frame.
 Step 9: Notch Filtering
 -----------------------
 
-After your have QHOVER flying without oscillations the next step is to
-get get a good notch filter setup to reduce noise to the VTOL PID
+After you have QHOVER flying without oscillations the next step is to
+get a good notch filter setup to reduce noise to the VTOL PID
 controllers. A good set of notch filtering parameters is critical to a
 good tune.
 
@@ -362,7 +362,7 @@ have resulted in a tune which is good enough for a transition flight
 or for autotuning.
 
 1. Take off in QHOVER or QSTABILIZE
-2. Apply small roll and pitch inputs. Start with 5 degree inputs and releasing the stick to centre, pitch, left, right, roll forward back, then all 4 points on the diagonal
+2. Apply small roll and pitch inputs. Start with 5 degree inputs and release the stick to centre, pitch, left, right, roll forward back, then all 4 points on the diagonal
 3. Increase inputs gradually to full stick deflection
 4. Go to full stick deflection, quickly momentarily, and let the sticks spring back to centre
 
@@ -411,7 +411,7 @@ minutes, but will take longer if your manual tune is not good
 enough. If you do not have enough battery for at least 8 minutes of
 vertical flight then QAUTOTUNE is not recommended.
 
-There a number of problems that can prevent QAUTOTUNE from providing a good tune. Some of the reason QAUTOTUNE can fail are:
+There are a number of problems that can prevent QAUTOTUNE from providing a good tune. Some of the reasons QAUTOTUNE can fail are:
 
 - High levels of gyro noise.
 - Incorrect value of :ref:`Q_M_THST_EXPO <Q_M_THST_EXPO>`.
@@ -444,7 +444,7 @@ Step 13: Setting the input shaping parameters
 
 QuadPlane has a set of parameters that define the way the aircraft feels to fly. This allows the aircraft to be set up with a very aggressive tune but still feel like a very docile and friendly aircraft to fly.
 
-The most important of these parameters is:
+The most important of these parameters are:
 
 - :ref:`Q_A_RAT_YAW_P <Q_A_RAT_YAW_P>`: yaw rate x 45 degrees/s
 - :ref:`Q_A_ANGLE_MAX <Q_A_ANGLE_MAX>`:  maximum lean angle
@@ -469,7 +469,7 @@ For aircraft designed to carry large directly mounted payloads, the maximum valu
 
 Aerobatic aircraft should keep the :ref:`Q_A_ACC_P_MAX<Q_A_ACC_P_MAX>`, :ref:`Q_A_ACC_R_MAX<Q_A_ACC_R_MAX>` and :ref:`Q_A_ACC_Y_MAX<Q_A_ACC_Y_MAX>` provided by QAUTOTUNE and reduce :ref:`Q_A_ANG_LIM_TC <Q_A_ANG_LIM_TC>` to achieve the stick feel desired by the pilot. 
 
-The full list of input shaping parameters are:
+The full list of input shaping parameters is:
 
 - :ref:`Q_A_RAT_YAW_P <Q_A_RAT_YAW_P>`
 - :ref:`Q_A_ANGLE_MAX<Q_A_ANGLE_MAX>`

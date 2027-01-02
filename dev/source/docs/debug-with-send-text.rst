@@ -4,7 +4,7 @@
 Debugging with send_text
 ========================
 
-A simple way to send small short debug messages (50 characters or less) to the ground station is to use `GCS_MAVLink::send_text() <https://github.com/ArduPilot/ardupilot/blob/master/libraries/GCS_MAVLink/GCS.h#L112>`__.  Data sent in this will will appear on the ground station's HUD and messages area.
+A simple way to send small short debug messages (50 characters or less) to the ground station is to use `GCS_MAVLink::send_text() <https://github.com/ArduPilot/ardupilot/blob/master/libraries/GCS_MAVLink/GCS.h#L112>`__.  Data sent in this will appear on the ground station's HUD and messages area.
 
 At the top of the file in which you wish to do the print include GCS_MAVLink.h/GCS.h
 
@@ -32,6 +32,6 @@ In parts of the code where loops are running very quickly it may be necessary to
 .. image:: ../images/debug-with-send-text.png
     :target: ../_images/debug-with-send-text.png
 
-here is a video illustrating this and yet another way to do it"
+Here is a video illustrating this and yet another way to do it.
 
 .. youtube:: 5nQiY_q_ZVA

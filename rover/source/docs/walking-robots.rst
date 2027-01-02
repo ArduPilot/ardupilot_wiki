@@ -30,7 +30,7 @@ Frontal view
 .. image:: ../images/Walking_robot-front.JPG
   :width: 50%
 
-- It is critically important that the ArduPilot knows the orientation of each leg when the servos are centered. The code assumes that, when all the servos are centered, the coxa faces directly away from the body, the femur is level with the ground, and the tibia is at an angle of 90 degrees relative to the femur.
+- It is critically important that ArduPilot knows the orientation of each leg when the servos are centered. The code assumes that, when all the servos are centered, the coxa faces directly away from the body, the femur is level with the ground, and the tibia is at an angle of 90 degrees relative to the femur.
 
 Images can be used for reference.
 
@@ -135,7 +135,7 @@ Supported Features
 
 - Keep the robot on its belly and then arm it. If arming is not successful check the error message on the GCS and identify the problem from the :ref:`rover arming page<arming-your-rover>`.
 
-- After the autopilot board arms, the robot should stand up on it's own
+- After the autopilot board arms, the robot should stand up on its own
 
 
 Simulation with SITL and pyBullet

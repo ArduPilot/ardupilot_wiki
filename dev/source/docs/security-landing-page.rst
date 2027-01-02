@@ -4,7 +4,7 @@
 Security
 ========
 
-This pages provides an overview of security considerations for ArduPilot users and developers, with specific sections for major software components of the ArduPilot ecosystem.
+This page provides an overview of security considerations for ArduPilot users and developers, with specific sections for major software components of the ArduPilot ecosystem.
 
 
 Vehicle Considerations
@@ -70,7 +70,7 @@ We disable floating point exceptions in the ArduPilot firmware, meaning that a l
 Lua Scripts
 -----------
 
-:ref:`LUA Scripts <common-lua-scripts>` are a powerful way to add custom functionality to ArduPilot.  However, they can also be a security risk if they are modified by an malicious actor or if they contain vulnerabilities that can be exploited.  To mitigate these risks, consider the following recommendations:
+:ref:`LUA Scripts <common-lua-scripts>` are a powerful way to add custom functionality to ArduPilot.  However, they can also be a security risk if they are modified by a malicious actor or if they contain vulnerabilities that can be exploited.  To mitigate these risks, consider the following recommendations:
 
 - Only use Lua scripts from trusted sources (such as the ArduPilot Github repository) and review the code of any scripts before use
 

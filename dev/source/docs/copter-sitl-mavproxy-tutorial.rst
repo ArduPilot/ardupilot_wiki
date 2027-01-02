@@ -68,7 +68,7 @@ default :ref:`DISARM_DELAY <copter:DISARM_DELAY>`) otherwise the motors will dis
 .. note::
 
    Copter by default only supports takeoff in ``GUIDED`` mode.
-   if you want to take off in ``AUTO`` mode, you need to set :ref:`AUTO_OPTIONS <copter:AUTO_OPTIONS>` parameter to 3.
+   If you want to take off in ``AUTO`` mode, you need to set :ref:`AUTO_OPTIONS <copter:AUTO_OPTIONS>` parameter to 3.
 
 Enter the following commands in the *MAVProxy Command Prompt*.
 
@@ -125,7 +125,7 @@ You can list all *enabled* checks using the command ``arm list``:
 
 You can enable and disable checks using ``arm check n`` and
 ``arm uncheck n`` respectively, where n is the name of the check. Use
-``n`` value of ``all`` to enables/disable all checks.
+``n`` value of ``all`` to enable/disable all checks.
 
 Changing flight mode - circle and land
 ======================================
@@ -254,7 +254,7 @@ from files.
 Setting a GeoFence
 ==================
 
-A GeoFence is is a virtual barrier that Copter uses to constrain the
+A GeoFence is a virtual barrier that Copter uses to constrain the
 movement of the vehicle. Copter uses a simple "tin can border" as
 described in :ref:`Simple GeoFence <copter:common-ac2_simple_geofence>`.
 When the radius or maximum altitude is breached, Copter returns to the
@@ -276,7 +276,7 @@ You can list the fence parameters with ``param show``:
 The fence has an altitude boundary of 100 metres (:ref:`FENCE_ALT_MAX <copter:FENCE_ALT_MAX>`) and
 is bound by a circle of radius :ref:`FENCE_RADIUS<copter:FENCE_RADIUS>` around the home
 location. The :ref:`FENCE_TYPE <copter:FENCE_TYPE>` = "3" means that both the radius and altitude
-are used (you can change the type to other numbers have an altitude-only
+are used (you can change the type to other numbers to have an altitude-only
 or circle only fence - or none at all).
 FENCE_ENABLE
 The fence is initially disabled (:ref:`FENCE_ENABLE <copter:FENCE_ENABLE>` = 0). To turn it on we

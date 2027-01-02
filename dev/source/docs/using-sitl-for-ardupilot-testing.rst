@@ -51,7 +51,7 @@ Alternatively, when you initially configured your environment, if you elected to
 
     sim_vehicle.py --help
 
-If you work with multiple clones of ArduPilot in different workspaces, it's recommend to call SITL directly to avoid accidentally running the wrong simulator.
+If you work with multiple clones of ArduPilot in different workspaces, it's recommended to call SITL directly to avoid accidentally running the wrong simulator.
 
 GUI launcher
 ------------
@@ -113,7 +113,7 @@ simulated position just as it would a real one.
 Frame Types:
 ~~~~~~~~~~~~
 
-A partial listing of frame types is show below. For a current list, just type:
+A partial listing of frame types is shown below. For a current list, just type:
 
 ::
 
@@ -192,7 +192,7 @@ For example, to start Copter in *Ballarat* (a named location in
 Loading a different default parameter set
 -----------------------------------------
 
-A set of default parameters are automatically selected by the frame type. However, you may select a different parameter file by using the ``--add-param-file=`` option, instead of manually loading them via the GCS after the simulation starts:
+A set of default parameters is automatically selected by the frame type. However, you may select a different parameter file by using the ``--add-param-file=`` option, instead of manually loading them via the GCS after the simulation starts:
 
 ::
 
@@ -200,7 +200,7 @@ A set of default parameters are automatically selected by the frame type. Howeve
 
 the default working directory will be the directory in which sim_vehicle.py was started.
 
-.. note:: the "default" parameter set emulates the parameter default values contained in the firmware. These are used at startup for parameters, UNLESS the user has previously changed them for a parameter(s), in which case those changed values are used. In SITL, these changes are stored in a file in the simulation startup directory named ``eeprom.bin``. If you wish to startup with only the default values, either that file can be erased, or the ``-w`` options can be used.
+.. note:: the "default" parameter set emulates the parameter default values contained in the firmware. These are used at startup for parameters, UNLESS the user has previously changed them for a parameter(s), in which case those changed values are used. In SITL, these changes are stored in a file in the simulation startup directory named ``eeprom.bin``. If you wish to startup with only the default values, either that file can be erased, or the ``-w`` option can be used.
 
 ::
 
@@ -226,7 +226,7 @@ To use a real serial device you can use a command like this:
 
     sim_vehicle.py -A "--serial2=uart:/dev/ttyUSB0" --console --map
 
-what that does it pass the --serial2 argument to the ardupilot code,
+What that does is pass the --serial2 argument to the ardupilot code,
 telling it to use /dev/ttyUSB0 instead of the normal internal simulated
 GPS. You can find the SITL serial port mappings :ref:`here <learning-ardupilot-uarts-and-the-console>`
 
@@ -348,7 +348,7 @@ Using a different GCS instead of MAVProxy
 -----------------------------------------
 
 Start ``sim_vehicle`` without starting MAVProxy using the ``--no-mavproxy`` option. SITL will be
-listening for any GGS station to connect via TCP port 5760.
+listening for any GCS station to connect via TCP port 5760.
 
 Many GCS can only initiate the connection via TCP. For Mission Planner or QGC, select TCP, the host ip that sim_vehicle is running on or 127.0.0.1 if running locally, and connect.
 
@@ -391,7 +391,7 @@ Connecting other/additional ground stations
 ===========================================
 
 SITL can connect to multiple ground stations by using MAVProxy or Mission Planner to
-forward UDP packets to the GCSs network address.
+forward UDP packets to the GCS's network address.
 
 .. _using-sitl-for-ardupilot-testing_sitl_with_mavproxy_udp:
 
@@ -399,7 +399,7 @@ Using MAVProxy (UDP) forwarding
 -------------------------------
 
 Multiple ground stations can be connected to SITL by using MAVProxy to
-forward UDP packets to the GCSs network address (for example, forwarding
+forward UDP packets to the GCS's network address (for example, forwarding
 to another Windows box or Android tablet on your local network). The
 simulated vehicle can then be controlled and viewed through any attached
 GCS.
@@ -437,7 +437,7 @@ The GCS would then connect to SITL by listening on that UDP port.
 Using Mission Planner Forwarding
 --------------------------------
 
-Mission Planner can forward to other GCS using it Mavlink Mirror. Under SETUP/Advanced/Mavlink Mirror set the connection type (usually UDP Client), baud rate (11520 for UDP),optional write access to allow the connecting GCS to changes things, and press connect. A listening GCS will automatically connect to SITL.
+Mission Planner can forward to other GCS using its Mavlink Mirror. Under SETUP/Advanced/Mavlink Mirror set the connection type (usually UDP Client), baud rate (11520 for UDP), optional write access to allow the connecting GCS to change things, and press connect. A listening GCS will automatically connect to SITL.
 
 .. image:: ../../../images/mavlink-forwarding.jpg
   :target: ../_images/mavlink-forwarding.jpg
@@ -462,7 +462,7 @@ Accessing log files
 ===================
 
 SITL supports both Block Logging and SD card storage DataFlash logs (the same as used with physical autopilots). The SD card logs are stored in a "logs" subdirectory in the directory
-where you start sim_vehicle or in Mission Planner's sitl/logs directory in the its documents folder. The Block Flash logs are stored in the blackbox.bin file.
+where you start sim_vehicle or in Mission Planner's sitl/logs directory in its documents folder. The Block Flash logs are stored in the blackbox.bin file.
 You can also access the logs via MAVLink using a GCS, but directly accessing SD card emulated logs in the logs/ directory is usually more convenient.
 
 To keep your logs organized it is recommended you start SITL using the
@@ -525,6 +525,6 @@ Then to use the joystick in MAVProxy run:
 
     module load joystick
 
-If you want to add support for a new joystick type then you need to add a file for it following these `instructions <https://github.com/ArduPilot/MAVProxy/blob/master/docs/JOYSTICKS.md>`__ . Note that you can also use this information to customize the operation of your joystick if it already supported. Just modify it file appropriately.
+If you want to add support for a new joystick type then you need to add a file for it following these `instructions <https://github.com/ArduPilot/MAVProxy/blob/master/docs/JOYSTICKS.md>`__ . Note that you can also use this information to customize the operation of your joystick if it is already supported. Just modify its file appropriately.
 
-To use a joystick in Mission Planner under Windows, be sure to setup the joystick using Window's Game Controller control panel, then under Mission Planners DATA screen Actions tab, click Joystick, then setup the axes and buttons, and enable it. See :ref:`copter:common-joystick` for more information.
+To use a joystick in Mission Planner under Windows, be sure to setup the joystick using Windows' Game Controller control panel, then under Mission Planner's DATA screen Actions tab, click Joystick, then setup the axes and buttons, and enable it. See :ref:`copter:common-joystick` for more information.

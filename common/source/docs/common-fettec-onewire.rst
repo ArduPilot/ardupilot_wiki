@@ -50,20 +50,20 @@ FETtec ESC configurator software
 ================================
 
 The `FETtec ESC configurator <https://github.com/FETtec/ESC-Configurator/releases>`_ can change all ESC's settings and do ESC firmware updates.
-Use it to make sure, that your ESC Firmware Version is 2.17 (September 2021) or later.
+Use it to make sure that your ESC Firmware Version is 2.17 (September 2021) or later.
 Typically a FETtec autopilot can be used as a USB<->OneWire bridge so that the *FETtec ESC configurator* can communicate with the ESCs.
 ESC's parameter changes and ESC firmware updates are also made via OneWire so a serial passthrough is possible.
 Often used parameters are for example: 
 
 - **Motor direction** - If your motor spins in the wrong direction you can change it easily without rewiring
 - **Motor beeps** - Enables or disables motor beeps
-- **Soft brake** - If you have props that "unscrew" if they are stopped too fast you can use the softbreak option. 
+- **Soft brake** - If you have props that "unscrew" if they are stopped too fast you can use the soft brake option.
 - **ESC IDs** - The IDs of each ESC. These must start at 1, be unique and be contiguous.
 
 IDs inside the ESCs
 ===================
 
-Each ESC has it's own ID, which can be configured by the FETtec ESC Configuration tool described above.
+Each ESC has its own ID, which can be configured by the FETtec ESC Configuration tool described above.
 These IDs must start at ID 1 and increase without a gap (be in a single contiguous block).
 Duplicate IDs are invalid.
 If two or more 4in1 ESCs should be connected, the IDs of the second and third ESC have to be changed before they are connected, otherwise you will have duplicated IDs.
@@ -107,13 +107,13 @@ FTW Mask
 The :ref:`SERVO_FTW_MASK<SERVO_FTW_MASK>` parameter selects which servo outputs, if any, will be routed to FETtec ESCs.
 You need to reboot after changing this parameter.
 Only SERVO1_FUNCTION to SERVO12_FUNCTION can be routed using the :ref:`SERVO_FTW_MASK<SERVO_FTW_MASK>`.
-You do not need to change the FETtec IDs inside the ESCs if you change the servo output assignments inside ArduPilot the using the :ref:`SERVO_FTW_MASK<SERVO_FTW_MASK>` parameter.
+You do not need to change the FETtec IDs inside the ESCs if you change the servo output assignments inside ArduPilot using the :ref:`SERVO_FTW_MASK<SERVO_FTW_MASK>` parameter.
 
 After that you must set the servo output channels you want to use in the :ref:`SERVO_FTW_MASK<SERVO_FTW_MASK>` parameter, and again restart your autopilot. For example, a quadcopter using the first four motors would need the first four bits of the bitmask set:
 
 :ref:`SERVO_FTW_MASK<SERVO_FTW_MASK>` = 15
 
-Each bit of the mask describes whether a motor is attached and should be used with oneWire. The value is configured decimal and is the sum of the decimal equivalent of each set bit. Bit 1 corresponds to 2^1 = 1, Bit 2 corresponds to 2^2 = 2,... . E.g. if you have connected Motor 1,2,3,4 the mask is 1+2+4+8 = 15.  
+Each bit of the mask describes whether a motor is attached and should be used with oneWire. The value is configured in decimal and is the sum of the decimal equivalent of each set bit. Bit 1 corresponds to 2^1 = 1, Bit 2 corresponds to 2^2 = 2,... . E.g. if you have connected Motor 1,2,3,4 the mask is 1+2+4+8 = 15.
 
 Simply sum the decimal values for the motors connected or read it from the list below.
 
@@ -149,23 +149,23 @@ Reverse motor direction mask
 ============================
 
 The :ref:`SERVO_FTW_RVMASK<SERVO_FTW_RVMASK>` parameter selects which outputs, if any, will reverse their rotation.
-This parameter effects the outputs immediately when changed and the motors are not armed.
+This parameter affects the outputs immediately when changed and the motors are not armed.
 This parameter is only visible if the :ref:`SERVO_FTW_MASK<SERVO_FTW_MASK>` parameter has at least one bit set.
 
-To leave to motors with their default rotation direction do:
+To leave the motors with their default rotation direction do:
 
 :ref:`SERVO_FTW_RVMASK<SERVO_FTW_RVMASK>` = 0
 
-Each bit of the mask describes whether a motor is rotation direction should be reversed.
-The value is configured decimal and is the sum of the decimal equivalent of each set bit.
+Each bit of the mask describes whether a motor's rotation direction should be reversed.
+The value is configured in decimal and is the sum of the decimal equivalent of each set bit.
 Bit 0 (first ESC) corresponds to 2^0 = 1, Bit 1 (second ESC) corresponds to 2^1 = 2, ... .  
 
 Number of motor electrical poles
 ================================
 
-The :ref:`SERVO_FTW_POLES<SERVO_FTW_POLES>` parameter selects Number of motor electrical poles.
-It is used to calculate the motors RPM
-This parameter effects the RPM calculation immediately when changed.
+The :ref:`SERVO_FTW_POLES<SERVO_FTW_POLES>` parameter selects the number of motor electrical poles.
+It is used to calculate the motor's RPM
+This parameter affects the RPM calculation immediately when changed.
 This parameter is only visible if the :ref:`SERVO_FTW_MASK<SERVO_FTW_MASK>` parameter has at least one bit set.
 
 
@@ -200,6 +200,6 @@ Troubleshooting
 - The ESCs are not initializing.
    Check if the parameters are correct. Also make sure the telemetry pin is connected, as it will not work without it. 
 - ESCs are not found in FETtec configurator.
-   A halfduplex 2MBaud/s serial connection is required for the use with the FETtec configurator, which is currently not supported by ArduPilot. You need to use a external serial  device like a FETtec FC or a USB serial adapter. Please disconnect the ArduPilot FC from the ESCs to find it in the FETtec configurator.
+   A halfduplex 2MBaud/s serial connection is required for the use with the FETtec configurator, which is currently not supported by ArduPilot. You need to use an external serial  device like a FETtec FC or a USB serial adapter. Please disconnect the ArduPilot FC from the ESCs to find it in the FETtec configurator.
    
 

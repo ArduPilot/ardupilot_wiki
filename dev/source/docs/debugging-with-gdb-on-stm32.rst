@@ -19,7 +19,7 @@ on your machine following the instructions for :ref:`Windows <building-setup-win
 
 .. note:: STM32H7 autopilots running ArduPilot 4.8 or later can also be debugged over USB without a debug probe. See :ref:`debugging-with-gdb-over-usb`.
 
-One the the following debuggers is required:
+One of the following debuggers is required:
 
 - `BlackMagic probe <http://www.blacksphere.co.nz/main/index.php/blackmagic>`__ (available from `1 Bit Squared <http://1bitsquared.com/collections/frontpage/products/black-magic-probe>`__)
 - `ST-Link V2 JST debugger <https://www.ebay.com/sch/i.html?_nkw=ST-Link-V2-Stlink-Emulator-Downloader-Programming-Mini-Unit-STM8-STM32>`__
@@ -46,7 +46,7 @@ Connecting the BlackMagic probe to the Pixhawk
 
 The BlackMagic probe should be connected to the Pixhawk's JTAG connector
 using the grey 10wire cable that came with the probe. Note that most
-Pixhawk come with no headers soldered onto the JTAG connector because it
+Pixhawks come with no headers soldered onto the JTAG connector because it
 interferes with the case.
 
 Connecting the ST-Link V2 JTAG debugger to the STM32
@@ -87,7 +87,7 @@ You will need to install OpenOCD if you are using the ST-Link debugger:
 
 ``sudo apt-get install openocd``.
 
-Before OpenOCD and GDB are run, their configuration files need to be copied to the build folder. Note that the build folder name is the same at the board name.
+Before OpenOCD and GDB are run, their configuration files need to be copied to the build folder. Note that the build folder name is the same as the board name.
 
 Go to the ``./Tools/debug`` folder and copy ``openocd.cfg`` to ``./build/<boardname>/bin``, 
 if not done so previously

@@ -28,7 +28,7 @@ terrain data from the ground station over a MAVLink telemetry link. This
 can happen either during flight planning when the autopilot is connected
 over USB, or during flight when connected over a radio link.
 
-.. note:: One can directly download terrain data via PC to the SD card using the this `web utility <https://terrain.ardupilot.org/>`__. See below.
+.. note:: One can directly download terrain data via PC to the SD card using this `web utility <https://terrain.ardupilot.org/>`__. See below.
 
 .. note:: The data is only transferred if the autopilot has a GPS lock. So to make sure your missions have the terrain data prior to flight (in case the ground station is not connected during the flight and/or does not have internet connection to obtain the data), be sure that GPS lock is in effect when loading the mission to the autopilot.
 
@@ -59,7 +59,7 @@ Terrain Following Flight Modes
 ==============================
 
 Use of terrain following in specific flight modes is controlled by the :ref:`TERRAIN_FOLLOW<TERRAIN_FOLLOW>` parameter. That parameter defaults
-to off, so no terrain following will be used in those modes. Setting the bitmask in :ref:`TERRAIN_FOLLOW<TERRAIN_FOLLOW>` determines which 
+to off, so no terrain following will be used in those modes. Setting the bitmask in :ref:`TERRAIN_FOLLOW<TERRAIN_FOLLOW>` determines in which
 altitude controlled modes terrain following is active. For example, setting it to "10" enables following in FBWB and AUTO. Setting it to "1" 
 enables it in all available modes.
 
@@ -98,7 +98,7 @@ the terrain may vary significantly. Key uses are:
    enjoying the scenary and less time avoiding hills
 -  **Regulatory Compliance.** Many countries have restrictions on the
    altitude drones must fly at or below, often 400' (about 120m). With
-   terrain following enabled, missions items and other limits can be specified in AGL (terrain) 
+   terrain following enabled, mission items and other limits can be specified in AGL (terrain)
    frame.
 
 Sources of Terrain Data
@@ -127,15 +127,15 @@ parameter other than 100m or 30m provides no better resolution, and only consume
 
 Terrain Data is downloaded any time you save or connect with a loaded mission with these ground stations or,
 if flying, the autopilot will request data if it's flying into an area not already downloaded, assuming the
-ground station can provide it. The ground station may have it's own cache of previously requested data, but if
-if flying in an area where there is no cached data, an internet connection is required by the ground station for this to work.
+ground station can provide it. The ground station may have its own cache of previously requested data, but if
+flying in an area where there is no cached data, an internet connection is required by the ground station for this to work.
 
 .. note:: If :ref:`TERRAIN_OPTIONS<TERRAIN_OPTIONS>` bit 0 (value +1) is set, the terrain data will not be downloaded from the ground station.
 
 .. warning:: While the autopilot will request the terrain data around waypoints and home location, if it is not connected to a GCS that can supply enroute tiles, and if the relevant terrain data is not on the SD Card, the autopilot just interpolates between the terrain elevation of the waypoints. See below:
 .. image:: ../../../images/terrain-warning.jpg
 
-If you are not flying with a GCS that can fetch and supply terrain data as the vehicles flies between waypoints,
+If you are not flying with a GCS that can fetch and supply terrain data as the vehicle flies between waypoints,
 then you may need to load terrain data covering the flight route and/or area for RTL paths manually.
 
 You can download a set of terrain data tiles at either 100m (SRTM3) or 30m (SRTM1) for any anticipated
