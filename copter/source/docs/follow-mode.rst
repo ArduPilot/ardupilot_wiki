@@ -30,6 +30,8 @@ The following parameters can be used to tune Follow mode's performance:
 -  :ref:`FOLL_TIMEOUT <FOLL_TIMEOUT>`: Timeout in seconds.  If no messages are received from the lead vehicle within this many seconds, the follower will give up and hold position
 -  :ref:`WP_SPD <WP_SPD>`, :ref:`WP_SPD_UP <WP_SPD_UP>`, :ref:`WP_SPD_DN <WP_SPD_DN>`, :ref:`WP_ACC <WP_ACC>`, :ref:`WP_ACC_Z <WP_ACC_Z>`: horizontal and vertical speed and acceleration limits for the following vehicle
 
+.. note:: In 4.8 and later, Follow mode no longer accepts commands that only Guided mode can act on. ``MAV_CMD_NAV_TAKEOFF`` and ``MAV_CMD_DO_PAUSE_CONTINUE`` are refused, ``MAV_CMD_DO_REPOSITION`` is refused unless its change-mode flag is set (the vehicle then switches to Guided), and ``SET_POSITION_TARGET_LOCAL_NED``, ``SET_POSITION_TARGET_GLOBAL_INT`` and ``SET_ATTITUDE_TARGET`` messages are ignored. Earlier versions accepted these and then did nothing with them. Take off in another mode, such as Loiter or Guided, and switch to Follow once airborne. ``MAV_CMD_DO_CHANGE_SPEED`` is still accepted and limits how fast the vehicle catches up with the lead vehicle.
+
 Choosing the Altitude Type
 ==========================
 
