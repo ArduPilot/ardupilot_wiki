@@ -57,6 +57,7 @@ class BlogPostsFetcher:
         # Add retry logic for 429 and other errors
         retries = Retry(
             total=5,
+            read=1,
             backoff_factor=2,
             status_forcelist=[429, 500, 502, 503, 504],
             allowed_methods=["HEAD", "GET", "OPTIONS"]
@@ -66,11 +67,11 @@ class BlogPostsFetcher:
         self.session.mount("http://", adapter)
 
     @staticmethod
-    def get_arguments() -> Any:
+    def get_arguments(argv: Any = None) -> Any:
         parser = argparse.ArgumentParser(description="python3 get_discourse_posts.py")
         parser.add_argument("--n_posts", dest='n_posts', default="9", help="Number of posts to retrieve")
         parser.add_argument("--verbose", dest='verbose', action='store_false', default=True, help="show debugging output")
-        args, unknown = parser.parse_known_args()
+        args, unknown = parser.parse_known_args(argv)
         return args
 
     @staticmethod
@@ -86,7 +87,7 @@ class BlogPostsFetcher:
 
     def execute_http_request_json(self, url: str) -> Any:
         try:
-            response = self.session.get(url, verify=True)
+            response = self.session.get(url, verify=True, timeout=(10, 30))
             response.raise_for_status()
             data = response.json()
             cache_path = BlogPostsFetcher._get_cache_path(url)
@@ -197,31 +198,38 @@ class BlogPostsFetcher:
             if url not in self.files_names:
                 raise ValueError(f"No filename associated with url: {url}")
             post_data = [post.__dict__ for post in data]
-            with open(self.files_names[url], 'w', encoding='utf-8') as f:
-                json.dump(post_data, f, ensure_ascii=False, indent=4)
+            target = self.files_names[url]
+            tmp_path = target.with_name(f".{target.name}.tmp")
+            try:
+                with open(tmp_path, 'w', encoding='utf-8') as f:
+                    json.dump(post_data, f, ensure_ascii=False, indent=4)
+                os.replace(tmp_path, target)
+            except Exception:
+                tmp_path.unlink(missing_ok=True)
+                raise
         except Exception as e:
             raise WriteToFileError(f"Exception occurred while writing to file with message {e}")
 
     def fetch(self, args: Any) -> None:
-        try:
-            n_posts = int(args.n_posts)
-            self.debug('Starting...', args.verbose)
-            self.debug(f"Requesting url {self.blog_url} ... ", args.verbose)
-            self.save_posts_to_json(self.blog_url, n_posts, args.verbose)
-            self.debug(f"Requesting url {self.news_url} ... ", args.verbose)
-            self.save_posts_to_json(self.news_url, n_posts, args.verbose)
-        except (RequestExecutionError, WriteToFileError) as e:
-            print(f"Program execution failed with error: {e}")
-            exit(1)
+        n_posts = int(args.n_posts)
+        self.debug('Starting...', args.verbose)
+        self.debug(f"Requesting url {self.blog_url} ... ", args.verbose)
+        self.save_posts_to_json(self.blog_url, n_posts, args.verbose)
+        self.debug(f"Requesting url {self.news_url} ... ", args.verbose)
+        self.save_posts_to_json(self.news_url, n_posts, args.verbose)
 
 
-def main():
+def main(argv: Any = None):
     BLOG_DISCOURSE_URL = "https://discuss.ardupilot.org/c/blog/110.json"
     NEWS_DISCOURSE_URL = "https://discuss.ardupilot.org/latest.json"
     fetcher = BlogPostsFetcher(BLOG_DISCOURSE_URL, NEWS_DISCOURSE_URL)
-    args = fetcher.get_arguments()
+    args = fetcher.get_arguments(argv)
     fetcher.fetch(args)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (RequestExecutionError, WriteToFileError) as e:
+        print(f"Program execution failed with error: {e}")
+        raise SystemExit(1) from e
