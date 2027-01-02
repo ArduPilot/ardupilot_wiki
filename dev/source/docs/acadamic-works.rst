@@ -20,3 +20,4 @@ Using ArduPlane SITL and Gazebo to develop a >100 kg fixed-wing weight-shift con
 
 Learning forward flight drag parameters from ArduCopter blackbox log EKF data: `Cable Optimization and Drag Estimation for Tether-Powered Multirotor UAVs <https://github.com/cogsys-tuebingen/UAV-Cable-Optimization>`__
 
+Flying Copter's failsafes in SITL, joined to an outside simulator by the JSON interface, through one and two faults in the same flight: `ArduPilot failsafes tested with two faults in one flight <https://digitaltwinsecurity.ai/research/ardupilot-failsafes-with-two-faults/>`__
