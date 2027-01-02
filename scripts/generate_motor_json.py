@@ -88,8 +88,8 @@ def get_latest_branch(owner, repo, prefix=""):
         if match:
             version_branches.append((branch, Version(match.group(1))))
     try:
-        return sorted(version_branches, key=lambda bv: bv[1])[-1][0]
-    except IndexError:
+        return max(version_branches, key=lambda bv: bv[1])[0]
+    except ValueError:
         print(
             f"Motor Diagrams: No branches found for 'ArduPilot/ardupilot' [{prefix}]",
             file=stderr,

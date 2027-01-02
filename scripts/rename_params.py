@@ -24,7 +24,7 @@ args = parser.parse_args()
 
 
 def load_param_map(fname):
-    lines = open(fname, 'r').readlines()
+    lines = open(fname).readlines()
     ret = {}
     for line in lines:
         if line.startswith("#"):
@@ -46,7 +46,7 @@ def process_file(fname, param_map):
             print(f"Skipping common file {fname}")
         return
     needs_write = False
-    txt = open(fname, "r").read()
+    txt = open(fname).read()
 
     replacements = [":ref:`PARAMNAME <PARAMNAME>`",
                     ":ref:`PARAMNAME<PARAMNAME>`"]

@@ -13,7 +13,7 @@ def tablify_row(rowheading, row, widths, height):
         rowheading_lines.extend([""] * (height - len(rowheading_lines)))
 
     out_lines = []
-    for i in range(0, height):
+    for i in range(height):
         out_line = ""
         if rowheading is not None:
             rowheading_line = rowheading_lines[i]
@@ -39,8 +39,7 @@ def tablify_longest_row_length(rows, rowheadings, headings):
         check_width_rows.append(headings)
     longest_row_length = 0
     for row in check_width_rows:
-        if len(row) > longest_row_length:
-            longest_row_length = len(row)
+        longest_row_length = max(longest_row_length, len(row))
     if rowheadings is not None:
         longest_row_length += 1
     return longest_row_length
@@ -49,8 +48,7 @@ def tablify_longest_row_length(rows, rowheadings, headings):
 def longest_line_in_string(string):
     longest = 0
     for line in string.split("\n"):
-        if len(line) > longest:
-            longest = len(line)
+        longest = max(longest, len(line))
     return longest
 
 
@@ -71,7 +69,7 @@ def tablify_calc_row_widths_heights(rows, rowheadings, headings):
             all_rowheadings.append("")
         all_rowheadings.extend(rowheadings)
 
-    for rownum in range(0, len(rows_to_check)):
+    for rownum in range(len(rows_to_check)):
         row = rows_to_check[rownum]
         values_to_check = []
         if rowheadings is not None:
@@ -80,12 +78,10 @@ def tablify_calc_row_widths_heights(rows, rowheadings, headings):
         colnum = 0
         for value in values_to_check:
             height = len(value.split("\n"))
-            if height > heights[rownum]:
-                heights[rownum] = height
+            heights[rownum] = max(heights[rownum], height)
             longest_line = longest_line_in_string(value)
             width = longest_line + 2  # +2 for leading/trailing ws
-            if width > widths[colnum]:
-                widths[colnum] = width
+            widths[colnum] = max(widths[colnum], width)
             colnum += 1
     return (widths, heights)
 
@@ -113,7 +109,7 @@ def tablify(rows, headings=None, rowheadings=None):
             rowheading = ""
         ret += tablify_row(rowheading, headings, widths, heights[0]) + "\n"
         ret += heading_bar + "\n"
-    for i in range(0, len(rows)):
+    for i in range(len(rows)):
         rowheading = None
         height = i
         if rowheadings is not None:

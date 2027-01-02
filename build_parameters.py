@@ -267,7 +267,7 @@ def rst_has_duplicate_labels(filepath: str) -> bool:
     RST labels look like: .. _label_name:
     """
     try:
-        with open(filepath, 'r', encoding='utf-8') as f:
+        with open(filepath, encoding='utf-8') as f:
             content = f.read()
     except (UnicodeDecodeError, OSError) as e:
         error(f"Error checking RST file {filepath}: {e}")
@@ -314,7 +314,7 @@ def patch_cgi_escape_for_old_versions(version, param_metadata_dir):
             with open(file_path, 'rb') as f:
                 content_bytes = f.read()
             content = content_bytes.decode('utf-8')
-        except (UnicodeDecodeError, IOError):
+        except (OSError, UnicodeDecodeError):
             debug(f"Could not read {filename}, skipping")
             continue
 
@@ -337,7 +337,7 @@ def patch_cgi_escape_for_old_versions(version, param_metadata_dir):
                 f.write(content.encode('utf-8'))
             files_patched += 1
             debug(f"Successfully patched {filename}")
-        except IOError as e:
+        except OSError as e:
             error(f"Failed to write patched {filename}: {e}")
             continue
 
@@ -432,7 +432,7 @@ def setup():
         VEHICLES = [args.single_vehicle]
         progress(f"Running only for {args.single_vehicle}")
     else:
-        progress(f"Vehicle {str(args.single_vehicle)} not recognized, running for all vehicles.")
+        progress(f"Vehicle {args.single_vehicle!s} not recognized, running for all vehicles.")
 
     try:
         # Goes to ardupilot folder and clean it and update to make sure that is the most recent one.
@@ -630,9 +630,7 @@ def get_commit_dict(releases_parsed):
     with ThreadPoolExecutor() as executor:
         commits_and_codes = list(executor.map(fetch_commits_and_codes, releases_parsed))
 
-    for i, cc in enumerate(commits_and_codes):
-        if cc[0] != 'error':
-            commits_and_codes_cleaned[i] = cc
+    commits_and_codes_cleaned = {i: cc for i, cc in enumerate(commits_and_codes) if cc[0] != 'error'}
     if len(commits_and_codes_cleaned) == 0:
         error("Expected at least one commit")
     return commits_and_codes_cleaned
@@ -648,7 +646,7 @@ def generate_rst_files(commits_to_checkout_and_parse):
         For each parameter file generate by param_parse.py, it inserts a version tag in anchors
         to do not make confusing in sphinx toctrees.
         """
-        file_in = open(source_file, "r")
+        file_in = open(source_file)
         file_out = open(dest_file, "w")
         found_original_title = False
         if "latest" not in version_tag:
@@ -764,7 +762,7 @@ def generate_rst_files(commits_to_checkout_and_parse):
                     debug(f"RST duplicate labels detected in {output_file_path}")
             else:
                 error(f"Parameters.rst not found for {vehicle} {version}")
-        except (OSError, IOError) as e:
+        except OSError as e:
             error(f"Error while handling Parameters.rst for {vehicle} {version}: {e}")
 
     return 0
@@ -782,7 +780,7 @@ def generate_json(vehicles):
         debug(f"Creating JSON files for {vehicle}")
 
         # Creates the JSON lines from available rst files
-        parameters_files = [f for f in glob.glob(f"parameters-{vehicle}*.rst")]
+        parameters_files = glob.glob(f"parameters-{vehicle}*.rst")
         parameters_files.sort(reverse=True)
 
         vehicle_json = {}
@@ -830,12 +828,12 @@ def move_results(vehicles):
                 os.makedirs(folder)
 
             # Cleaning last run, iff exists
-            files_to_delete = [f for f in glob.glob(f"{folder}*")]
+            files_to_delete = glob.glob(f"{folder}*")
             for old_file in files_to_delete:
                 os.remove(old_file)
 
             # Moving files (use shutil.move for cross-device compatibility)
-            files_to_move = [f for f in glob.glob(f"parameters-{vehicle}*")]
+            files_to_move = glob.glob(f"parameters-{vehicle}*")
             for file in files_to_move:
                 if "latest" not in file:  # Trying to re-enable toc list on the left bar on the wiki by forcing latest file name.  # noqa: E501
                     shutil.move(file, f"{folder}{file}")

@@ -196,9 +196,11 @@ def check_assets_follow_pages():
         if not page.is_file():
             continue
         have_page.append(wiki)
-        for asset in ASSETS:
-            if not (REPO / wiki / "build" / "html" / "_static" / asset).is_file():
-                missing.append(f"{wiki}/{asset}")
+        missing.extend(
+            f"{wiki}/{asset}"
+            for asset in ASSETS
+            if not (REPO / wiki / "build" / "html" / "_static" / asset).is_file()
+        )
 
     check("every wiki with the offline page has its assets",
           have_page and not missing,
@@ -303,7 +305,7 @@ def check_no_dangling_assets():
 
 
 def main():
-    wikis = [w for w in (sys.argv[1:] or WIKIS)]
+    wikis = list(sys.argv[1:] or WIKIS)
     print("\noffline archives: what the reader receives\n")
 
     check("the build promoted cleanly, leaving no staging generation behind",

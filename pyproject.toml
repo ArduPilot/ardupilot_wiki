@@ -7,12 +7,16 @@ skip = "ARCHIVED/*,LICENSE,*.ai,*.pdf,*.svg"
 target-version = "py310"
 line-length = 127
 lint.extend-select = [
-  # "C4",   # flake8-comprehensions
+  "C4",     # flake8-comprehensions
   "FURB",   # refurb
   "I",      # isort
-  # "PERF", # Perflint
+  "PERF",   # Perflint
   "Q003",   # avoidable-escaped-quote
   "UP031",  # printf-string-formatting
   "UP032",  # f-string
-  # "UP",   # pyupgradde
+  "UP",     # pyupgrade
+]
+lint.ignore = [
+  "PERF203",  # try-except-in-loop (intentional per-item error handling)
+  "UP036",    # outdated-version-block (update.py still guards Python 3.8/3.10)
 ]
