@@ -47,12 +47,17 @@ second uses ``SRC2``, and the third uses ``SRC3``.  Core numbering follows the
 order of the enabled IMUs, so gaps in :ref:`EK3_IMU_MASK<EK3_IMU_MASK>` do not
 create gaps in this mapping.
 
-Only three source sets are available.  If more than three EKF cores are
-enabled, the fourth and later cores use the currently active source set
-(``SRC1`` at startup).  Selecting another source set with the ``RCx_OPTION``
-auxiliary function "90" (EKF Source Set) or
-``MAV_CMD_SET_EKF_SOURCE_SET`` does not change the fixed mapping of the first
-three cores, but it does change the fallback used by any additional cores.
+With bit 3 set, each core always keeps its own source set, so the active set
+cannot be switched and any attempt to do so is refused:
+
+- The ``RCx_OPTION`` auxiliary function "90" (EKF Source Set) sends the message
+  "EKF Source Set x refused: check EK3_SRC_OPTIONS".
+- ``MAV_CMD_SET_EKF_SOURCE_SET`` returns ``MAV_RESULT_FAILED``.
+- The Lua function ``ahrs:set_posvelyaw_source_set()`` returns false.
+
+Use :ref:`EK3_PRIMARY<EK3_PRIMARY>` to set the preferred core. In firmware 4.7,
+these selections were accepted but did not change the source set any core used
+while bit 3 was set.
 
 Velocity Source Fusing
 ======================
