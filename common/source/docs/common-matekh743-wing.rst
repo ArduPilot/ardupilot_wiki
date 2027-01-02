@@ -54,8 +54,10 @@ Specifications
 
 -  **Size and Dimensions**
 
-   - tbd mm x tbd mm x tbd mm
-   - tbd g
+   -  H743-WING (V1/V2/V3): 54 x 36 x 13 mm, 30 g (with USB extender), 30.5 x 30.5 mm mounting (Φ4 mm holes with M3 silicon grommets)
+   -  H743-SLIM: 36 x 36 x 5 mm, 7 g, 30.5 x 30.5 mm mounting (Φ4 mm holes with M3 silicon grommets)
+   -  H743-MINI: 36 x 28 x 6.5 mm, 7 g, 20 x 20 mm mounting
+   -  H743-WLITE: 44 x 29 x 14.5 mm, 22 g (with USB/buzzer extender), 25 x 25 mm mounting (Φ2 mm holes)
 
 
 Camera and Supply Switch
