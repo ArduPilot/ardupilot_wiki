@@ -10,21 +10,15 @@ examples:
 
 import glob
 import os
+import re
 from argparse import ArgumentParser
-
-parser = ArgumentParser(description="parameter conversion tool")
-
-parser.add_argument("--recurse", default=False, action='store_true', help="recurse into subdirectories")
-parser.add_argument("--nonref", default=False, action='store_true', help="include non-ref instances")
-parser.add_argument("--verbose", default=False, action='store_true', help="verbose messages")
-parser.add_argument("param_map", default=None, help="parameter map file")
-parser.add_argument("files", nargs="+", default=None, help="directories or files")
-
-args = parser.parse_args()
+from pathlib import Path
 
 
 def load_param_map(fname):
-    lines = open(fname, 'r').readlines()
+    """Load old->new parameter name mappings from *fname*."""
+    with open(fname, encoding="utf-8") as f:
+        lines = f.readlines()
     ret = {}
     for line in lines:
         if line.startswith("#"):
@@ -38,48 +32,95 @@ def load_param_map(fname):
     return ret
 
 
-def process_file(fname, param_map):
-    dname = os.path.dirname(fname)
-    bname = os.path.basename(fname)
-    if bname.startswith("common-") and dname.find("common") == -1:
-        if args.verbose:
+def process_file(fname, param_map, nonref=False, verbose=False):
+    """Rename parameters in *fname* according to *param_map*."""
+    resolved = Path(fname).resolve()
+    parts = resolved.parent.parts
+    in_common_docs = any(parts[i:i + 3] == ("common", "source", "docs") for i in range(len(parts) - 2))
+    if resolved.name.startswith("common-") and not in_common_docs:
+        if verbose:
             print(f"Skipping common file {fname}")
-        return
-    needs_write = False
-    txt = open(fname, "r").read()
+        return False
+    if not param_map:
+        return False
 
-    replacements = [":ref:`PARAMNAME <PARAMNAME>`",
-                    ":ref:`PARAMNAME<PARAMNAME>`"]
-    if args.nonref:
-        replacements.extend(["PARAMNAME"])
+    with open(fname, encoding="utf-8") as f:
+        txt = f.read()
 
-    for old_name in param_map.keys():
-        new_name = param_map[old_name]
-        for r in replacements:
-            p1 = r.replace("PARAMNAME", old_name)
-            p2 = r.replace("PARAMNAME", new_name)
-            if txt.find(p1) != -1:
-                txt = txt.replace(p1, p2)
-                needs_write = True
-    if not needs_write:
-        return
+    orig_txt = txt
+    # Sort longest-first so prefix-sharing parameter names don't collide.
+    ordered_names = sorted(param_map, key=len, reverse=True)
+    escaped = "|".join(re.escape(name) for name in ordered_names)
+
+    if nonref:
+        # Single-pass regex prevents chained replacements (e.g. A -> B then B -> C).
+        pattern = re.compile(
+            rf":ref:`(?P<ref_space>{escaped})\s+<(?P=ref_space)>`"
+            rf"|:ref:`(?P<ref_tight>{escaped})<(?P=ref_tight)>`"
+            rf"|(?<![A-Za-z0-9_])(?P<bare>{escaped})(?![A-Za-z0-9_])"
+        )
+
+        def _replace(match):
+            if match.group("ref_space") is not None:
+                new_name = param_map[match.group("ref_space")]
+                return f":ref:`{new_name} <{new_name}>`"
+            if match.group("ref_tight") is not None:
+                new_name = param_map[match.group("ref_tight")]
+                return f":ref:`{new_name}<{new_name}>`"
+            return param_map[match.group("bare")]
+
+        txt = pattern.sub(_replace, txt)
+    else:
+        pattern = re.compile(
+            rf":ref:`(?P<ref_space>{escaped})\s+<(?P=ref_space)>`"
+            rf"|:ref:`(?P<ref_tight>{escaped})<(?P=ref_tight)>`"
+        )
+
+        def _replace_ref(match):
+            if match.group("ref_space") is not None:
+                new_name = param_map[match.group("ref_space")]
+                return f":ref:`{new_name} <{new_name}>`"
+            new_name = param_map[match.group("ref_tight")]
+            return f":ref:`{new_name}<{new_name}>`"
+
+        txt = pattern.sub(_replace_ref, txt)
+
+    if txt == orig_txt:
+        return False
     print(f"Updating {fname}")
-    open(fname, "w").write(txt)
+    with open(fname, "w", encoding="utf-8") as f:
+        f.write(txt)
+    return True
 
 
-param_map = load_param_map(args.param_map)
-print(f"Loaded param map for {len(param_map.keys())} parameters")
+def main():
+    """CLI entry point for renaming parameters across RST files."""
+    parser = ArgumentParser(description="parameter conversion tool")
 
-for fname in args.files:
-    if os.path.isfile(fname):
-        process_file(fname, param_map)
-    elif os.path.isdir(fname):
-        if args.recurse:
-            for root, dirs, files in os.walk(fname):
-                for file in files:
-                    if file.endswith(".rst"):
-                        process_file(os.path.join(root, file), param_map)
-        else:
-            g = glob.glob(os.path.join(fname, "*.rst"))
-            for f in g:
-                process_file(f, param_map)
+    parser.add_argument("--recurse", default=False, action='store_true', help="recurse into subdirectories")
+    parser.add_argument("--nonref", default=False, action='store_true', help="include non-ref instances")
+    parser.add_argument("--verbose", default=False, action='store_true', help="verbose messages")
+    parser.add_argument("param_map", default=None, help="parameter map file")
+    parser.add_argument("files", nargs="+", default=None, help="directories or files")
+
+    args = parser.parse_args()
+
+    param_map = load_param_map(args.param_map)
+    print(f"Loaded param map for {len(param_map)} parameters")
+
+    for fname in args.files:
+        if os.path.isfile(fname):
+            process_file(fname, param_map, nonref=args.nonref, verbose=args.verbose)
+        elif os.path.isdir(fname):
+            if args.recurse:
+                for root, _dirs, files in os.walk(fname):
+                    for file in files:
+                        if file.endswith(".rst"):
+                            process_file(os.path.join(root, file), param_map, nonref=args.nonref, verbose=args.verbose)
+            else:
+                for f in glob.glob(os.path.join(fname, "*.rst")):
+                    process_file(f, param_map, nonref=args.nonref, verbose=args.verbose)
+
+
+if __name__ == "__main__":
+    main()
