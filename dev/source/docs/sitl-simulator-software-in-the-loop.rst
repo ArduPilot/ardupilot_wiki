@@ -70,6 +70,7 @@ The port numbers shown are for the first instance. Each additional instance star
     Setting Up SITL <SITL-setup-landingpage>
     Running SITL on the Autopilot Itself<sim-on-hardware>
     Using SITL <using-sitl-for-ardupilot-testing>
+    Adding a Vehicle Dynamics Model <sitl-adding-a-new-vehicle>
     Examples of using SITL by Vehicle <sitl-examples>
     SITL Serial Ports <learning-ardupilot-uarts-and-the-console>
     SITL Parameter List <sitl-parameters>
