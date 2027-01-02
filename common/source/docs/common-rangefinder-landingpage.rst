@@ -117,6 +117,8 @@ Omnidirectional Proximity Rangefinders
     Cygbot D1 (120 degree) <https://www.cygbot.com/_files/ugd/f5911d_726a54fc4f6644bcbec0d9b00236ffda.pdf>
 
 [site wiki="copter,rover"]
+For a forward field of view rather than full 360 degree coverage, see the :ref:`ST VL53L7CX 8x8 I2C proximity sensor <common-proximity-vl53l7cx>`.
+
 Vision Based Sensors
 ====================
 
