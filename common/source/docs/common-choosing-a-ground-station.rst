@@ -22,16 +22,9 @@ often also used to monitor the live video streams from a UAV’s cameras.
 A GCS is also required to setup the configuration of the autopilot prior to its use and to update the autopilot's firmware.
 
 There are at least ten different ground control stations. On desktop there is *Mission
-Planner*, *APM Planner 2*, *MAVProxy*, *QGroundControl*, *UgCS*, *LOGOS*, *FlightZoomer*, *ArduDeck*,
-[site wiki="rover"]
-*Ægir for Mac*,
-[/site]
-and *CORV GCS*. For Tablet/Smartphone there are
-*QGroundControl*, *Tower* (DroidPlanner 3), *MAVPilot*, *AndroPilot*, *SidePilot*, *ArduDeck*,
-[site wiki="rover"]
-*Ægir Field*,
-[/site]
-and *Field Mission Planner* that can be used to communicate with ArduPilot.
+Planner*, *APM Planner 2*, *MAVProxy*, *QGroundControl*, *UgCS*, *LOGOS*, *FlightZoomer*, *ArduDeck*,[site wiki="rover"] *Ægir for Mac*,[/site] and *CORV GCS*. For Tablet/Smartphone there are
+*QGroundControl*, *Tower* (DroidPlanner 3), *MAVPilot*, *AndroPilot*, *SidePilot*, *ArduDeck*[site wiki="rover"], *Ægir Field*,[/site] and *Field Mission Planner* that can be
+used to communicate with ArduPilot.
 
 The decision to select a particular GCS often depends on your vehicle
 and preferred computing platform:
@@ -210,8 +203,9 @@ Desktop GCS for ArduPilot over MAVLink, with a 3D view of the terrain. It also c
 ------------
 
 Ground station for surface vessels running ArduRover. It connects over MAVLink using USB serial or TCP.
-It supports waypoint and survey planning, geofences, parameter editing and telemetry recording.
-Operators can read a mission from the controller and review it before selecting AUTO.
+It can also receive telemetry over UDP. Operators can plan waypoint routes, surveys and geofences,
+edit parameters and record telemetry. They can read a mission from the controller and review it before selecting AUTO.
+Teams can share vessel positions and routes over a private WireGuard network managed by Tailscale or Headscale.
 
 -  **Platform**: macOS 27.2 or later on Apple silicon
 -  **Licence**: Proprietary, free preview
