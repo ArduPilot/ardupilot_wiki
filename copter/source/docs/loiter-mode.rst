@@ -32,6 +32,8 @@ If using another position source like optical flow or another :ref:`Non-GPS Navi
 
    When Coordinated Turns are enabled (via the :ref:`LOIT_OPTIONS<LOIT_OPTIONS>` parameter, Bit 0), the aircraft modifies its commanded accelerations in Loiter mode to take into account the requested yaw rate and current horizontal velocity. This produces turns that feel more natural and “aircraft-like,” as the drone banks into the turn to match the trajectory. Without this option, Loiter turns are controlled purely by position and velocity demands, which can result in a flat, sliding turn.
 
+   The coordinated turn acceleration is limited so that, combined with the pilot's request, it stays within the Loiter lean angle (:ref:`LOIT_ANG_MAX<LOIT_ANG_MAX>`). When the pilot's request already uses the full lean angle (for example, full pitch stick with full yaw), coordinated turns are reduced or removed if they would take the combined request over this limit. Before firmware 4.8, this combination could make the vehicle speed up after the sticks were released.
+
 .. _loiter-mode_tuning:
 
 Tuning
@@ -49,7 +51,7 @@ Loiter Parameters
 - :ref:`LOIT_OPTIONS <LOIT_OPTIONS>`: Enabling Coordinated Turns enables Loiter mode to automatically include coordinated turn logic. This adjusts the requested roll and pitch accelerations so that the vehicle’s motion matches both the horizontal velocity vector and the commanded yaw rate. Coordinated Turns are disabled by default (they were enabled by default in earlier 4.7 releases).
 - :ref:`LOIT_SPEED_MS<LOIT_SPEED_MS>`: max horizontal speed in m/s 
 - :ref:`LOIT_ACC_MAX_M<LOIT_ACC_MAX_M>`: max acceleration in m/s/s.  Higher values cause the copter to accelerate and stop more quickly
-- :ref:`LOIT_ANG_MAX <LOIT_ANG_MAX>`: max lean angle in degrees (i.e. 30deg).  By default this value is zero which causes the :ref:`PSC_ANGLE_MAX<PSC_ANGLE_MAX>`  or :ref:`ATC_ANGLE_MAX<ATC_ANGLE_MAX>` parameter's value to be used
+- :ref:`LOIT_ANG_MAX <LOIT_ANG_MAX>`: max lean angle in degrees (i.e. 30deg).  By default this value is zero, which uses 2/3 of the smaller of the :ref:`PSC_ANGLE_MAX<PSC_ANGLE_MAX>` and :ref:`ATC_ANGLE_MAX<ATC_ANGLE_MAX>` limits. :ref:`PSC_ANGLE_MAX<PSC_ANGLE_MAX>` of zero (the default) means :ref:`ATC_ANGLE_MAX<ATC_ANGLE_MAX>` is used, so with the default 30 degree :ref:`ATC_ANGLE_MAX<ATC_ANGLE_MAX>` the limit is 20 degrees
 - :ref:`LOIT_BRK_ACC_M<LOIT_BRK_ACC_M>`: max acceleration in m/s/s while braking (i.e. pilot has moved sticks to center).  Higher values will stop the vehicle more quickly
 - :ref:`LOIT_BRK_DELAY <LOIT_BRK_DELAY>`: the delay in seconds before braking starts once the pilot has centered the sticks
 - :ref:`LOIT_BRK_JRK_M<LOIT_BRK_JRK_M>`: max change in acceleration in m/s/s/s while braking.  Higher numbers will make the vehicle reach the maximum braking angle more quickly, lower numbers will cause smoother braking
