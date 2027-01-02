@@ -10,6 +10,15 @@ SkyRocket Software
 - the transmitter has a relatively low powered STM8 processor running open source software written by Tridge (incorporates some code from Paparazzi).  `Github repo is here <https://github.com/SkyRocketToys/STM8TX>`__.
 - live video can be viewed through a SkyRocket app or Mission Planner.
 
+Recording video while armed
+---------------------------
+
+In ArduPilot 4.8 and later firmware for the V2450 and Journey, the autopilot controls the Sonix video board as a MAVLink camera. By default :ref:`CAM1_TYPE <CAM1_TYPE>` = 6 (MAVLinkCamV2) and :ref:`CAM1_OPTIONS <CAM1_OPTIONS>` = 1, so the drone starts recording video when it arms and stops when it disarms. A ground station can also start and stop recording through the autopilot with ``MAV_CMD_VIDEO_START_CAPTURE`` and ``MAV_CMD_VIDEO_STOP_CAPTURE``. See :ref:`common-camera-controls` for the other camera parameters.
+
+- this needs Sonix firmware that includes `ArduPilot/SkyRocketToys-Sonix#9 <https://github.com/ArduPilot/SkyRocketToys-Sonix/pull/9>`__, which lets the autopilot find the camera. There are no prebuilt releases with this change: build the firmware from the `ArduPilot/SkyRocketToys-Sonix <https://github.com/ArduPilot/SkyRocketToys-Sonix>`__ repository (not the original SkyRocketToys/Sonix repository linked above), following the build steps on the :ref:`SkyViper developer page <dev:skyviper>` (the MAVLink step is ``make mavlink``, in lower case). With older Sonix firmware, recording from the transmitter button or the phone app works as before, but the autopilot cannot reach the camera and gives a "Camera: failed to start recording" or "Camera: failed to stop recording" warning on each arm and disarm
+- the autopilot starts looking for the camera 10 seconds after boot, and only tries to start recording at the moment of arming. If you arm before the camera is found, recording does not start automatically for that flight and the same "failed to start recording" warning is given. The autopilot keeps looking for the camera until 60 seconds after boot, even while armed, and a ground station can start recording once it is found
+- each new default only applies if that parameter has never been saved on the vehicle. Check that :ref:`CAM1_TYPE <CAM1_TYPE>` is 6 and :ref:`CAM1_OPTIONS <CAM1_OPTIONS>` has bit 0 set (value 1). If not, set them and reboot. Type 5 (plain MAVLink camera) is no longer included in SkyViper firmware
+
 Uploading alternative firmware
 ------------------------------
 
