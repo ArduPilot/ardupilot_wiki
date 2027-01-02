@@ -22,8 +22,8 @@ often also used to monitor the live video streams from a UAV’s cameras.
 A GCS is also required to setup the configuration of the autopilot prior to its use and to update the autopilot's firmware.
 
 There are at least ten different ground control stations. On desktop there is *Mission
-Planner*, *APM Planner 2*, *MAVProxy*, *QGroundControl*, *UgCS*, *LOGOS*, *FlightZoomer*, *ArduDeck*, and *CORV GCS*. For Tablet/Smartphone there are
-*QGroundControl*, *Tower* (DroidPlanner 3), *MAVPilot*, *AndroPilot*, *SidePilot*, *ArduDeck* and *Field Mission Planner* that can be
+Planner*, *APM Planner 2*, *MAVProxy*, *QGroundControl*, *UgCS*, *LOGOS*, *FlightZoomer*, *ArduDeck*,[site wiki="rover"] *Ægir for Mac*,[/site] and *CORV GCS*. For Tablet/Smartphone there are
+*QGroundControl*, *Tower* (DroidPlanner 3), *MAVPilot*, *AndroPilot*, *SidePilot*, *ArduDeck*[site wiki="rover"], *Ægir Field*,[/site] and *Field Mission Planner* that can be
 used to communicate with ArduPilot.
 
 The decision to select a particular GCS often depends on your vehicle
@@ -198,6 +198,21 @@ Desktop GCS for ArduPilot over MAVLink, with a 3D view of the terrain. It also c
 -  `Issues List <https://github.com/Xarin94/Corv-GCS/issues>`__
 -  `Source Code <https://github.com/Xarin94/Corv-GCS>`__
 
+[site wiki="rover"]
+Ægir for Mac
+------------
+
+Ground station for surface vessels running ArduRover. It connects over MAVLink using USB serial or TCP.
+It can also receive telemetry over UDP. Operators can plan waypoint routes, surveys and geofences,
+edit parameters and record telemetry. They can read a mission from the controller and review it before selecting AUTO.
+Teams can share vessel positions and routes over a private WireGuard network managed by Tailscale or Headscale.
+
+-  **Platform**: macOS 27.2 or later on Apple silicon
+-  **Licence**: Proprietary, free preview
+-  `Download <https://ravenforge.no/aegir/#mac>`__
+-  `User guide <https://ravenforge.no/aegir/support/>`__
+
+[/site]
 .. _common-choosing-a-ground-station-mobile:
 
 Mobile GCSs
@@ -305,6 +320,20 @@ A second screen mode mirrors telemetry forwarded from ArduDeck on the desktop.
 -  `Website <https://ardudeck.com>`__
 -  `Support Forum <https://discuss.ardupilot.org/t/ardudeck-open-source-cross-platform-gcs/142407>`__
 
+[site wiki="rover"]
+Ægir Field
+----------
+
+Ground station for ArduRover surface vessels on iPad. It connects to a MAVLink telemetry radio
+through a compatible USB serial adapter or to a TCP endpoint. It displays navigation and battery
+data and supports reading and editing missions and parameters.
+
+-  **Platform**: iPadOS 18 or later on an M-series iPad
+-  **Licence**: Proprietary, free
+-  `App Store <https://apps.apple.com/app/id6847172908>`__
+-  `USB radio setup <https://ravenforge.no/aegir/field/>`__
+
+[/site]
 Field Mission Planner
 ---------------------
 
@@ -373,6 +402,11 @@ For iOS devices, you will need:
 -  iOS Based devices such as an iPad or iPhone. If running iPad, the cellular version is recommended for better GPS support.
 -  Wifi or Bluetooth LE link to the Drone
 -  Bridge Connection to a :ref:`SiK Telemetry Radio System <common-sik-telemetry-radio>` via Wifi or Bluetooth LE
+[site wiki="rover"]
+-  For ArduRover surface vessels, Ægir Field on an M-series iPad can instead connect directly
+   to a MAVLink telemetry radio through a compatible USB serial adapter. See the
+   `USB radio setup <https://ravenforge.no/aegir/field/>`__.
+[/site]
 
   See iOS App Vendors for more details.
 
