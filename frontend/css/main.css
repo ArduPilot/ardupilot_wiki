@@ -19,6 +19,139 @@ html {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Navbar */
+
+header {
+    --nav-accent: #2980b9;
+    --nav-accent-light: #5dade2;
+    --nav-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+header.sticky-top {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+header .navbar {
+    border-bottom: 3px solid var(--nav-accent);
+}
+
+.navbar-brand {
+    margin: 0.35rem 0 0.35rem 0.5rem;
+}
+
+.navbar-brand img {
+    transition: transform 0.25s var(--nav-ease), filter 0.25s var(--nav-ease);
+}
+
+.navbar-brand:hover img,
+.navbar-brand:focus-visible img {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 6px rgba(93, 173, 226, 0.45));
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    position: relative;
+    transition: color 0.2s var(--nav-ease);
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus-visible,
+.navbar-dark .navbar-nav .nav-link.show {
+    color: #fff;
+}
+
+@media (min-width: 992px) {
+    .navbar-brand {
+        margin-left: 1.25rem;
+    }
+
+    /* ::after is taken by Bootstrap's dropdown caret */
+    .navbar-dark .navbar-nav .nav-link::before {
+        content: "";
+        position: absolute;
+        left: var(--bs-navbar-nav-link-padding-x);
+        right: var(--bs-navbar-nav-link-padding-x);
+        bottom: 0.15rem;
+        height: 2px;
+        border-radius: 2px;
+        background-color: var(--nav-accent-light);
+        transform: scaleX(0);
+        transition: transform 0.25s var(--nav-ease);
+    }
+
+    .navbar-dark .navbar-nav .nav-link:hover::before,
+    .navbar-dark .navbar-nav .nav-link:focus-visible::before,
+    .navbar-dark .navbar-nav .nav-link.show::before,
+    .navbar-dark .navbar-nav .nav-link.active::before {
+        transform: scaleX(1);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .navbar-dark .navbar-nav .nav-link {
+        padding-left: 0.75rem;
+        border-left: 3px solid transparent;
+        transition: color 0.2s var(--nav-ease), border-color 0.2s var(--nav-ease),
+                    padding-left 0.2s var(--nav-ease);
+    }
+
+    .navbar-dark .navbar-nav .nav-link:hover,
+    .navbar-dark .navbar-nav .nav-link:focus-visible,
+    .navbar-dark .navbar-nav .nav-link.active {
+        border-left-color: var(--nav-accent-light);
+        padding-left: 1rem;
+    }
+}
+
+.navbar .dropdown-menu {
+    border-top: 3px solid var(--nav-accent);
+    box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.25);
+    padding: 0.4rem 0;
+}
+
+.navbar .dropdown-menu.show {
+    animation: nav-dropdown-in 0.2s var(--nav-ease);
+}
+
+@keyframes nav-dropdown-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.navbar .dropdown-item {
+    transition: background-color 0.15s var(--nav-ease), color 0.15s var(--nav-ease),
+                padding-left 0.2s var(--nav-ease), box-shadow 0.15s var(--nav-ease);
+}
+
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus-visible {
+    color: var(--nav-accent);
+    background-color: rgba(41, 128, 185, 0.1);
+    box-shadow: inset 3px 0 0 var(--nav-accent);
+    padding-left: 1.35rem;
+}
+
+[data-bs-theme="dark"] .navbar .dropdown-item:hover,
+[data-bs-theme="dark"] .navbar .dropdown-item:focus-visible {
+    color: var(--nav-accent-light);
+    background-color: rgba(93, 173, 226, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header *,
+    header *::before,
+    header *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
 
 .carousel-inner {
     width: 100%;
